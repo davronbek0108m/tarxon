@@ -442,3 +442,89 @@ function finishTest() {
 
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-result').classList.add('active');
+
+  document.getElementById('result-pct').innerText = pct + '%';
+  const circle = document.getElementById('result-fill');
+  const circumference = 2 * Math.PI * 68;
+  circle.style.strokeDasharray = circumference;
+  circle.style.strokeDashoffset = circumference * (1 - pct / 100);
+  circle.style.stroke = pct >= 70 ? '#22C55E' : (pct >= 40 ? '#E5B84B' : '#EF4444');
+
+  document.getElementById('result-sub').innerText = testBooks[currentBook][currentTopicIndex].title;
+  document.getElementById('res-correct').innerText = correct;
+  document.getElementById('res-wrong').innerText = wrong;
+  document.getElementById('res-unanswered').innerText = unanswered;
+
+  if (pct >= 70) document.getElementById('result-title').innerText = "Ajoyib natija! 🎉";
+  else if (pct >= 40) document.getElementById('result-title').innerText = "Yaxshi, davom eting 👍";
+  else document.getElementById('result-title').innerText = "Yana mashq qilish kerak 💪";
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retryTest() {
+  const idx = currentTopicIndex;
+  startTopic(idx);
+}
+
+function goBackToTests() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-tests').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBackToTopics() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-topics').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderFolders('guides-grid', guidesData, false);
+renderFolders('tests-grid', testsData, true);
+</script>
+</body>
+</html>
+"""
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(HTML_PAGE.encode("utf-8"))
+    def log_message(self, format, *args):
+        pass
+
+async def handle_ping(request):
+    return web.Response(text=HTML_PAGE, content_type="text/html")
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get("/", handle_ping)
+    app.router.add_get("/health", handle_ping)
+    port = int(os.environ.get("PORT", 10000))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+dp = Dispatcher()
+
+@dp.message(Command("start"))
+async def start_handler(message: types.Message):
+    user_id = message.from_user.id
+    username = message.from_user.first_name or "Foydalanuvchi"
+    web_app = WebAppInfo(url=f"{WEBAPP_URL}?id={user_id}&name={username}")
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
+    await message.answer(
+        f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
+        reply_markup=keyboard
+    )
+
+async def main():
+    await start_web_server()
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
