@@ -348,19 +348,19 @@ document.getElementById('username').innerText=un;
 document.getElementById('profile-name').innerText=un;
 document.getElementById('profile-id').innerText=ui;
 
-document.querySelectorAll('.cat-pill').forEach(pill=>{
-  pill.addEventListener('click',()=>{
-    document.querySelectorAll('.cat-pill').forEach(el=>el.classList.remove('active'));
+document.querySelectorAll('.cat-pill').forEach(function(pill){
+  pill.addEventListener('click',function(){
+    document.querySelectorAll('.cat-pill').forEach(function(el){el.classList.remove('active');});
     pill.classList.add('active');
   });
 });
 
-document.querySelectorAll('.nav-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-    const pg=item.getAttribute('data-page');
-    document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+document.querySelectorAll('.nav-item').forEach(function(item){
+  item.addEventListener('click',function(){
+    var pg=item.getAttribute('data-page');
+    document.querySelectorAll('.nav-item').forEach(function(el){el.classList.remove('active');});
     item.classList.add('active');
-    document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
     document.getElementById('page-'+pg).classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
   });
@@ -380,23 +380,22 @@ const folderNames = [
   "11-O'zbekiston tarixi 2025"
 ];
 
-const guidesData = folderNames.map(name => ({ name, icon: "📜" }));
-const testsData = folderNames.map(name => ({ name, icon: "🏆" }));
+const guidesData = folderNames.map(function(name){ return { name: name, icon: "📜" }; });
+const testsData = folderNames.map(function(name){ return { name: name, icon: "🏆" }; });
 
 function renderFolders(containerId, data, isTest) {
-  const grid = document.getElementById(containerId);
+  var grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
-  data.forEach(item => {
-    const div = document.createElement('div');
+  data.forEach(function(item){
+    var div = document.createElement('div');
     div.className = 'folder-card';
-    div.innerHTML = `<span class="f-icon">${item.icon}</span><span class="f-name">${item.name}</span>`;
-    div.onclick = () => { if (isTest) openBook(item.name); else alert(item.name + ' ochildi'); };
+    div.innerHTML = '<span class="f-icon">'+item.icon+'</span><span class="f-name">'+item.name+'</span>';
+    div.onclick = function(){ if (isTest) openBook(item.name); else alert(item.name + ' ochildi'); };
     grid.appendChild(div);
   });
 }
 
-// === TEST BAZASI ===
 const testBooks = {
   "6-Qadimgi dunyo tarixi 2022": [
     {
@@ -432,32 +431,32 @@ let attempts = {};
 
 function openBook(bookName) {
   currentBook = bookName;
-  const topics = testBooks[bookName] || [];
+  var topics = testBooks[bookName] || [];
   document.getElementById('topics-title').innerText = bookName;
   document.getElementById('topics-count').innerText = topics.length + " mavzu";
-  const list = document.getElementById('topics-list');
+  var list = document.getElementById('topics-list');
   list.innerHTML = '';
-  topics.forEach((topic, idx) => {
-    const div = document.createElement('div');
+  topics.forEach(function(topic, idx){
+    var div = document.createElement('div');
     div.className = 'topic-item';
-    div.innerHTML = `<span class="topic-icon">📝</span><div><div class="topic-name">${topic.title}</div><div class="topic-count">${topic.questions.length} savol</div></div>`;
-    div.onclick = () => openIntro(idx);
+    div.innerHTML = '<span class="topic-icon">📝</span><div><div class="topic-name">'+topic.title+'</div><div class="topic-count">'+topic.questions.length+' savol</div></div>';
+    div.onclick = function(){ openIntro(idx); };
     list.appendChild(div);
   });
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-topics').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function openIntro(idx) {
   currentTopicIndex = idx;
-  const topic = testBooks[currentBook][idx];
-  const key = currentBook + '_' + idx;
-  const prev = attempts[key] || [];
+  var topic = testBooks[currentBook][idx];
+  var key = currentBook + '_' + idx;
+  var prev = attempts[key] || [];
   document.getElementById('intro-title').innerText = topic.title;
-  document.getElementById('intro-meta').innerText = `📋 ${topic.questions.length} savol · ⏱ Vaqtsiz`;
-  const warn = document.getElementById('intro-warn');
-  const btn = document.getElementById('start-btn');
+  document.getElementById('intro-meta').innerText = '📋 ' + topic.questions.length + ' savol · ⏱ Vaqtsiz';
+  var warn = document.getElementById('intro-warn');
+  var btn = document.getElementById('start-btn');
   if (prev.length === 0) {
     warn.style.display = 'none';
     btn.innerText = '▷ Boshlash';
@@ -465,38 +464,38 @@ function openIntro(idx) {
     warn.style.display = 'block';
     btn.innerText = '↻ Qayta ishlash';
   }
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-test-intro').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function startTopic() {
   currentIndex = 0;
-  const qs = testBooks[currentBook][currentTopicIndex].questions;
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
   answers = new Array(qs.length).fill(null);
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-test-run').classList.add('active');
   showQuestion();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showQuestion() {
-  const qs = testBooks[currentBook][currentTopicIndex].questions;
-  const q = qs[currentIndex];
-  const total = qs.length;
-  document.getElementById('test-progress').innerText = `Savol ${currentIndex + 1} / ${total}`;
-  const marked = answers.filter(a => a !== null).length;
-  document.getElementById('test-marked').innerText = `${marked}/${total} belgilandi`;
-  document.getElementById('test-progress-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var q = qs[currentIndex];
+  var total = qs.length;
+  document.getElementById('test-progress').innerText = 'Savol ' + (currentIndex + 1) + ' / ' + total;
+  var marked = answers.filter(function(a){ return a !== null; }).length;
+  document.getElementById('test-marked').innerText = marked + '/' + total + ' belgilandi';
+  document.getElementById('test-progress-fill').style.width = ((currentIndex + 1) / total * 100) + '%';
   document.getElementById('test-question').innerText = q.q;
-  const opts = document.getElementById('test-options');
+  var opts = document.getElementById('test-options');
   opts.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-  q.options.forEach((opt, i) => {
-    const btn = document.createElement('button');
+  var letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach(function(opt, i){
+    var btn = document.createElement('button');
     btn.className = 'opt-btn' + (answers[currentIndex] === i ? ' selected' : '');
-    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-    btn.onclick = () => selectAnswer(i);
+    btn.innerHTML = '<span class="opt-letter">'+letters[i]+'</span><span>'+opt+'</span>';
+    btn.onclick = function(){ selectAnswer(i); };
     opts.appendChild(btn);
   });
 }
@@ -504,7 +503,7 @@ function showQuestion() {
 function selectAnswer(i) { answers[currentIndex] = i; showQuestion(); }
 
 function nextQuestion() {
-  const qs = testBooks[currentBook][currentTopicIndex].questions;
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
   if (currentIndex < qs.length - 1) { currentIndex++; showQuestion(); }
   else { finishTest(); }
 }
@@ -512,23 +511,23 @@ function nextQuestion() {
 function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion(); } }
 
 function finishTest() {
-  const qs = testBooks[currentBook][currentTopicIndex].questions;
-  let correct = 0, wrong = 0, unanswered = 0;
-  qs.forEach((q, i) => {
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var correct = 0, wrong = 0, unanswered = 0;
+  qs.forEach(function(q, i){
     if (answers[i] === null) unanswered++;
     else if (answers[i] === q.correct) correct++;
     else wrong++;
   });
-  const pct = Math.round((correct / qs.length) * 100);
-  const key = currentBook + '_' + currentTopicIndex;
+  var pct = Math.round((correct / qs.length) * 100);
+  var key = currentBook + '_' + currentTopicIndex;
   if (!attempts[key]) attempts[key] = [];
-  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct, correct, wrong, unanswered, total: qs.length, answers: [...answers] });
+  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct: pct, correct: correct, wrong: wrong, unanswered: unanswered, total: qs.length, answers: answers.slice() });
 
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-result').classList.add('active');
   document.getElementById('result-pct').innerText = pct + '%';
-  const circle = document.getElementById('result-fill');
-  const circumference = 2 * Math.PI * 68;
+  var circle = document.getElementById('result-fill');
+  var circumference = 2 * Math.PI * 68;
   circle.style.strokeDasharray = circumference;
   circle.style.strokeDashoffset = circumference * (1 - pct / 100);
   circle.style.stroke = pct >= 70 ? '#22C55E' : (pct >= 40 ? '#E5B84B' : '#EF4444');
@@ -543,49 +542,49 @@ function finishTest() {
 function retryTest() { startTopic(); }
 
 function goBackToTests() {
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-tests').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToTopics() {
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-topics').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToIntro() {
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-test-intro').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToResult() {
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-result').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function openResultsList() {
-  const key = currentBook + '_' + currentTopicIndex;
-  const list = attempts[key] || [];
-  const box = document.getElementById('attempts-list');
+  var key = currentBook + '_' + currentTopicIndex;
+  var list = attempts[key] || [];
+  var box = document.getElementById('attempts-list');
   box.innerHTML = '';
   if (list.length === 0) {
     box.innerHTML = '<div style="color:var(--text-gray);text-align:center;padding:30px;">Hali urinishlar yo\'q</div>';
   } else {
-    list.slice().reverse().forEach((a, i) => {
-      const div = document.createElement('div');
+    list.slice().reverse().forEach(function(a, i){
+      var div = document.createElement('div');
       div.className = 'attempt-item';
-      const cls = a.pct >= 70 ? 'high' : (a.pct >= 40 ? 'mid' : 'low');
-      div.innerHTML = `<div class="attempt-top"><span class="attempt-badge ${cls}">${a.pct}%</span><span style="color:var(--text-gray);">›</span></div>
-        <div class="attempt-name">${list.length - i}-urinish</div>
-        <div class="attempt-meta">📅 ${a.date} · 🎯 ${a.correct}/${a.total} ball</div>`;
-      div.onclick = () => openReviewAttempt(a);
+      var cls = a.pct >= 70 ? 'high' : (a.pct >= 40 ? 'mid' : 'low');
+      div.innerHTML = '<div class="attempt-top"><span class="attempt-badge '+cls+'">'+a.pct+'%</span><span style="color:var(--text-gray);">›</span></div>' +
+        '<div class="attempt-name">' + (list.length - i) + '-urinish</div>' +
+        '<div class="attempt-meta">📅 ' + a.date + ' · 🎯 ' + a.correct + '/' + a.total + ' ball</div>';
+      div.onclick = function(){ openReviewAttempt(a); };
       box.appendChild(div);
     });
   }
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-attempts').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -593,13 +592,13 @@ function openResultsList() {
 let reviewAnswers = null;
 
 function openReview() {
-  const key = currentBook + '_' + currentTopicIndex;
-  const list = attempts[key] || [];
+  var key = currentBook + '_' + currentTopicIndex;
+  var list = attempts[key] || [];
   reviewAnswers = list.length > 0 ? list[list.length - 1].answers : answers;
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-review').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -609,7 +608,7 @@ function openReviewAttempt(attempt) {
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
   document.getElementById('page-review').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -617,27 +616,26 @@ function openReviewAttempt(attempt) {
 function showReview(filter) {
   document.getElementById('tab-wrong').classList.toggle('active', filter === 'wrong');
   document.getElementById('tab-all').classList.toggle('active', filter === 'all');
-  const qs = testBooks[currentBook][currentTopicIndex].questions;
-  const box = document.getElementById('review-list');
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var box = document.getElementById('review-list');
   box.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-  qs.forEach((q, i) => {
-    const userAns = reviewAnswers ? reviewAnswers[i] : null;
-    const isCorrect = userAns === q.correct;
+  var letters = ['A', 'B', 'C', 'D'];
+  qs.forEach(function(q, i){
+    var userAns = reviewAnswers ? reviewAnswers[i] : null;
+    var isCorrect = userAns === q.correct;
     if (filter === 'wrong' && isCorrect) return;
-    const card = document.createElement('div');
+    var card = document.createElement('div');
     card.className = 'review-card';
-    let optsHtml = '';
-    q.options.forEach((opt, oi) => {
-      let cls = '';
+    var optsHtml = '';
+    q.options.forEach(function(opt, oi){
+      var cls = '';
       if (oi === q.correct) cls = 'correct';
       else if (oi === userAns && !isCorrect) cls = 'wrong';
-      optsHtml += `<div class="review-opt ${cls}"><span class="letter">${letters[oi]}</span><span>${opt}</span></div>`;
+      optsHtml += '<div class="review-opt '+cls+'"><span class="letter">'+letters[oi]+'</span><span>'+opt+'</span></div>';
     });
-    card.innerHTML = `<div class="review-q-num"><span>${i + 1}-savol</span><span class="review-status ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? '✓ To\'g\'ri' : '✕ Xato'}</span></div>
-      <div class="review-q-text">${q.q}</div>
-      ${optsHtml}
-      <div class="review-explain"><b>Izoh:</b> ${q.explain || 'Izoh mavjud emas.'}</div>`;
+    card.innerHTML = '<div class="review-q-num"><span>' + (i + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To\'g\'ri' : '✕ Xato') + '</span></div>' +
+      '<div class="review-q-text">' + q.q + '</div>' + optsHtml +
+      '<div class="review-explain"><b>Izoh:</b> ' + (q.explain || 'Izoh mavjud emas.') + '</div>';
     box.appendChild(card);
   });
   if (box.innerHTML === '') box.innerHTML = '<div style="color:var(--text-gray);text-align:center;padding:30px;">Xatolar yo\'q!</div>';
