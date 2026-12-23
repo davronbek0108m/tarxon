@@ -20,7 +20,7 @@ HTML_PAGE = """
 <title>TARIXON</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);}
+:root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);--green:#22C55E;--red:#EF4444;--purple:#6366F1;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
 body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 18px;min-height:100vh;}
 .page{display:none;animation:fadeIn .25s ease-in-out;}
@@ -89,11 +89,42 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .topic-name{font-size:14px;font-weight:600;color:#fff;}
 .topic-count{font-size:11px;color:var(--text-gray);margin-top:2px;}
 
-/* === Test === */
-.test-run-card{background:var(--bg-card);border-radius:18px;padding:18px;border:1px solid #1B2338;}
-.test-option{background:#1B2338;border:1px solid #2A3448;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;text-align:left;cursor:pointer;transition:.2s;}
-.test-option:active{background:var(--gold);color:#0B0F19;}
-.test-result{color:var(--gold);font-size:18px;font-weight:700;text-align:center;padding:20px 0;}
+/* === TEST INTERFEYSI (skrinshotdek) === */
+.test-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.test-badge{background:#1B2338;color:var(--text-gray);padding:6px 12px;border-radius:10px;font-size:12px;font-weight:600;}
+.test-finish{background:var(--green);color:#fff;border:none;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;}
+.test-progress-bar{height:4px;background:#1B2338;border-radius:4px;margin-bottom:18px;overflow:hidden;}
+.test-progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s;}
+.test-question-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--text-gray);}
+.test-question-text{font-size:17px;line-height:1.5;font-weight:500;margin-bottom:20px;}
+.opt-btn{display:flex;align-items:center;gap:14px;width:100%;background:#131A2A;border:1px solid #2A3448;border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;transition:.2s;text-align:left;color:#fff;}
+.opt-btn:active{transform:scale(.99);}
+.opt-btn.selected{border-color:var(--gold);background:#1E2A1E;}
+.opt-letter{width:34px;height:34px;border-radius:10px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-gray);flex-shrink:0;}
+.opt-btn.selected .opt-letter{background:var(--gold);color:#0B0F19;}
+.opt-btn.correct{border-color:var(--green);background:rgba(34,197,94,.15);}
+.opt-btn.correct .opt-letter{background:var(--green);color:#fff;}
+.opt-btn.wrong{border-color:var(--red);background:rgba(239,68,68,.12);}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#fff;}
+.test-nav-row{display:flex;gap:10px;margin-top:20px;}
+.btn-nav{flex:1;padding:14px;border-radius:14px;border:none;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-prev{background:#1B2338;color:#fff;}
+.btn-next{background:var(--purple);color:#fff;}
+
+/* === NATIJA EKRANI === */
+.result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0;}
+.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px;}
+.result-circle svg{transform:rotate(-90deg);}
+.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12;}
+.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round;transition:.5s;}
+.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800;}
+.result-title{font-size:22px;font-weight:700;margin-bottom:6px;text-align:center;}
+.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center;}
+.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px;}
+.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center;}
+.res-box .num{font-size:22px;font-weight:800;}
+.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px;}
+.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
 </style>
 </head>
 <body>
@@ -183,14 +214,39 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 
 <!-- ================= TEST YECHISH ================= -->
 <div id="page-test-run" class="page">
-  <div class="section-title" style="margin-top:5px;">
-    <h2 id="test-title">Test</h2>
-    <span id="test-progress">1 / 3</span>
+  <div class="test-topbar">
+    <div class="test-badge">⏱ Vaqtsiz</div>
+    <button class="test-finish" onclick="finishTest()">✓ Tugatish</button>
   </div>
-  <div class="test-run-card">
-    <h3 id="test-question" style="font-size:17px;margin-bottom:14px;"></h3>
-    <div id="test-options" style="display:flex;flex-direction:column;gap:10px;"></div>
-    <button class="btn-sm" style="margin-top:16px;background:#334155;color:#fff;" onclick="goBackToTopics()">← Mavzularga qaytish</button>
+  <div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div>
+  <div class="test-question-meta">
+    <span id="test-progress">Savol 1 / 3</span>
+    <span id="test-marked">0/3 belgilandi</span>
+  </div>
+  <div class="test-question-text" id="test-question"></div>
+  <div id="test-options"></div>
+  <div class="test-nav-row">
+    <button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button>
+    <button class="btn-nav btn-next" onclick="nextQuestion()">Keyingi ›</button>
+  </div>
+</div>
+
+<!-- ================= NATIJA ================= -->
+<div id="page-result" class="page">
+  <div class="result-wrap">
+    <div class="result-circle">
+      <svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg>
+      <div class="result-pct" id="result-pct">0%</div>
+    </div>
+    <div class="result-title" id="result-title">Yana mashq qilish kerak 💪</div>
+    <div class="result-sub" id="result-sub">Test nomi</div>
+    <div class="result-stats">
+      <div class="res-box"><div class="num" style="color:var(--green);" id="res-correct">0</div><div class="lbl">To'g'ri</div></div>
+      <div class="res-box"><div class="num" style="color:var(--red);" id="res-wrong">0</div><div class="lbl">Xato</div></div>
+      <div class="res-box"><div class="num" style="color:var(--text-gray);" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div>
+    </div>
+    <button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button>
+    <button class="btn-sm" style="background:#334155;color:#fff;margin-top:12px;width:100%;" onclick="goBackToTopics()">← Mavzularga qaytish</button>
   </div>
 </div>
 
@@ -298,7 +354,7 @@ const testBooks = {
 let currentBook = null;
 let currentTopicIndex = 0;
 let currentIndex = 0;
-let score = 0;
+let answers = []; // user tanlagan javoblar
 
 function openBook(bookName) {
   currentBook = bookName;
@@ -322,105 +378,67 @@ function openBook(bookName) {
 function startTopic(idx) {
   currentTopicIndex = idx;
   currentIndex = 0;
-  score = 0;
-  document.getElementById('test-title').innerText = testBooks[currentBook][idx].title;
+  const qs = testBooks[currentBook][idx].questions;
+  answers = new Array(qs.length).fill(null);
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-test-run').classList.add('active');
   showQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showQuestion() {
-  const q = testBooks[currentBook][currentTopicIndex].questions[currentIndex];
-  const total = testBooks[currentBook][currentTopicIndex].questions.length;
-  document.getElementById('test-progress').innerText = `${currentIndex + 1} / ${total}`;
+  const qs = testBooks[currentBook][currentTopicIndex].questions;
+  const q = qs[currentIndex];
+  const total = qs.length;
+  document.getElementById('test-progress').innerText = `Savol ${currentIndex + 1} / ${total}`;
+  const marked = answers.filter(a => a !== null).length;
+  document.getElementById('test-marked').innerText = `${marked}/${total} belgilandi`;
+  document.getElementById('test-progress-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
   document.getElementById('test-question').innerText = q.q;
+
   const opts = document.getElementById('test-options');
   opts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
   q.options.forEach((opt, i) => {
     const btn = document.createElement('button');
-    btn.className = 'test-option';
-    btn.innerText = opt;
+    btn.className = 'opt-btn' + (answers[currentIndex] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
     btn.onclick = () => selectAnswer(i);
     opts.appendChild(btn);
   });
 }
 
-function selectAnswer(selected) {
-  const q = testBooks[currentBook][currentTopicIndex].questions[currentIndex];
-  if (selected === q.correct) score++;
-  currentIndex++;
-  if (currentIndex < testBooks[currentBook][currentTopicIndex].questions.length) {
+function selectAnswer(i) {
+  answers[currentIndex] = i;
+  showQuestion();
+}
+
+function nextQuestion() {
+  const qs = testBooks[currentBook][currentTopicIndex].questions;
+  if (currentIndex < qs.length - 1) {
+    currentIndex++;
     showQuestion();
   } else {
-    showResult();
+    finishTest();
   }
 }
 
-function showResult() {
-  const total = testBooks[currentBook][currentTopicIndex].questions.length;
-  document.getElementById('test-question').innerText = "Test yakunlandi!";
-  document.getElementById('test-options').innerHTML = `<div class="test-result">To'g'ri javoblar: ${score} / ${total}</div>`;
-  document.getElementById('test-progress').innerText = "Natija";
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    showQuestion();
+  }
 }
 
-function goBackToTests() {
+function finishTest() {
+  const qs = testBooks[currentBook][currentTopicIndex].questions;
+  let correct = 0, wrong = 0, unanswered = 0;
+  qs.forEach((q, i) => {
+    if (answers[i] === null) unanswered++;
+    else if (answers[i] === q.correct) correct++;
+    else wrong++;
+  });
+  const pct = Math.round((correct / qs.length) * 100);
+
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-tests').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function goBackToTopics() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-topics').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-renderFolders('guides-grid', guidesData, false);
-renderFolders('tests-grid', testsData, true);
-</script>
-</body>
-</html>
-"""
-
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-type", "text/html; charset=utf-8")
-        self.end_headers()
-        self.wfile.write(HTML_PAGE.encode("utf-8"))
-    def log_message(self, format, *args):
-        pass
-
-async def handle_ping(request):
-    return web.Response(text=HTML_PAGE, content_type="text/html")
-
-async def start_web_server():
-    app = web.Application()
-    app.router.add_get("/", handle_ping)
-    app.router.add_get("/health", handle_ping)
-    port = int(os.environ.get("PORT", 10000))
-    runner = web.AppRunner(app)
-    await runner.setup()
-    site = web.TCPSite(runner, "0.0.0.0", port)
-    await site.start()
-
-bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
-dp = Dispatcher()
-
-@dp.message(Command("start"))
-async def start_handler(message: types.Message):
-    user_id = message.from_user.id
-    username = message.from_user.first_name or "Foydalanuvchi"
-    web_app = WebAppInfo(url=f"{WEBAPP_URL}?id={user_id}&name={username}")
-    keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
-    await message.answer(
-        f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
-        reply_markup=keyboard
-    )
-
-async def main():
-    await start_web_server()
-    await dp.start_polling(bot)
-
-if __name__ == "__main__":
-    asyncio.run(main())
+  document.getElementById('page-result').classList.add('active');
