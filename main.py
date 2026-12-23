@@ -204,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
 from aiohttp import web
 
 async def handle_ping(request):
-    return web.Response(text="TARIXON bot is live!")
+    return web.Response(text=HTML_PAGE, content_type="text/html")
 
 async def start_web_server():
     app = web.Application()
