@@ -7,11 +7,11 @@ from aiogram.filters import Command
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
 import asyncio
+from aiohttp import web
 
 # ================= SOZLAMALAR =================
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "9054114774:AAEMoWobSa0TxKWrxyMQxXm-Iwhsp7GHN30")
-# Replit beradigan havola (pastda tushuntirilgan)
-WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarixon.sizning-username.repl.co")
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarixon.onrender.com")
 
 # ================= HTML SAHIFA =================
 HTML_PAGE = """
@@ -83,99 +83,113 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-gray);font-size:10px;cursor:pointer;padding:6px 12px;border-radius:12px;transition:.2s;flex:1;}
 .nav-item.active{color:var(--gold);background:#1B2338;}
 .nav-icon{font-size:20px;}
+
+/* === YANGI: Papkalar dizayni === */
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;}
+.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:12px;color:#D6F5DF;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:.2s;}
+.folder-card:active{transform:scale(.98);border-color:var(--gold);}
+.folder-card .f-icon{font-size:22px;}
+.folder-card .f-name{font-size:13px;font-weight:600;line-height:1.3;}
 </style>
 </head>
 <body>
+
 <div id="page-home" class="page active">
-<div class="header">
-<div class="header-left">
-<div class="brand">TARIXON · Tarix sari ishonchli qadam!</div>
-<h1>Xush kelibsiz,<br><span id="username">Sardorbek</span></h1>
+  <div class="header">
+    <div class="header-left">
+      <div class="brand">TARIXON · Tarix sari ishonchli qadam!</div>
+      <h1>Xush kelibsiz,<br><span id="username">Sardorbek</span></h1>
+    </div>
+    <div class="avatar">🏛️</div>
+  </div>
+
+  <div class="section-title"><h2>Faol kurs</h2><span>4 / 8 mavzu</span></div>
+
+  <div class="active-course-card">
+    <div class="badge-top">Tarix · Bepul</div>
+    <div class="history-visual">
+      <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="70" r="60" stroke="#E5B84B" stroke-opacity="0.15" stroke-width="1.5"/>
+        <circle cx="110" cy="70" r="45" stroke="#E5B84B" stroke-opacity="0.25" stroke-width="1"/>
+        <rect x="85" y="110" width="50" height="14" rx="3" fill="#C08457"/>
+        <rect x="90" y="102" width="40" height="10" rx="2" fill="#E5B84B"/>
+        <rect x="98" y="50" width="24" height="54" rx="3" fill="#E5B84B"/>
+        <rect x="102" y="55" width="6" height="44" fill="#0B0F19" opacity="0.25"/>
+        <rect x="112" y="55" width="6" height="44" fill="#0B0F19" opacity="0.25"/>
+        <path d="M98 50 Q110 18 122 50 Z" fill="#E5B84B"/>
+        <circle cx="110" cy="22" r="5" fill="#F5D061"/>
+        <rect x="72" y="80" width="12" height="32" rx="2" fill="#C08457" opacity="0.8"/>
+        <path d="M72 80 Q78 62 84 80 Z" fill="#C08457" opacity="0.8"/>
+        <rect x="136" y="80" width="12" height="32" rx="2" fill="#C08457" opacity="0.8"/>
+        <path d="M136 80 Q142 62 148 80 Z" fill="#C08457" opacity="0.8"/>
+        <path d="M145 95 L165 90 L165 110 L145 115 Z" fill="#E5B84B" opacity="0.7"/>
+        <path d="M165 90 L185 95 L185 115 L165 110 Z" fill="#C08457" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="course-info-row">
+      <div class="course-info">
+        <h3>O'zbekiston tarixi</h3>
+        <p>Qadimgi davrdan hozirgacha · 8 mavzu</p>
+        <div class="next-lesson">Keyingi: 5-mavzu ·<br>Amir Temur davri</div>
+      </div>
+      <div class="progress-circle">
+        <svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fill" cx="30" cy="30" r="24"/></svg>
+        <div class="progress-text">50%</div>
+      </div>
+    </div>
+    <button class="btn-continue" onclick="alert('Tarix kursi davom ettirilmoqda...')">Davom ettirish ›</button>
+  </div>
+
+  <h2 style="font-size:20px;margin-bottom:12px;">Davrlar</h2>
+  <div class="categories">
+    <div class="cat-pill active">Barchasi</div>
+    <div class="cat-pill">Qadimgi tarix</div>
+    <div class="cat-pill">O'rta asrlar</div>
+    <div class="cat-pill">Yangi davr</div>
+    <div class="cat-pill">Mustaqillik</div>
+    <div class="cat-pill">Jahon tarixi</div>
+  </div>
+
+  <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div>
+  <div class="recommended-scroll">
+    <div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div>
+    <div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">📜</div></div>
+    <div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">🏯</div></div>
+  </div>
 </div>
-<div class="avatar">🏛️</div>
-</div>
-<div class="section-title"><h2>Faol kurs</h2><span>4 / 8 mavzu</span></div>
-<div class="active-course-card">
-<div class="badge-top">Tarix · Bepul</div>
-<div class="history-visual">
-<svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="110" cy="70" r="60" stroke="#E5B84B" stroke-opacity="0.15" stroke-width="1.5"/>
-<circle cx="110" cy="70" r="45" stroke="#E5B84B" stroke-opacity="0.25" stroke-width="1"/>
-<rect x="85" y="110" width="50" height="14" rx="3" fill="#C08457"/>
-<rect x="90" y="102" width="40" height="10" rx="2" fill="#E5B84B"/>
-<rect x="98" y="50" width="24" height="54" rx="3" fill="#E5B84B"/>
-<rect x="102" y="55" width="6" height="44" fill="#0B0F19" opacity="0.25"/>
-<rect x="112" y="55" width="6" height="44" fill="#0B0F19" opacity="0.25"/>
-<path d="M98 50 Q110 18 122 50 Z" fill="#E5B84B"/>
-<circle cx="110" cy="22" r="5" fill="#F5D061"/>
-<rect x="72" y="80" width="12" height="32" rx="2" fill="#C08457" opacity="0.8"/>
-<path d="M72 80 Q78 62 84 80 Z" fill="#C08457" opacity="0.8"/>
-<rect x="136" y="80" width="12" height="32" rx="2" fill="#C08457" opacity="0.8"/>
-<path d="M136 80 Q142 62 148 80 Z" fill="#C08457" opacity="0.8"/>
-<path d="M145 95 L165 90 L165 110 L145 115 Z" fill="#E5B84B" opacity="0.7"/>
-<path d="M165 90 L185 95 L185 115 L165 110 Z" fill="#C08457" opacity="0.7"/>
-</svg>
-</div>
-<div class="course-info-row">
-<div class="course-info">
-<h3>O'zbekiston tarixi</h3>
-<p>Qadimgi davrdan hozirgacha · 8 mavzu</p>
-<div class="next-lesson">Keyingi: 5-mavzu ·<br>Amir Temur davri</div>
-</div>
-<div class="progress-circle">
-<svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fill" cx="30" cy="30" r="24"/></svg>
-<div class="progress-text">50%</div>
-</div>
-</div>
-<button class="btn-continue" onclick="alert('Tarix kursi davom ettirilmoqda...')">Davom ettirish ›</button>
-</div>
-<h2 style="font-size:20px;margin-bottom:12px;">Davrlar</h2>
-<div class="categories">
-<div class="cat-pill active">Barchasi</div>
-<div class="cat-pill">Qadimgi tarix</div>
-<div class="cat-pill">O'rta asrlar</div>
-<div class="cat-pill">Yangi davr</div>
-<div class="cat-pill">Mustaqillik</div>
-<div class="cat-pill">Jahon tarixi</div>
-</div>
-<div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div>
-<div class="recommended-scroll">
-<div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div>
-<div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">📜</div></div>
-<div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">🏯</div></div>
-</div>
-</div>
+
+<!-- ================= QO'LLANMALAR ================= -->
 <div id="page-guides" class="page">
-<div class="section-title" style="margin-top:5px;"><h2>Qo'llanmalar</h2><span>Xronologiya & Matn</span></div>
-<div class="list-item"><div class="list-icon">📜</div><div class="list-text"><h4>O'zbekiston tarixi — Xronologiya</h4><p>Qadimdan bugungacha · 48 sahifa</p></div></div>
-<div class="list-item"><div class="list-icon">👑</div><div class="list-text"><h4>Tarixiy shaxslar</h4><p>Amir Temur, Bobur, Jaloliddin · 24 sahifa</p></div></div>
-<div class="list-item"><div class="list-icon">📅</div><div class="list-text"><h4>Muhim sanalar va voqealar</h4><p>Mil. avv. IV asr — 1991-yil</p></div></div>
-<div class="list-item"><div class="list-icon">🗺️</div><div class="list-text"><h4>Tarixiy xaritalar</h4><p>Davlatlar chegaralari · 12 xarita</p></div></div>
+  <div class="section-title" style="margin-top:5px;"><h2>Qo'llanmalar</h2><span>11 ta papka</span></div>
+  <div class="folder-grid" id="guides-grid"></div>
 </div>
+
+<!-- ================= TESTLAR ================= -->
 <div id="page-tests" class="page">
-<div class="section-title" style="margin-top:5px;"><h2>Testlar</h2><span>0 / 12 bajarilgan</span></div>
-<div class="test-card"><h4>Qadimgi davr: Baqtriya va So'g'diyona</h4><p>10 savol · 15 daqiqa · Oson</p><div class="test-meta"><span>+50 ball</span><button class="btn-sm">Boshlash</button></div></div>
-<div class="test-card"><h4>Islom davri: Somoniylar</h4><p>15 savol · 20 daqiqa · O'rta</p><div class="test-meta"><span>+80 ball</span><button class="btn-sm">Boshlash</button></div></div>
-<div class="test-card"><h4>Amir Temur va Temuriylar</h4><p>20 savol · 25 daqiqa · O'rta</p><div class="test-meta"><span>+100 ball</span><button class="btn-sm">Boshlash</button></div></div>
-<div class="test-card"><h4>Mustaqillik davri</h4><p>25 savol · 30 daqiqa · Qiyin</p><div class="test-meta"><span>+120 ball</span><button class="btn-sm">Boshlash</button></div></div>
+  <div class="section-title" style="margin-top:5px;"><h2>Testlar</h2><span>11 ta papka</span></div>
+  <div class="folder-grid" id="tests-grid"></div>
 </div>
+
+<!-- ================= PROFIL ================= -->
 <div id="page-profile" class="page">
-<div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Sardorbek</h3><p>ID: <span id="profile-id">0</span></p></div>
-<div class="stats-grid">
-<div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div>
-<div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div>
-<div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div>
+  <div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Sardorbek</h3><p>ID: <span id="profile-id">0</span></p></div>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div>
+    <div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div>
+    <div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div>
+  </div>
+  <div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div>
+  <div class="list-item"><div class="list-icon">🔗</div><div class="list-text"><h4>Ilovani ulashish</h4><p>Do'stlaringizga tavsiya qiling</p></div></div>
+  <div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam va qo'llab-quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
 </div>
-<div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div>
-<div class="list-item"><div class="list-icon">🔗</div><div class="list-text"><h4>Ilovani ulashish</h4><p>Do'stlaringizga tavsiya qiling</p></div></div>
-<div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam va qo'llab-quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
-</div>
+
 <div class="bottom-nav">
-<div class="nav-item active" data-page="home"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
-<div class="nav-item" data-page="guides"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
-<div class="nav-item" data-page="tests"><div class="nav-icon">📝</div><span>Testlar</span></div>
-<div class="nav-item" data-page="profile"><div class="nav-icon">👤</div><span>Profil</span></div>
+  <div class="nav-item active" data-page="home"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
+  <div class="nav-item" data-page="guides"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
+  <div class="nav-item" data-page="tests"><div class="nav-icon">📝</div><span>Testlar</span></div>
+  <div class="nav-item" data-page="profile"><div class="nav-icon">👤</div><span>Profil</span></div>
 </div>
+
 <script>
 const tg=window.Telegram.WebApp;tg.expand();tg.setHeaderColor('#0B0F19');tg.setBackgroundColor('#0B0F19');
 const p=new URLSearchParams(window.location.search);
@@ -184,24 +198,65 @@ const ui=p.get('id')||tg.initDataUnsafe?.user?.id||'0';
 document.getElementById('username').innerText=un;
 document.getElementById('profile-name').innerText=un;
 document.getElementById('profile-id').innerText=ui;
+
 document.querySelectorAll('.cat-pill').forEach(pill=>{pill.addEventListener('click',()=>{document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));pill.classList.add('active');});});
-document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const pg=item.getAttribute('data-page');document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));item.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+pg).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});});});
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const pg=item.getAttribute('data-page');
+    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+pg).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// === YANGI: 11 ta papka ===
+const folderNames = [
+  "6-Qadimgi dunyo tarixi 2022",
+  "7-Jahon tarixi 2022",
+  "7-O'zbekiston tarixi 2022",
+  "8-Jahon tarixi 2024",
+  "8-O'zbekiston tarixi 2023",
+  "9-Jahon tarixi 2024",
+  "9-O'zbekiston tarixi 2024",
+  "10-Jahon tarixi 2022",
+  "10-O'zbekiston tarixi 2022",
+  "11-Jahon tarixi 2025",
+  "11-O'zbekiston tarixi 2025"
+];
+
+function renderFolders(containerId) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  grid.innerHTML = '';
+  folderNames.forEach(name => {
+    const div = document.createElement('div');
+    div.className = 'folder-card';
+    div.innerHTML = `<div class="f-icon">📁</div><div class="f-name">${name}</div>`;
+    div.onclick = () => alert(name + ' ochildi');
+    grid.appendChild(div);
+  });
+}
+
+renderFolders('guides-grid');
+renderFolders('tests-grid');
 </script>
 </body>
 </html>
 """
 
-# ================= VEB-SERVER (HTML ni ko'rsatish uchun) =================
+# ================= VEB-SERVER =================
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(HTML_PAGE.encode("utf-8"))
-    def log_message(self, format, *args):
-        pass  # loglarni o'chirish
 
-from aiohttp import web
+    def log_message(self, format, *args):
+        pass
 
 async def handle_ping(request):
     return web.Response(text=HTML_PAGE, content_type="text/html")
@@ -227,12 +282,10 @@ dp = Dispatcher()
 async def start_handler(message: types.Message):
     user_id = message.from_user.id
     username = message.from_user.first_name or "Foydalanuvchi"
-
     web_app = WebAppInfo(url=f"{WEBAPP_URL}?id={user_id}&name={username}")
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]]
     )
-
     await message.answer(
         f"Salom, <b>{username}</b>!\n\n"
         f"<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\n"
