@@ -1,4 +1,5 @@
 import os
+import json
 import asyncio
 from urllib.parse import urlencode
 from aiogram import Bot, Dispatcher, types
@@ -7,6 +8,8 @@ from aiogram.filters import Command
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
 from aiohttp import web
+
+from tests import TEST_BOOKS
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
@@ -137,23 +140,7 @@ function renderFolders(id, data, isTest) {
 var guidesData = folderNames.map(function(n) { return { name: n, icon: '📜' }; });
 var testsData = folderNames.map(function(n) { return { name: n, icon: '🏆' }; });
 
-var testBooks = {
-"6-Qadimgi dunyo tarixi 2022": [
-  { title: "1-mavzu: Ibtidoiy jamoa tuzumi", questions: [
-    { q: "Ibtidoiy jamoa tuzumi qachon boshlangan?", options: ["Mil. avv. 2 mln yil","Mil. avv. 100 ming yil","Mil. avv. 10 ming yil","Milodiy 100-yil"], correct: 0, explain: "Ibtidoiy jamoa tuzumi taxminan mil. avv. 2 million yil avval boshlangan." },
-    { q: "Ibtidoiy odamlar qanday yashagan?", options: ["Alohida","Jamoa bo'lib","Shaharlarda","Qal'alarda"], correct: 1, explain: "Ibtidoiy odamlar oziq-ovqat izlab jamoa bo'lib yashagan." }
-  ]},
-  { title: "2-mavzu: Qadimgi Misr", questions: [
-    { q: "Qadimgi Misr qaysi daryo bo'yida shakllangan?", options: ["Nil","Tigr","Frot","Amudaryo"], correct: 0, explain: "Misr sivilizatsiyasi Nil bo'yida shakllangan." },
-    { q: "Misrning birinchi faraoni kim bo'lgan?", options: ["Tutmos","Narmer","Ramzes","Xeops"], correct: 1, explain: "Narmer Misrni birlashtirgan ilk faraon sifatida ko'rsatiladi." }
-  ]}
-],
-"7-Jahon tarixi 2022": [
-  { title: "1-mavzu: O'rta asrlar boshlanishi", questions: [
-    { q: "O'rta asrlar qaysi davrni qamrab oladi?", options: ["V–XV asrlar","III–VII asrlar","XV–XVIII asrlar","I–V asrlar"], correct: 0, explain: "O'rta asrlar odatda V asrdan XV asrgacha davom etgan." }
-  ]}
-]
-};
+var testBooks = ''' + json.dumps(TEST_BOOKS, ensure_ascii=False) + r''';
 
 var currentBook = null;
 var currentTopicIndex = 0;
