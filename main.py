@@ -66,53 +66,323 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 <div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
 <script>
 function showPage(pg, el) {
-  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
-  var target=document.getElementById('page-'+pg); if(target) target.classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
-  if(el) el.classList.add('active');
-  window.scrollTo(0,0);
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+  var target = document.getElementById('page-' + pg);
+  if (target) target.classList.add('active');
+  var navs = document.querySelectorAll('.nav-item');
+  for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
 }
-try { var tg=window.Telegram&&window.Telegram.WebApp; if(tg){tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor('#0B0F19');if(tg.setBackgroundColor)tg.setBackgroundColor('#0B0F19');} } catch(e){}
-var params=new URLSearchParams(window.location.search);
-var tgUser=null;try{tgUser=window.Telegram.WebApp.initDataUnsafe.user||null;}catch(e){}
-var un=params.get('name')||(tgUser&&tgUser.first_name)||'Foydalanuvchi';
-var ui=params.get('id')||(tgUser&&tgUser.id)||'0';
-document.getElementById('username').innerText=un;document.getElementById('profile-name').innerText=un;document.getElementById('profile-id').innerText=ui;
-document.querySelectorAll('.cat-pill').forEach(function(p){p.onclick=function(){document.querySelectorAll('.cat-pill').forEach(function(x){x.classList.remove('active')});this.classList.add('active')}});
-var folderNames=["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
-function renderFolders(id,data,isTest){var grid=document.getElementById(id);if(!grid)return;grid.innerHTML='';data.forEach(function(item){var div=document.createElement('div');div.className='folder-card';var icon=document.createElement('span');icon.className='f-icon';icon.textContent=item.icon;var name=document.createElement('span');name.className='f-name';name.textContent=item.name;div.appendChild(icon);div.appendChild(name);div.onclick=function(){if(isTest)openBook(item.name);else alert(item.name+' qo‘llanmasi uchun PDF hali biriktirilmagan')};grid.appendChild(div)})}
-var guidesData=folderNames.map(function(n){return{name:n,icon:'📜'}});var testsData=folderNames.map(function(n){return{name:n,icon:'🏆'}});
-var testBooks={
-"6-Qadimgi dunyo tarixi 2022":[
-{title:"1-mavzu: Ibtidoiy jamoa tuzumi",questions:[
-{q:"Ibtidoiy jamoa tuzumi qachon boshlangan?",options:["Mil. avv. 2 mln yil","Mil. avv. 100 ming yil","Mil. avv. 10 ming yil","Milodiy 100-yil"],correct:0,explain:"Ibtidoiy jamoa tuzumi taxminan mil. avv. 2 million yil avval boshlangan."},
-{q:"Ibtidoiy odamlar qanday yashagan?",options:["Alohida","Jamoa bo'lib","Shaharlarda","Qal'alarda"],correct:1,explain:"Ibtidoiy odamlar oziq-ovqat izlab jamoa bo'lib yashagan."}]},
-{title:"2-mavzu: Qadimgi Misr",questions:[
-{q:"Qadimgi Misr qaysi daryo bo'yida shakllangan?",options:["Nil","Tigr","Frot","Amudaryo"],correct:0,explain:"Misr sivilizatsiyasi Nil bo'yida shakllangan."},
-{q:"Misrning birinchi faraoni kim bo'lgan?",options:["Tutmos","Narmer","Ramzes","Xeops"],correct:1,explain:"Narmer Misrni birlashtirgan ilk faraon sifatida ko'rsatiladi."}]}],
-"7-Jahon tarixi 2022":[{title:"1-mavzu: O'rta asrlar boshlanishi",questions:[{q:"O'rta asrlar qaysi davrni qamrab oladi?",options:["V–XV asrlar","III–VII asrlar","XV–XVIII asrlar","I–V asrlar"],correct:0,explain:"O'rta asrlar odatda V asrdan XV asrgacha davom etgan."}]}]
+try {
+  if (window.Telegram && window.Telegram.WebApp) {
+    var tg = window.Telegram.WebApp;
+    if (tg.ready) tg.ready();
+    if (tg.expand) tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0B0F19');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0F19');
+  }
+} catch (e) {}
+
+var params = new URLSearchParams(window.location.search);
+var tgUser = null;
+try {
+  if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe) {
+    tgUser = window.Telegram.WebApp.initDataUnsafe.user || null;
+  }
+} catch (e) {}
+var un = params.get('name') || (tgUser && tgUser.first_name) || 'Foydalanuvchi';
+var ui = params.get('id') || (tgUser && tgUser.id) || '0';
+document.getElementById('username').innerText = un;
+document.getElementById('profile-name').innerText = un;
+document.getElementById('profile-id').innerText = ui;
+
+var pills = document.querySelectorAll('.cat-pill');
+for (var pi = 0; pi < pills.length; pi++) {
+  pills[pi].onclick = function() {
+    var all = document.querySelectorAll('.cat-pill');
+    for (var k = 0; k < all.length; k++) all[k].classList.remove('active');
+    this.classList.add('active');
+  };
+}
+
+var folderNames = ["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
+
+function renderFolders(id, data, isTest) {
+  var grid = document.getElementById(id);
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (var i = 0; i < data.length; i++) {
+    (function(item) {
+      var div = document.createElement('div');
+      div.className = 'folder-card';
+      var icon = document.createElement('span');
+      icon.className = 'f-icon';
+      icon.textContent = item.icon;
+      var name = document.createElement('span');
+      name.className = 'f-name';
+      name.textContent = item.name;
+      div.appendChild(icon);
+      div.appendChild(name);
+      div.onclick = function() {
+        if (isTest) openBook(item.name);
+        else alert(item.name + ' qo‘llanmasi uchun PDF hali biriktirilmagan');
+      };
+      grid.appendChild(div);
+    })(data[i]);
+  }
+}
+
+var guidesData = folderNames.map(function(n) { return { name: n, icon: '📜' }; });
+var testsData = folderNames.map(function(n) { return { name: n, icon: '🏆' }; });
+
+var testBooks = {
+"6-Qadimgi dunyo tarixi 2022": [
+  { title: "1-mavzu: Ibtidoiy jamoa tuzumi", questions: [
+    { q: "Ibtidoiy jamoa tuzumi qachon boshlangan?", options: ["Mil. avv. 2 mln yil","Mil. avv. 100 ming yil","Mil. avv. 10 ming yil","Milodiy 100-yil"], correct: 0, explain: "Ibtidoiy jamoa tuzumi taxminan mil. avv. 2 million yil avval boshlangan." },
+    { q: "Ibtidoiy odamlar qanday yashagan?", options: ["Alohida","Jamoa bo'lib","Shaharlarda","Qal'alarda"], correct: 1, explain: "Ibtidoiy odamlar oziq-ovqat izlab jamoa bo'lib yashagan." }
+  ]},
+  { title: "2-mavzu: Qadimgi Misr", questions: [
+    { q: "Qadimgi Misr qaysi daryo bo'yida shakllangan?", options: ["Nil","Tigr","Frot","Amudaryo"], correct: 0, explain: "Misr sivilizatsiyasi Nil bo'yida shakllangan." },
+    { q: "Misrning birinchi faraoni kim bo'lgan?", options: ["Tutmos","Narmer","Ramzes","Xeops"], correct: 1, explain: "Narmer Misrni birlashtirgan ilk faraon sifatida ko'rsatiladi." }
+  ]}
+],
+"7-Jahon tarixi 2022": [
+  { title: "1-mavzu: O'rta asrlar boshlanishi", questions: [
+    { q: "O'rta asrlar qaysi davrni qamrab oladi?", options: ["V–XV asrlar","III–VII asrlar","XV–XVIII asrlar","I–V asrlar"], correct: 0, explain: "O'rta asrlar odatda V asrdan XV asrgacha davom etgan." }
+  ]}
+]
 };
-var currentBook=null,currentTopicIndex=0,currentIndex=0,answers=[],attempts={};
-try{attempts=JSON.parse(localStorage.getItem('tarxon_attempts')||'{}')}catch(e){attempts={}};
-function switchPage(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});var p=document.getElementById('page-'+id);if(p)p.classList.add('active');window.scrollTo(0,0)}
-function openBook(bookName){currentBook=bookName;var topics=testBooks[bookName]||[];document.getElementById('topics-title').innerText=bookName;document.getElementById('topics-count').innerText=topics.length+' mavzu';var list=document.getElementById('topics-list');list.innerHTML='';if(!topics.length){list.innerHTML='<div style="color:#8A94A6;padding:20px;text-align:center">Bu kitob uchun testlar hali kiritilmagan.</div>'}topics.forEach(function(topic,idx){var div=document.createElement('div');div.className='topic-item';var icon=document.createElement('span');icon.className='topic-icon';icon.textContent='📝';var content=document.createElement('div');var title=document.createElement('div');title.className='topic-name';title.textContent=topic.title;var count=document.createElement('div');count.className='topic-count';count.textContent=topic.questions.length+' savol';content.appendChild(title);content.appendChild(count);div.appendChild(icon);div.appendChild(content);div.onclick=function(){openIntro(idx)};list.appendChild(div)});switchPage('topics')}
-function openIntro(idx){currentTopicIndex=idx;var topic=testBooks[currentBook][idx];var prev=attempts[currentBook+'_'+idx]||[];document.getElementById('intro-title').innerText=topic.title;document.getElementById('intro-meta').innerText='📋 '+topic.questions.length+' savol · ⏱ Vaqtsiz';document.getElementById('intro-warn').style.display=prev.length?'block':'none';document.getElementById('start-btn').innerText=prev.length?'↻ Qayta ishlash':'▷ Boshlash';switchPage('test-intro')}
-function startTopic(){var qs=testBooks[currentBook][currentTopicIndex].questions;if(!qs||!qs.length){alert('Test savollari topilmadi');return}currentIndex=0;answers=qs.map(function(){return null});switchPage('test-run');showQuestion()}
-function showQuestion(){var qs=testBooks[currentBook][currentTopicIndex].questions,q=qs[currentIndex],total=qs.length;document.getElementById('test-progress').innerText='Savol '+(currentIndex+1)+' / '+total;var marked=answers.filter(function(a){return a!==null}).length;document.getElementById('test-marked').innerText=marked+'/'+total+' belgilandi';document.getElementById('test-progress-fill').style.width=((currentIndex+1)/total*100)+'%';document.getElementById('test-question').innerText=q.q;var opts=document.getElementById('test-options');opts.innerHTML='';['A','B','C','D'].forEach(function(letter,i){if(i>=q.options.length)return;var btn=document.createElement('button');btn.className='opt-btn'+(answers[currentIndex]===i?' selected':'');var lab=document.createElement('span');lab.className='opt-letter';lab.textContent=letter;var txt=document.createElement('span');txt.textContent=q.options[i];btn.appendChild(lab);btn.appendChild(txt);btn.onclick=function(){answers[currentIndex]=i;showQuestion()};opts.appendChild(btn)})}
-function nextQuestion(){var qs=testBooks[currentBook][currentTopicIndex].questions;if(currentIndex<qs.length-1){currentIndex++;showQuestion()}else finishTest()}
-function prevQuestion(){if(currentIndex>0){currentIndex--;showQuestion()}}
-function finishTest(){var qs=testBooks[currentBook][currentTopicIndex].questions;if(!qs||!qs.length)return;var correct=0,wrong=0,unanswered=0;qs.forEach(function(q,i){if(answers[i]===null)unanswered++;else if(answers[i]===q.correct)correct++;else wrong++});var pct=Math.round(correct/qs.length*100),key=currentBook+'_'+currentTopicIndex;if(!attempts[key])attempts[key]=[];var ansCopy=answers.slice();attempts[key].push({date:new Date().toLocaleDateString('uz-UZ'),pct:pct,correct:correct,wrong:wrong,unanswered:unanswered,total:qs.length,answers:ansCopy});try{localStorage.setItem('tarxon_attempts',JSON.stringify(attempts))}catch(e){console.error('Natijalarni saqlash xatosi',e)}switchPage('result');document.getElementById('result-pct').innerText=pct+'%';var circle=document.getElementById('result-fill'),circ=2*Math.PI*68;circle.style.strokeDasharray=circ;circle.style.strokeDashoffset=circ*(1-pct/100);circle.style.stroke=pct>=70?'#22C55E':pct>=40?'#E5B84B':'#EF4444';document.getElementById('result-sub').innerText=testBooks[currentBook][currentTopicIndex].title;document.getElementById('res-correct').innerText=correct;document.getElementById('res-wrong').innerText=wrong;document.getElementById('res-unanswered').innerText=unanswered;document.getElementById('result-title').innerText=pct>=70?'Ajoyib natija! 🎉':pct>=40?'Yaxshi, davom eting 👍':'Yana mashq qilish kerak 💪'}
-function retryTest(){startTopic()}
-function goBackToTests(){switchPage('tests')}
-function goBackToTopics(){switchPage('topics')}
-function goBackToIntro(){switchPage('test-intro')}
-function goBackToResult(){switchPage('result')}
-function openResultsList(){var list=attempts[currentBook+'_'+currentTopicIndex]||[],box=document.getElementById('attempts-list');box.innerHTML='';if(!list.length){box.innerHTML='<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo‘q</div>'}list.slice().reverse().forEach(function(a,reverseIdx){var idx=list.length-1-reverseIdx,div=document.createElement('div');div.className='attempt-item';var cls=a.pct>=70?'high':a.pct>=40?'mid':'low';div.innerHTML='<div class="attempt-top"><span class="attempt-badge '+cls+'">'+a.pct+'%</span><span>›</span></div><div class="attempt-name">'+(idx+1)+'-urinish</div><div class="attempt-meta">📅 '+a.date+' · 🎯 '+a.correct+'/'+a.total+' ball</div>';div.onclick=function(){openReviewAttempt(a)};box.appendChild(div)});switchPage('attempts')}
-var reviewAnswers=null;
-function openReview(){var list=attempts[currentBook+'_'+currentTopicIndex]||[];reviewAnswers=list.length?list[list.length-1].answers:answers;showReview('wrong');switchPage('review')}
-function openReviewAttempt(attempt){reviewAnswers=attempt.answers;showReview('wrong');switchPage('review')}
-function showReview(filter){document.getElementById('tab-wrong').classList.toggle('active',filter==='wrong');document.getElementById('tab-all').classList.toggle('active',filter==='all');var qs=testBooks[currentBook][currentTopicIndex].questions,box=document.getElementById('review-list');box.innerHTML='';var letters=['A','B','C','D'];qs.forEach(function(q,qi){var userAns=reviewAnswers?reviewAnswers[qi]:null,isCorrect=userAns===q.correct;if(filter==='wrong'&&isCorrect)return;var card=document.createElement('div');card.className='review-card';var html='<div class="review-q-num"><span>'+(qi+1)+'-savol</span><span class="review-status '+(isCorrect?'correct':'wrong')+'">'+(isCorrect?'✓ To‘g‘ri':'✕ Xato')+'</span></div><div class="review-q-text"></div>';card.innerHTML=html;card.querySelector('.review-q-text').textContent=q.q;q.options.forEach(function(opt,oi){var cls=oi===q.correct?'correct':(oi===userAns&&!isCorrect?'wrong':'');var row=document.createElement('div');row.className='review-opt '+cls;var letter=document.createElement('span');letter.className='letter';letter.textContent=letters[oi];var text=document.createElement('span');text.textContent=opt;row.appendChild(letter);row.appendChild(text);card.appendChild(row)});var explain=document.createElement('div');explain.className='review-explain';var b=document.createElement('b');b.textContent='Izoh: ';explain.appendChild(b);explain.appendChild(document.createTextNode(q.explain||'Izoh mavjud emas.'));card.appendChild(explain);box.appendChild(card)});if(!box.innerHTML)box.innerHTML='<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>'}
-renderFolders('guides-grid',guidesData,false);renderFolders('tests-grid',testsData,true);
+
+var currentBook = null;
+var currentTopicIndex = 0;
+var currentIndex = 0;
+var answers = [];
+var attempts = {};
+try { attempts = JSON.parse(localStorage.getItem('tarxon_attempts') || '{}'); } catch(e) { attempts = {}; }
+
+function switchPage(id) {
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+  var p = document.getElementById('page-' + id);
+  if (p) p.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function openBook(bookName) {
+  currentBook = bookName;
+  var topics = testBooks[bookName] || [];
+  document.getElementById('topics-title').innerText = bookName;
+  document.getElementById('topics-count').innerText = topics.length + ' mavzu';
+  var list = document.getElementById('topics-list');
+  list.innerHTML = '';
+  if (!topics.length) {
+    list.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">Bu kitob uchun testlar hali kiritilmagan.</div>';
+  }
+  for (var i = 0; i < topics.length; i++) {
+    (function(topic, idx) {
+      var div = document.createElement('div');
+      div.className = 'topic-item';
+      var icon = document.createElement('span');
+      icon.className = 'topic-icon';
+      icon.textContent = '📝';
+      var content = document.createElement('div');
+      var title = document.createElement('div');
+      title.className = 'topic-name';
+      title.textContent = topic.title;
+      var count = document.createElement('div');
+      count.className = 'topic-count';
+      count.textContent = topic.questions.length + ' savol';
+      content.appendChild(title);
+      content.appendChild(count);
+      div.appendChild(icon);
+      div.appendChild(content);
+      div.onclick = function() { openIntro(idx); };
+      list.appendChild(div);
+    })(topics[i], i);
+  }
+  switchPage('topics');
+}
+
+function openIntro(idx) {
+  currentTopicIndex = idx;
+  var topic = testBooks[currentBook][idx];
+  var prev = attempts[currentBook + '_' + idx] || [];
+  document.getElementById('intro-title').innerText = topic.title;
+  document.getElementById('intro-meta').innerText = '📋 ' + topic.questions.length + ' savol · ⏱ Vaqtsiz';
+  document.getElementById('intro-warn').style.display = prev.length ? 'block' : 'none';
+  document.getElementById('start-btn').innerText = prev.length ? '↻ Qayta ishlash' : '▷ Boshlash';
+  switchPage('test-intro');
+}
+
+function startTopic() {
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  if (!qs || !qs.length) { alert('Test savollari topilmadi'); return; }
+  currentIndex = 0;
+  answers = [];
+  for (var i = 0; i < qs.length; i++) answers.push(null);
+  switchPage('test-run');
+  showQuestion();
+}
+
+function showQuestion() {
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var q = qs[currentIndex];
+  var total = qs.length;
+  document.getElementById('test-progress').innerText = 'Savol ' + (currentIndex + 1) + ' / ' + total;
+  var marked = 0;
+  for (var m = 0; m < answers.length; m++) if (answers[m] !== null) marked++;
+  document.getElementById('test-marked').innerText = marked + '/' + total + ' belgilandi';
+  document.getElementById('test-progress-fill').style.width = ((currentIndex + 1) / total * 100) + '%';
+  document.getElementById('test-question').innerText = q.q;
+  var opts = document.getElementById('test-options');
+  opts.innerHTML = '';
+  var letters = ['A', 'B', 'C', 'D'];
+  for (var i = 0; i < q.options.length; i++) {
+    (function(optIndex) {
+      var btn = document.createElement('button');
+      btn.className = 'opt-btn' + (answers[currentIndex] === optIndex ? ' selected' : '');
+      var lab = document.createElement('span');
+      lab.className = 'opt-letter';
+      lab.textContent = letters[optIndex];
+      var txt = document.createElement('span');
+      txt.textContent = q.options[optIndex];
+      btn.appendChild(lab);
+      btn.appendChild(txt);
+      btn.onclick = function() { answers[currentIndex] = optIndex; showQuestion(); };
+      opts.appendChild(btn);
+    })(i);
+  }
+}
+
+function nextQuestion() {
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  if (currentIndex < qs.length - 1) { currentIndex++; showQuestion(); }
+  else finishTest();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) { currentIndex--; showQuestion(); }
+}
+
+function finishTest() {
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  if (!qs || !qs.length) return;
+  var correct = 0, wrong = 0, unanswered = 0;
+  for (var i = 0; i < qs.length; i++) {
+    if (answers[i] === null) unanswered++;
+    else if (answers[i] === qs[i].correct) correct++;
+    else wrong++;
+  }
+  var pct = Math.round(correct / qs.length * 100);
+  var key = currentBook + '_' + currentTopicIndex;
+  if (!attempts[key]) attempts[key] = [];
+  var ansCopy = [];
+  for (var c = 0; c < answers.length; c++) ansCopy.push(answers[c]);
+  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct: pct, correct: correct, wrong: wrong, unanswered: unanswered, total: qs.length, answers: ansCopy });
+  try { localStorage.setItem('tarxon_attempts', JSON.stringify(attempts)); } catch(e) {}
+  switchPage('result');
+  document.getElementById('result-pct').innerText = pct + '%';
+  var circle = document.getElementById('result-fill');
+  var circ = 2 * Math.PI * 68;
+  circle.style.strokeDasharray = circ;
+  circle.style.strokeDashoffset = circ * (1 - pct / 100);
+  circle.style.stroke = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
+  document.getElementById('result-sub').innerText = testBooks[currentBook][currentTopicIndex].title;
+  document.getElementById('res-correct').innerText = correct;
+  document.getElementById('res-wrong').innerText = wrong;
+  document.getElementById('res-unanswered').innerText = unanswered;
+  document.getElementById('result-title').innerText = pct >= 70 ? 'Ajoyib natija! 🎉' : pct >= 40 ? 'Yaxshi, davom eting 👍' : 'Yana mashq qilish kerak 💪';
+}
+
+function retryTest() { startTopic(); }
+function goBackToTests() { switchPage('tests'); }
+function goBackToTopics() { switchPage('topics'); }
+function goBackToIntro() { switchPage('test-intro'); }
+function goBackToResult() { switchPage('result'); }
+
+function openResultsList() {
+  var list = attempts[currentBook + '_' + currentTopicIndex] || [];
+  var box = document.getElementById('attempts-list');
+  box.innerHTML = '';
+  if (!list.length) {
+    box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo‘q</div>';
+  }
+  for (var i = list.length - 1; i >= 0; i--) {
+    (function(a, idx) {
+      var div = document.createElement('div');
+      div.className = 'attempt-item';
+      var cls = a.pct >= 70 ? 'high' : a.pct >= 40 ? 'mid' : 'low';
+      div.innerHTML = '<div class="attempt-top"><span class="attempt-badge ' + cls + '">' + a.pct + '%</span><span>›</span></div><div class="attempt-name">' + (idx + 1) + '-urinish</div><div class="attempt-meta">📅 ' + a.date + ' · 🎯 ' + a.correct + '/' + a.total + ' ball</div>';
+      div.onclick = function() { openReviewAttempt(a); };
+      box.appendChild(div);
+    })(list[i], i);
+  }
+  switchPage('attempts');
+}
+
+var reviewAnswers = null;
+
+function openReview() {
+  var list = attempts[currentBook + '_' + currentTopicIndex] || [];
+  reviewAnswers = list.length ? list[list.length - 1].answers : answers;
+  showReview('wrong');
+  switchPage('review');
+}
+
+function openReviewAttempt(attempt) {
+  reviewAnswers = attempt.answers;
+  showReview('wrong');
+  switchPage('review');
+}
+
+function showReview(filter) {
+  var tw = document.getElementById('tab-wrong');
+  var ta = document.getElementById('tab-all');
+  if (tw) tw.classList.toggle('active', filter === 'wrong');
+  if (ta) ta.classList.toggle('active', filter === 'all');
+  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var box = document.getElementById('review-list');
+  box.innerHTML = '';
+  var letters = ['A', 'B', 'C', 'D'];
+  for (var qi = 0; qi < qs.length; qi++) {
+    (function(q, idx) {
+      var userAns = reviewAnswers ? reviewAnswers[idx] : null;
+      var isCorrect = userAns === q.correct;
+      if (filter === 'wrong' && isCorrect) return;
+      var card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = '<div class="review-q-num"><span>' + (idx + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To‘g‘ri' : '✕ Xato') + '</span></div><div class="review-q-text"></div>';
+      card.querySelector('.review-q-text').textContent = q.q;
+      for (var oi = 0; oi < q.options.length; oi++) {
+        var cls = oi === q.correct ? 'correct' : (oi === userAns && !isCorrect ? 'wrong' : '');
+        var row = document.createElement('div');
+        row.className = 'review-opt ' + cls;
+        var letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.textContent = letters[oi];
+        var text = document.createElement('span');
+        text.textContent = q.options[oi];
+        row.appendChild(letter);
+        row.appendChild(text);
+        card.appendChild(row);
+      }
+      var explain = document.createElement('div');
+      explain.className = 'review-explain';
+      var b = document.createElement('b');
+      b.textContent = 'Izoh: ';
+      explain.appendChild(b);
+      explain.appendChild(document.createTextNode(q.explain || 'Izoh mavjud emas.'));
+      card.appendChild(explain);
+      box.appendChild(card);
+    })(qs[qi], qi);
+  }
+  if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
+}
+
+renderFolders('guides-grid', guidesData, false);
+renderFolders('tests-grid', testsData, true);
 </script>
 </body>
 </html>
