@@ -11,7 +11,7 @@ from aiohttp import web
 
 # ================= SOZLAMALAR =================
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "9054114774:AAEMoWobSa0TxKWrxyMQxXm-Iwhsp7GHN30")
-WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarixon.onrender.com")
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 
 # ================= HTML SAHIFA =================
 HTML_PAGE = """
@@ -65,12 +65,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .list-icon{width:46px;height:46px;background:var(--bg-card-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);flex-shrink:0;}
 .list-text h4{font-size:15px;font-weight:600;margin-bottom:3px;}
 .list-text p{font-size:12px;color:var(--text-gray);}
-.test-card{background:var(--bg-card);border-radius:18px;padding:18px;margin-bottom:14px;border-left:4px solid var(--gold);}
-.test-card h4{font-size:16px;margin-bottom:6px;}
-.test-card p{font-size:12px;color:var(--text-gray);margin-bottom:12px;}
-.test-meta{display:flex;justify-content:space-between;align-items:center;}
-.test-meta span{font-size:12px;color:var(--gold);font-weight:600;}
-.btn-sm{background:var(--gold);color:#0B0F19;border:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
 .profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px;border:1px solid rgba(229,184,75,.15);}
 .profile-hero .avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px auto;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold);}
 .profile-hero h3{font-size:20px;}
@@ -84,16 +78,17 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .nav-item.active{color:var(--gold);background:#1B2338;}
 .nav-icon{font-size:20px;}
 
-/* === YANGI: Papkalar dizayni === */
+/* === Papkalar dizayni (emoji nom oldida) === */
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;}
-.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:12px;color:#D6F5DF;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:.2s;}
+.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;transition:.2s;}
 .folder-card:active{transform:scale(.98);border-color:var(--gold);}
-.folder-card .f-icon{font-size:22px;}
+.folder-card .f-icon{font-size:20px;flex-shrink:0;}
 .folder-card .f-name{font-size:13px;font-weight:600;line-height:1.3;}
 </style>
 </head>
 <body>
 
+<!-- ================= BOSH SAHIFA ================= -->
 <div id="page-home" class="page active">
   <div class="header">
     <div class="header-left">
@@ -160,13 +155,13 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 
 <!-- ================= QO'LLANMALAR ================= -->
 <div id="page-guides" class="page">
-  <div class="section-title" style="margin-top:5px;"><h2>Qo'llanmalar</h2><span>11 ta papka</span></div>
+  <div class="section-title" style="margin-top:5px;"><h2>Qo'llanmalar</h2></div>
   <div class="folder-grid" id="guides-grid"></div>
 </div>
 
 <!-- ================= TESTLAR ================= -->
 <div id="page-tests" class="page">
-  <div class="section-title" style="margin-top:5px;"><h2>Testlar</h2><span>11 ta papka</span></div>
+  <div class="section-title" style="margin-top:5px;"><h2>Testlar</h2></div>
   <div class="folder-grid" id="tests-grid"></div>
 </div>
 
@@ -212,30 +207,30 @@ document.querySelectorAll('.nav-item').forEach(item=>{
   });
 });
 
-// === YANGI: 11 ta papka ===
-const folderNames = [
-  "6-Qadimgi dunyo tarixi 2022",
-  "7-Jahon tarixi 2022",
-  "7-O'zbekiston tarixi 2022",
-  "8-Jahon tarixi 2024",
-  "8-O'zbekiston tarixi 2023",
-  "9-Jahon tarixi 2024",
-  "9-O'zbekiston tarixi 2024",
-  "10-Jahon tarixi 2022",
-  "10-O'zbekiston tarixi 2022",
-  "11-Jahon tarixi 2025",
-  "11-O'zbekiston tarixi 2025"
+// === 11 ta papka (emoji nom oldida) ===
+const folderData = [
+  { name: "6-Qadimgi dunyo tarixi 2022", icon: "🏛️" },
+  { name: "7-Jahon tarixi 2022", icon: "🌍" },
+  { name: "7-O'zbekiston tarixi 2022", icon: "🇺🇿" },
+  { name: "8-Jahon tarixi 2024", icon: "🌏" },
+  { name: "8-O'zbekiston tarixi 2023", icon: "📜" },
+  { name: "9-Jahon tarixi 2024", icon: "🗺️" },
+  { name: "9-O'zbekiston tarixi 2024", icon: "🏺" },
+  { name: "10-Jahon tarixi 2022", icon: "🌐" },
+  { name: "10-O'zbekiston tarixi 2022", icon: "📖" },
+  { name: "11-Jahon tarixi 2025", icon: "🎓" },
+  { name: "11-O'zbekiston tarixi 2025", icon: "🏆" }
 ];
 
 function renderFolders(containerId) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
-  folderNames.forEach(name => {
+  folderData.forEach(item => {
     const div = document.createElement('div');
     div.className = 'folder-card';
-    div.innerHTML = `<div class="f-icon">📁</div><div class="f-name">${name}</div>`;
-    div.onclick = () => alert(name + ' ochildi');
+    div.innerHTML = `<span class="f-icon">${item.icon}</span><span class="f-name">${item.name}</span>`;
+    div.onclick = () => alert(item.name + ' ochildi');
     grid.appendChild(div);
   });
 }
