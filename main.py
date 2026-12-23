@@ -101,16 +101,11 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .opt-btn.selected{border-color:var(--gold);background:#1E2A1E;}
 .opt-letter{width:34px;height:34px;border-radius:10px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-gray);flex-shrink:0;}
 .opt-btn.selected .opt-letter{background:var(--gold);color:#0B0F19;}
-.opt-btn.correct{border-color:var(--green);background:rgba(34,197,94,.15);}
-.opt-btn.correct .opt-letter{background:var(--green);color:#fff;}
-.opt-btn.wrong{border-color:var(--red);background:rgba(239,68,68,.12);}
-.opt-btn.wrong .opt-letter{background:var(--red);color:#fff;}
 .test-nav-row{display:flex;gap:10px;margin-top:20px;}
 .btn-nav{flex:1;padding:14px;border-radius:14px;border:none;font-size:14px;font-weight:700;cursor:pointer;}
 .btn-prev{background:#1B2338;color:#fff;}
 .btn-next{background:var(--purple);color:#fff;}
 
-/* === TEST INTRO (1-rasm) === */
 .test-intro{background:var(--bg-card);border-radius:20px;padding:24px;text-align:center;}
 .test-intro .lock-icon{width:56px;height:56px;border-radius:16px;background:rgba(34,197,94,.15);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px auto;}
 .test-intro h2{font-size:20px;font-weight:700;margin-bottom:8px;}
@@ -121,7 +116,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .btn-outline{flex:1;background:transparent;border:1px solid #2A3448;color:#fff;padding:14px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;}
 .btn-start{flex:1;background:var(--gold);color:#0B0F19;border:none;padding:14px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;}
 
-/* === NATIJA === */
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0;}
 .result-circle{position:relative;width:160px;height:160px;margin-bottom:18px;}
 .result-circle svg{transform:rotate(-90deg);}
@@ -136,7 +130,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px;}
 .btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
 
-/* === URINISHLAR / NATIJALARIM === */
 .attempt-item{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338;cursor:pointer;}
 .attempt-item:active{border-color:var(--gold);}
 .attempt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
@@ -147,7 +140,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .attempt-name{font-size:15px;font-weight:700;}
 .attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px;}
 
-/* === XATOLAR TAHLILI === */
 .review-tabs{display:flex;gap:10px;margin-bottom:16px;}
 .review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-size:13px;font-weight:600;cursor:pointer;}
 .review-tab.active{background:var(--purple);color:#fff;}
@@ -254,7 +246,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   <div id="topics-list"></div>
 </div>
 
-<!-- ================= TEST INTRO (1-rasm) ================= -->
+<!-- ================= TEST INTRO ================= -->
 <div id="page-test-intro" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToTopics()">← Orqaga</button>
   <div class="test-intro">
@@ -262,7 +254,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
     <h2 id="intro-title">Test nomi</h2>
     <div class="meta" id="intro-meta">📋 0 savol · ⏱ Vaqtsiz</div>
     <div class="info-box">🔓 Bu test barcha foydalanuvchilar uchun ochiq.</div>
-    <div class="warn-box" id="intro-warn">Siz bu testni avval ishlagansiz. Qayta urinishlar mashq uchun — reytingga ta'sir qilmaydi.</div>
+    <div class="warn-box" id="intro-warn" style="display:none;">Siz bu testni avval ishlagansiz. Qayta urinishlar mashq uchun — reytingga ta'sir qilmaydi.</div>
     <div class="action-row">
       <button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button>
       <button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button>
@@ -273,7 +265,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 <!-- ================= TEST YECHISH ================= -->
 <div id="page-test-run" class="page">
   <div class="test-topbar">
-    <div class="test-badge">⏱ Vaqtsiz</div>
+    <button class="back-btn" onclick="goBackToIntro()">← Orqaga</button>
     <button class="test-finish" onclick="finishTest()">✓ Tugatish</button>
   </div>
   <div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div>
@@ -289,7 +281,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= NATIJA (4-rasm) ================= -->
+<!-- ================= NATIJA ================= -->
 <div id="page-result" class="page">
   <div class="result-wrap">
     <div class="result-circle">
@@ -309,21 +301,17 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= NATIJALARIM (2-rasm) ================= -->
+<!-- ================= NATIJALARIM ================= -->
 <div id="page-attempts" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToIntro()">← Orqaga</button>
-  <div class="section-title">
-    <h2>Natijalarim</h2>
-  </div>
+  <div class="section-title"><h2>Natijalarim</h2></div>
   <div id="attempts-list"></div>
 </div>
 
-<!-- ================= XATOLAR TAHLILI (5-6-rasm) ================= -->
+<!-- ================= XATOLAR TAHLILI ================= -->
 <div id="page-review" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToResult()">← Orqaga</button>
-  <div class="section-title">
-    <h2>Xatolar tahlili</h2>
-  </div>
+  <div class="section-title"><h2>Xatolar tahlili</h2></div>
   <div class="review-tabs">
     <button class="review-tab active" id="tab-wrong" onclick="showReview('wrong')">Xato</button>
     <button class="review-tab" id="tab-all" onclick="showReview('all')">Hammasi</button>
@@ -353,21 +341,26 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 
 <script>
 const tg=window.Telegram.WebApp;tg.expand();tg.setHeaderColor('#0B0F19');tg.setBackgroundColor('#0B0F19');
-const p=new URLSearchParams(window.location.search);
-const un=p.get('name')||tg.initDataUnsafe?.user?.first_name||'Sardorbek';
-const ui=p.get('id')||tg.initDataUnsafe?.user?.id||'0';
+const params=new URLSearchParams(window.location.search);
+const un=params.get('name')||tg.initDataUnsafe?.user?.first_name||'Sardorbek';
+const ui=params.get('id')||tg.initDataUnsafe?.user?.id||'0';
 document.getElementById('username').innerText=un;
 document.getElementById('profile-name').innerText=un;
 document.getElementById('profile-id').innerText=ui;
 
-document.querySelectorAll('.cat-pill').forEach(pill=>{pill.addEventListener('click',()=>{document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));pill.classList.add('active');});});
+document.querySelectorAll('.cat-pill').forEach(pill=>{
+  pill.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-pill').forEach(el=>el.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
 
 document.querySelectorAll('.nav-item').forEach(item=>{
   item.addEventListener('click',()=>{
     const pg=item.getAttribute('data-page');
-    document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
     item.classList.add('active');
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
     document.getElementById('page-'+pg).classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
   });
@@ -403,7 +396,7 @@ function renderFolders(containerId, data, isTest) {
   });
 }
 
-// === TEST BAZASI (izohlar bilan) ===
+// === TEST BAZASI ===
 const testBooks = {
   "6-Qadimgi dunyo tarixi 2022": [
     {
@@ -435,7 +428,7 @@ let currentBook = null;
 let currentTopicIndex = 0;
 let currentIndex = 0;
 let answers = [];
-let attempts = {}; // { bookName_topicIdx: [ {date, correct, total} ] }
+let attempts = {};
 
 function openBook(bookName) {
   currentBook = bookName;
@@ -451,12 +444,11 @@ function openBook(bookName) {
     div.onclick = () => openIntro(idx);
     list.appendChild(div);
   });
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-topics').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// === TEST INTRO (1-rasm) ===
 function openIntro(idx) {
   currentTopicIndex = idx;
   const topic = testBooks[currentBook][idx];
@@ -471,10 +463,9 @@ function openIntro(idx) {
     btn.innerText = '▷ Boshlash';
   } else {
     warn.style.display = 'block';
-    warn.innerText = 'Siz bu testni avval ishlagansiz. Qayta urinishlar mashq uchun — reytingga ta\'sir qilmaydi.';
     btn.innerText = '↻ Qayta ishlash';
   }
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-test-intro').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -483,7 +474,7 @@ function startTopic() {
   currentIndex = 0;
   const qs = testBooks[currentBook][currentTopicIndex].questions;
   answers = new Array(qs.length).fill(null);
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-test-run').classList.add('active');
   showQuestion();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -533,7 +524,7 @@ function finishTest() {
   if (!attempts[key]) attempts[key] = [];
   attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct, correct, wrong, unanswered, total: qs.length, answers: [...answers] });
 
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-result').classList.add('active');
   document.getElementById('result-pct').innerText = pct + '%';
   const circle = document.getElementById('result-fill');
@@ -552,30 +543,29 @@ function finishTest() {
 function retryTest() { startTopic(); }
 
 function goBackToTests() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-tests').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToTopics() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-topics').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToIntro() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-test-intro').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goBackToResult() {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-result').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// === NATIJALARIM (2-rasm) ===
 function openResultsList() {
   const key = currentBook + '_' + currentTopicIndex;
   const list = attempts[key] || [];
@@ -595,41 +585,36 @@ function openResultsList() {
       box.appendChild(div);
     });
   }
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-attempts').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// === XATOLAR TAHLILI (5-6-rasm) ===
 let reviewAnswers = null;
-let reviewFilter = 'wrong';
 
 function openReview() {
   const key = currentBook + '_' + currentTopicIndex;
   const list = attempts[key] || [];
   reviewAnswers = list.length > 0 ? list[list.length - 1].answers : answers;
-  reviewFilter = 'wrong';
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-review').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function openReviewAttempt(attempt) {
   reviewAnswers = attempt.answers;
-  reviewFilter = 'wrong';
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-review').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showReview(filter) {
-  reviewFilter = filter;
   document.getElementById('tab-wrong').classList.toggle('active', filter === 'wrong');
   document.getElementById('tab-all').classList.toggle('active', filter === 'all');
   const qs = testBooks[currentBook][currentTopicIndex].questions;
