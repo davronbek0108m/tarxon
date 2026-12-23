@@ -201,10 +201,20 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # loglarni o'chirish
 
-def run_server():
-    port = int(os.environ.get("PORT", 8080))
-    server = HTTPServer(("0.0.0.0", port), Handler)
-    server.serve_forever()
+from aiohttp import web
+
+async def handle_ping(request):
+    return web.Response(text="TARIXON bot is live!")
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get("/", handle_ping)
+    app.router.add_get("/health", handle_ping)
+    port = int(os.environ.get("PORT", 10000))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
 
 # ================= TELEGRAM BOT =================
 bot = Bot(
@@ -232,8 +242,7 @@ async def start_handler(message: types.Message):
     )
 
 async def main():
-    # Veb-serverni alohida oqimda ishga tushirish
-    threading.Thread(target=run_server, daemon=True).start()
+    await start_web_server()
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
