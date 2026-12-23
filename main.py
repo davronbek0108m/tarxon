@@ -8,7 +8,7 @@ from aiogram.enums import ParseMode
 import asyncio
 
 # ================= SOZLAMALAR =================
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "BU_YERGA_TOKEN_QOYING")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "9054114774:AAEMoWobSa0TxKWrxyMQxXm-Iwhsp7GHN30")
 # Replit beradigan havola (pastda tushuntirilgan)
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarixon.sizning-username.repl.co")
 
