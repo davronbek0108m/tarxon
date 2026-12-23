@@ -161,7 +161,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 </head>
 <body>
 
-<!-- ================= BOSH SAHIFA ================= -->
 <div id="page-home" class="page active">
   <div class="header">
     <div class="header-left">
@@ -222,19 +221,16 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= QO'LLANMALAR ================= -->
 <div id="page-guides" class="page">
   <div class="section-title" style="margin-top:5px;"><h2>Qo'llanmalar</h2></div>
   <div class="folder-grid" id="guides-grid"></div>
 </div>
 
-<!-- ================= TESTLAR ================= -->
 <div id="page-tests" class="page">
   <div class="section-title" style="margin-top:5px;"><h2>Testlar</h2></div>
   <div class="folder-grid" id="tests-grid"></div>
 </div>
 
-<!-- ================= MAVZULAR ================= -->
 <div id="page-topics" class="page">
   <div style="display:flex;align-items:center;margin-bottom:14px;">
     <button class="back-btn" onclick="goBackToTests()">← Orqaga</button>
@@ -246,7 +242,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   <div id="topics-list"></div>
 </div>
 
-<!-- ================= TEST INTRO ================= -->
 <div id="page-test-intro" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToTopics()">← Orqaga</button>
   <div class="test-intro">
@@ -262,7 +257,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= TEST YECHISH ================= -->
 <div id="page-test-run" class="page">
   <div class="test-topbar">
     <button class="back-btn" onclick="goBackToIntro()">← Orqaga</button>
@@ -281,7 +275,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= NATIJA ================= -->
 <div id="page-result" class="page">
   <div class="result-wrap">
     <div class="result-circle">
@@ -301,14 +294,12 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   </div>
 </div>
 
-<!-- ================= NATIJALARIM ================= -->
 <div id="page-attempts" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToIntro()">← Orqaga</button>
   <div class="section-title"><h2>Natijalarim</h2></div>
   <div id="attempts-list"></div>
 </div>
 
-<!-- ================= XATOLAR TAHLILI ================= -->
 <div id="page-review" class="page">
   <button class="back-btn" style="margin-bottom:14px;" onclick="goBackToResult()">← Orqaga</button>
   <div class="section-title"><h2>Xatolar tahlili</h2></div>
@@ -319,7 +310,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
   <div id="review-list"></div>
 </div>
 
-<!-- ================= PROFIL ================= -->
 <div id="page-profile" class="page">
   <div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Sardorbek</h3><p>ID: <span id="profile-id">0</span></p></div>
   <div class="stats-grid">
@@ -333,14 +323,24 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 </div>
 
 <div class="bottom-nav">
-  <div class="nav-item active" data-page="home"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
-  <div class="nav-item" data-page="guides"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
-  <div class="nav-item" data-page="tests"><div class="nav-icon">📝</div><span>Testlar</span></div>
-  <div class="nav-item" data-page="profile"><div class="nav-icon">👤</div><span>Profil</span></div>
+  <div class="nav-item active" onclick="showPage('home')"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
+  <div class="nav-item" onclick="showPage('guides')"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
+  <div class="nav-item" onclick="showPage('tests')"><div class="nav-icon">📝</div><span>Testlar</span></div>
+  <div class="nav-item" onclick="showPage('profile')"><div class="nav-icon">👤</div><span>Profil</span></div>
 </div>
 
 <script>
-// === Telegram WebApp xavfsiz ishga tushirish ===
+function showPage(pg) {
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+  var target = document.getElementById('page-' + pg);
+  if (target) target.classList.add('active');
+  var navs = document.querySelectorAll('.nav-item');
+  for (var j = 0; j < navs.length; j++) { navs[j].classList.remove('active'); }
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
 try {
   if (window.Telegram && window.Telegram.WebApp) {
     var tg = window.Telegram.WebApp;
@@ -348,37 +348,37 @@ try {
     if (tg.setHeaderColor) tg.setHeaderColor('#0B0F19');
     if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0F19');
   }
-} catch (e) {
-  console.log('Telegram WebApp yo\'q:', e);
+} catch (e) {}
+
+var params = new URLSearchParams(window.location.search);
+var un = params.get('name');
+if (!un) {
+  try { un = window.Telegram.WebApp.initDataUnsafe.user.first_name; } catch (e) {}
+}
+if (!un) un = 'Sardorbek';
+var ui = params.get('id');
+if (!ui) {
+  try { ui = window.Telegram.WebApp.initDataUnsafe.user.id; } catch (e) {}
+}
+if (!ui) ui = '0';
+
+var unEl = document.getElementById('username');
+if (unEl) unEl.innerText = un;
+var pnEl = document.getElementById('profile-name');
+if (pnEl) pnEl.innerText = un;
+var pidEl = document.getElementById('profile-id');
+if (pidEl) pidEl.innerText = ui;
+
+var pills = document.querySelectorAll('.cat-pill');
+for (var i = 0; i < pills.length; i++) {
+  pills[i].onclick = function() {
+    var all = document.querySelectorAll('.cat-pill');
+    for (var k = 0; k < all.length; k++) all[k].classList.remove('active');
+    this.classList.add('active');
+  };
 }
 
-const params=new URLSearchParams(window.location.search);
-const un=params.get('name')||(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe?.user?.first_name)||'Sardorbek';
-const ui=params.get('id')||(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe?.user?.id)||'0';
-document.getElementById('username').innerText=un;
-document.getElementById('profile-name').innerText=un;
-document.getElementById('profile-id').innerText=ui;
-
-document.querySelectorAll('.cat-pill').forEach(function(pill){
-  pill.addEventListener('click',function(){
-    document.querySelectorAll('.cat-pill').forEach(function(el){el.classList.remove('active');});
-    pill.classList.add('active');
-  });
-});
-
-document.querySelectorAll('.nav-item').forEach(function(item){
-  item.addEventListener('click',function(){
-    var pg=item.getAttribute('data-page');
-    document.querySelectorAll('.nav-item').forEach(function(el){el.classList.remove('active');});
-    item.classList.add('active');
-    document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
-    var target = document.getElementById('page-'+pg);
-    if (target) target.classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-});
-
-const folderNames = [
+var folderNames = [
   "6-Qadimgi dunyo tarixi 2022",
   "7-Jahon tarixi 2022",
   "7-O'zbekiston tarixi 2022",
@@ -392,23 +392,32 @@ const folderNames = [
   "11-O'zbekiston tarixi 2025"
 ];
 
-const guidesData = folderNames.map(function(name){ return { name: name, icon: "📜" }; });
-const testsData = folderNames.map(function(name){ return { name: name, icon: "🏆" }; });
-
 function renderFolders(containerId, data, isTest) {
   var grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
-  data.forEach(function(item){
-    var div = document.createElement('div');
-    div.className = 'folder-card';
-    div.innerHTML = '<span class="f-icon">'+item.icon+'</span><span class="f-name">'+item.name+'</span>';
-    div.onclick = function(){ if (isTest) openBook(item.name); else alert(item.name + ' ochildi'); };
-    grid.appendChild(div);
-  });
+  for (var i = 0; i < data.length; i++) {
+    (function(item) {
+      var div = document.createElement('div');
+      div.className = 'folder-card';
+      div.innerHTML = '<span class="f-icon">' + item.icon + '</span><span class="f-name">' + item.name + '</span>';
+      div.onclick = function() {
+        if (isTest) openBook(item.name);
+        else alert(item.name + ' ochildi');
+      };
+      grid.appendChild(div);
+    })(data[i]);
+  }
 }
 
-const testBooks = {
+var guidesData = [];
+var testsData = [];
+for (var g = 0; g < folderNames.length; g++) {
+  guidesData.push({ name: folderNames[g], icon: "📜" });
+  testsData.push({ name: folderNames[g], icon: "🏆" });
+}
+
+var testBooks = {
   "6-Qadimgi dunyo tarixi 2022": [
     {
       title: "1-mavzu: Ibtidoiy jamoa tuzumi",
@@ -435,11 +444,11 @@ const testBooks = {
   ]
 };
 
-let currentBook = null;
-let currentTopicIndex = 0;
-let currentIndex = 0;
-let answers = [];
-let attempts = {};
+var currentBook = null;
+var currentTopicIndex = 0;
+var currentIndex = 0;
+var answers = [];
+var attempts = {};
 
 function openBook(bookName) {
   currentBook = bookName;
@@ -448,16 +457,19 @@ function openBook(bookName) {
   document.getElementById('topics-count').innerText = topics.length + " mavzu";
   var list = document.getElementById('topics-list');
   list.innerHTML = '';
-  topics.forEach(function(topic, idx){
-    var div = document.createElement('div');
-    div.className = 'topic-item';
-    div.innerHTML = '<span class="topic-icon">📝</span><div><div class="topic-name">'+topic.title+'</div><div class="topic-count">'+topic.questions.length+' savol</div></div>';
-    div.onclick = function(){ openIntro(idx); };
-    list.appendChild(div);
-  });
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  for (var i = 0; i < topics.length; i++) {
+    (function(idx, topic) {
+      var div = document.createElement('div');
+      div.className = 'topic-item';
+      div.innerHTML = '<span class="topic-icon">📝</span><div><div class="topic-name">' + topic.title + '</div><div class="topic-count">' + topic.questions.length + ' savol</div></div>';
+      div.onclick = function() { openIntro(idx); };
+      list.appendChild(div);
+    })(i, topics[i]);
+  }
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-topics').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function openIntro(idx) {
@@ -476,19 +488,22 @@ function openIntro(idx) {
     warn.style.display = 'block';
     btn.innerText = '↻ Qayta ishlash';
   }
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-test-intro').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function startTopic() {
   currentIndex = 0;
   var qs = testBooks[currentBook][currentTopicIndex].questions;
-  answers = new Array(qs.length).fill(null);
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  answers = [];
+  for (var i = 0; i < qs.length; i++) answers.push(null);
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-test-run').classList.add('active');
   showQuestion();
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function showQuestion() {
@@ -496,20 +511,23 @@ function showQuestion() {
   var q = qs[currentIndex];
   var total = qs.length;
   document.getElementById('test-progress').innerText = 'Savol ' + (currentIndex + 1) + ' / ' + total;
-  var marked = answers.filter(function(a){ return a !== null; }).length;
+  var marked = 0;
+  for (var m = 0; m < answers.length; m++) if (answers[m] !== null) marked++;
   document.getElementById('test-marked').innerText = marked + '/' + total + ' belgilandi';
   document.getElementById('test-progress-fill').style.width = ((currentIndex + 1) / total * 100) + '%';
   document.getElementById('test-question').innerText = q.q;
   var opts = document.getElementById('test-options');
   opts.innerHTML = '';
   var letters = ['A', 'B', 'C', 'D'];
-  q.options.forEach(function(opt, i){
-    var btn = document.createElement('button');
-    btn.className = 'opt-btn' + (answers[currentIndex] === i ? ' selected' : '');
-    btn.innerHTML = '<span class="opt-letter">'+letters[i]+'</span><span>'+opt+'</span>';
-    btn.onclick = function(){ selectAnswer(i); };
-    opts.appendChild(btn);
-  });
+  for (var i = 0; i < q.options.length; i++) {
+    (function(optIndex) {
+      var btn = document.createElement('button');
+      btn.className = 'opt-btn' + (answers[currentIndex] === optIndex ? ' selected' : '');
+      btn.innerHTML = '<span class="opt-letter">' + letters[optIndex] + '</span><span>' + q.options[optIndex] + '</span>';
+      btn.onclick = function() { selectAnswer(optIndex); };
+      opts.appendChild(btn);
+    })(i);
+  }
 }
 
 function selectAnswer(i) { answers[currentIndex] = i; showQuestion(); }
@@ -525,17 +543,20 @@ function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion()
 function finishTest() {
   var qs = testBooks[currentBook][currentTopicIndex].questions;
   var correct = 0, wrong = 0, unanswered = 0;
-  qs.forEach(function(q, i){
+  for (var i = 0; i < qs.length; i++) {
     if (answers[i] === null) unanswered++;
-    else if (answers[i] === q.correct) correct++;
+    else if (answers[i] === qs[i].correct) correct++;
     else wrong++;
-  });
+  }
   var pct = Math.round((correct / qs.length) * 100);
   var key = currentBook + '_' + currentTopicIndex;
   if (!attempts[key]) attempts[key] = [];
-  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct: pct, correct: correct, wrong: wrong, unanswered: unanswered, total: qs.length, answers: answers.slice() });
+  var ansCopy = [];
+  for (var c = 0; c < answers.length; c++) ansCopy.push(answers[c]);
+  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct: pct, correct: correct, wrong: wrong, unanswered: unanswered, total: qs.length, answers: ansCopy });
 
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-result').classList.add('active');
   document.getElementById('result-pct').innerText = pct + '%';
   var circle = document.getElementById('result-fill');
@@ -548,33 +569,37 @@ function finishTest() {
   document.getElementById('res-wrong').innerText = wrong;
   document.getElementById('res-unanswered').innerText = unanswered;
   document.getElementById('result-title').innerText = pct >= 70 ? "Ajoyib natija! 🎉" : (pct >= 40 ? "Yaxshi, davom eting 👍" : "Yana mashq qilish kerak 💪");
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function retryTest() { startTopic(); }
 
 function goBackToTests() {
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-tests').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function goBackToTopics() {
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-topics').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function goBackToIntro() {
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-test-intro').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function goBackToResult() {
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-result').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function openResultsList() {
@@ -583,25 +608,28 @@ function openResultsList() {
   var box = document.getElementById('attempts-list');
   box.innerHTML = '';
   if (list.length === 0) {
-    box.innerHTML = '<div style="color:var(--text-gray);text-align:center;padding:30px;">Hali urinishlar yo\'q</div>';
+    box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px;">Hali urinishlar yo\'q</div>';
   } else {
-    list.slice().reverse().forEach(function(a, i){
-      var div = document.createElement('div');
-      div.className = 'attempt-item';
-      var cls = a.pct >= 70 ? 'high' : (a.pct >= 40 ? 'mid' : 'low');
-      div.innerHTML = '<div class="attempt-top"><span class="attempt-badge '+cls+'">'+a.pct+'%</span><span style="color:var(--text-gray);">›</span></div>' +
-        '<div class="attempt-name">' + (list.length - i) + '-urinish</div>' +
-        '<div class="attempt-meta">📅 ' + a.date + ' · 🎯 ' + a.correct + '/' + a.total + ' ball</div>';
-      div.onclick = function(){ openReviewAttempt(a); };
-      box.appendChild(div);
-    });
+    for (var i = list.length - 1; i >= 0; i--) {
+      (function(a, idx) {
+        var div = document.createElement('div');
+        div.className = 'attempt-item';
+        var cls = a.pct >= 70 ? 'high' : (a.pct >= 40 ? 'mid' : 'low');
+        div.innerHTML = '<div class="attempt-top"><span class="attempt-badge ' + cls + '">' + a.pct + '%</span><span style="color:#8A94A6;">›</span></div>' +
+          '<div class="attempt-name">' + (idx + 1) + '-urinish</div>' +
+          '<div class="attempt-meta">📅 ' + a.date + ' · 🎯 ' + a.correct + '/' + a.total + ' ball</div>';
+        div.onclick = function() { openReviewAttempt(a); };
+        box.appendChild(div);
+      })(list[i], i);
+    }
   }
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-attempts').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
-let reviewAnswers = null;
+var reviewAnswers = null;
 
 function openReview() {
   var key = currentBook + '_' + currentTopicIndex;
@@ -610,9 +638,10 @@ function openReview() {
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-review').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function openReviewAttempt(attempt) {
@@ -620,9 +649,10 @@ function openReviewAttempt(attempt) {
   document.getElementById('tab-wrong').classList.add('active');
   document.getElementById('tab-all').classList.remove('active');
   showReview('wrong');
-  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
+  var pages = document.querySelectorAll('.page');
+  for (var k = 0; k < pages.length; k++) pages[k].classList.remove('active');
   document.getElementById('page-review').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function showReview(filter) {
@@ -632,25 +662,27 @@ function showReview(filter) {
   var box = document.getElementById('review-list');
   box.innerHTML = '';
   var letters = ['A', 'B', 'C', 'D'];
-  qs.forEach(function(q, i){
-    var userAns = reviewAnswers ? reviewAnswers[i] : null;
-    var isCorrect = userAns === q.correct;
-    if (filter === 'wrong' && isCorrect) return;
-    var card = document.createElement('div');
-    card.className = 'review-card';
-    var optsHtml = '';
-    q.options.forEach(function(opt, oi){
-      var cls = '';
-      if (oi === q.correct) cls = 'correct';
-      else if (oi === userAns && !isCorrect) cls = 'wrong';
-      optsHtml += '<div class="review-opt '+cls+'"><span class="letter">'+letters[oi]+'</span><span>'+opt+'</span></div>';
-    });
-    card.innerHTML = '<div class="review-q-num"><span>' + (i + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To\'g\'ri' : '✕ Xato') + '</span></div>' +
-      '<div class="review-q-text">' + q.q + '</div>' + optsHtml +
-      '<div class="review-explain"><b>Izoh:</b> ' + (q.explain || 'Izoh mavjud emas.') + '</div>';
-    box.appendChild(card);
-  });
-  if (box.innerHTML === '') box.innerHTML = '<div style="color:var(--text-gray);text-align:center;padding:30px;">Xatolar yo\'q!</div>';
+  for (var i = 0; i < qs.length; i++) {
+    (function(q, qi) {
+      var userAns = reviewAnswers ? reviewAnswers[qi] : null;
+      var isCorrect = userAns === q.correct;
+      if (filter === 'wrong' && isCorrect) return;
+      var card = document.createElement('div');
+      card.className = 'review-card';
+      var optsHtml = '';
+      for (var oi = 0; oi < q.options.length; oi++) {
+        var cls = '';
+        if (oi === q.correct) cls = 'correct';
+        else if (oi === userAns && !isCorrect) cls = 'wrong';
+        optsHtml += '<div class="review-opt ' + cls + '"><span class="letter">' + letters[oi] + '</span><span>' + q.options[oi] + '</span></div>';
+      }
+      card.innerHTML = '<div class="review-q-num"><span>' + (qi + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To\'g\'ri' : '✕ Xato') + '</span></div>' +
+        '<div class="review-q-text">' + q.q + '</div>' + optsHtml +
+        '<div class="review-explain"><b>Izoh:</b> ' + (q.explain || 'Izoh mavjud emas.') + '</div>';
+      box.appendChild(card);
+    })(qs[i], i);
+  }
+  if (box.innerHTML === '') box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px;">Xatolar yo\'q!</div>';
 }
 
 renderFolders('guides-grid', guidesData, false);
