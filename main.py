@@ -88,6 +88,8 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .topic-icon{font-size:20px;flex-shrink:0;}
 .topic-name{font-size:14px;font-weight:600;color:#fff;}
 .topic-count{font-size:11px;color:var(--text-gray);margin-top:2px;}
+.back-btn{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.back-btn:active{transform:scale(.96);background:rgba(239,68,68,.25);}
 
 /* === TEST INTERFEYSI (skrinshotdek) === */
 .test-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
@@ -204,12 +206,14 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 
 <!-- ================= MAVZULAR ================= -->
 <div id="page-topics" class="page">
+  <div style="display:flex;align-items:center;margin-bottom:14px;">
+    <button class="back-btn" onclick="goBackToTests()">← Orqaga</button>
+  </div>
   <div class="section-title" style="margin-top:5px;">
     <h2 id="topics-title">Mavzular</h2>
     <span id="topics-count"></span>
   </div>
   <div id="topics-list"></div>
-  <button class="btn-sm" style="background:#334155;color:#fff;margin-top:10px;" onclick="goBackToTests()">← Darsliklarga qaytish</button>
 </div>
 
 <!-- ================= TEST YECHISH ================= -->
@@ -246,7 +250,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
       <div class="res-box"><div class="num" style="color:var(--text-gray);" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div>
     </div>
     <button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button>
-    <button class="btn-sm" style="background:#334155;color:#fff;margin-top:12px;width:100%;" onclick="goBackToTopics()">← Mavzularga qaytish</button>
+    <button class="back-btn" style="margin-top:12px;width:100%;" onclick="goBackToTopics()">← Orqaga</button>
   </div>
 </div>
 
@@ -354,7 +358,7 @@ const testBooks = {
 let currentBook = null;
 let currentTopicIndex = 0;
 let currentIndex = 0;
-let answers = []; // user tanlagan javoblar
+let answers = [];
 
 function openBook(bookName) {
   currentBook = bookName;
