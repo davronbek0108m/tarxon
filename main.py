@@ -1,5 +1,4 @@
 import os
-import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
@@ -9,11 +8,9 @@ from aiogram.client.default import DefaultBotProperties
 import asyncio
 from aiohttp import web
 
-# ================= SOZLAMALAR =================
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "9054114774:AAEMoWobSa0TxKWrxyMQxXm-Iwhsp7GHN30")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 
-# ================= HTML SAHIFA =================
 HTML_PAGE = """
 <!DOCTYPE html>
 <html lang="uz">
@@ -78,12 +75,25 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 .nav-item.active{color:var(--gold);background:#1B2338;}
 .nav-icon{font-size:20px;}
 
-/* === Papkalar dizayni (emoji nom oldida) === */
+/* === Papkalar === */
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;}
 .folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;transition:.2s;}
 .folder-card:active{transform:scale(.98);border-color:var(--gold);}
 .folder-card .f-icon{font-size:20px;flex-shrink:0;}
 .folder-card .f-name{font-size:13px;font-weight:600;line-height:1.3;}
+
+/* === Mavzular === */
+.topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338;}
+.topic-item:active{transform:scale(.99);border-color:var(--gold);}
+.topic-icon{font-size:20px;flex-shrink:0;}
+.topic-name{font-size:14px;font-weight:600;color:#fff;}
+.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px;}
+
+/* === Test === */
+.test-run-card{background:var(--bg-card);border-radius:18px;padding:18px;border:1px solid #1B2338;}
+.test-option{background:#1B2338;border:1px solid #2A3448;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;text-align:left;cursor:pointer;transition:.2s;}
+.test-option:active{background:var(--gold);color:#0B0F19;}
+.test-result{color:var(--gold);font-size:18px;font-weight:700;text-align:center;padding:20px 0;}
 </style>
 </head>
 <body>
@@ -97,9 +107,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
     </div>
     <div class="avatar">🏛️</div>
   </div>
-
   <div class="section-title"><h2>Faol kurs</h2><span>4 / 8 mavzu</span></div>
-
   <div class="active-course-card">
     <div class="badge-top">Tarix · Bepul</div>
     <div class="history-visual">
@@ -134,7 +142,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
     </div>
     <button class="btn-continue" onclick="alert('Tarix kursi davom ettirilmoqda...')">Davom ettirish ›</button>
   </div>
-
   <h2 style="font-size:20px;margin-bottom:12px;">Davrlar</h2>
   <div class="categories">
     <div class="cat-pill active">Barchasi</div>
@@ -144,7 +151,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
     <div class="cat-pill">Mustaqillik</div>
     <div class="cat-pill">Jahon tarixi</div>
   </div>
-
   <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div>
   <div class="recommended-scroll">
     <div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div>
@@ -163,6 +169,29 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 <div id="page-tests" class="page">
   <div class="section-title" style="margin-top:5px;"><h2>Testlar</h2></div>
   <div class="folder-grid" id="tests-grid"></div>
+</div>
+
+<!-- ================= MAVZULAR ================= -->
+<div id="page-topics" class="page">
+  <div class="section-title" style="margin-top:5px;">
+    <h2 id="topics-title">Mavzular</h2>
+    <span id="topics-count"></span>
+  </div>
+  <div id="topics-list"></div>
+  <button class="btn-sm" style="background:#334155;color:#fff;margin-top:10px;" onclick="goBackToTests()">← Darsliklarga qaytish</button>
+</div>
+
+<!-- ================= TEST YECHISH ================= -->
+<div id="page-test-run" class="page">
+  <div class="section-title" style="margin-top:5px;">
+    <h2 id="test-title">Test</h2>
+    <span id="test-progress">1 / 3</span>
+  </div>
+  <div class="test-run-card">
+    <h3 id="test-question" style="font-size:17px;margin-bottom:14px;"></h3>
+    <div id="test-options" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <button class="btn-sm" style="margin-top:16px;background:#334155;color:#fff;" onclick="goBackToTopics()">← Mavzularga qaytish</button>
+  </div>
 </div>
 
 <!-- ================= PROFIL ================= -->
@@ -207,7 +236,7 @@ document.querySelectorAll('.nav-item').forEach(item=>{
   });
 });
 
-// === 11 ta papka nomlari ===
+// === 11 ta darslik ===
 const folderNames = [
   "6-Qadimgi dunyo tarixi 2022",
   "7-Jahon tarixi 2022",
@@ -222,13 +251,10 @@ const folderNames = [
   "11-O'zbekiston tarixi 2025"
 ];
 
-// Qo'llanmalar uchun barcha papkaga bir xil emoji: 📜 (qadimiy qog'oz farmon)
 const guidesData = folderNames.map(name => ({ name, icon: "📜" }));
-
-// Testlar uchun barcha papkaga bir xil emoji: 🏆
 const testsData = folderNames.map(name => ({ name, icon: "🏆" }));
 
-function renderFolders(containerId, data) {
+function renderFolders(containerId, data, isTest) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
@@ -236,26 +262,132 @@ function renderFolders(containerId, data) {
     const div = document.createElement('div');
     div.className = 'folder-card';
     div.innerHTML = `<span class="f-icon">${item.icon}</span><span class="f-name">${item.name}</span>`;
-    div.onclick = () => alert(item.name + ' ochildi');
+    div.onclick = () => { if (isTest) openBook(item.name); else alert(item.name + ' ochildi'); };
     grid.appendChild(div);
   });
 }
 
-renderFolders('guides-grid', guidesData);
-renderFolders('tests-grid', testsData);
+// === Darsliklar bo'yicha mavzular bazasi ===
+const testBooks = {
+  "6-Qadimgi dunyo tarixi 2022": [
+    {
+      title: "1-mavzu: Ibtidoiy jamoa tuzumi",
+      questions: [
+        { q: "Ibtidoiy jamoa tuzumi qachon boshlangan?", options: ["Mil. avv. 2 mln yil", "Mil. avv. 100 ming yil", "Mil. avv. 10 ming yil", "Milodiy 100-yil"], correct: 0 },
+        { q: "Ibtidoiy odamlar qanday yashagan?", options: ["Alohida", "Jamoa bo'lib", "Shaharlarda", "Qal'alarda"], correct: 1 }
+      ]
+    },
+    {
+      title: "2-mavzu: Qadimgi Misr",
+      questions: [
+        { q: "Qadimgi Misr qaysi daryo bo'yida shakllangan?", options: ["Nil", "Tigr", "Frot", "Amudaryo"], correct: 0 },
+        { q: "Misrda birinchi faraon kim bo'lgan?", options: ["Tutmos", "Narmer", "Ramzes", "Xeops"], correct: 1 }
+      ]
+    }
+  ],
+  "7-Jahon tarixi 2022": [
+    {
+      title: "1-mavzu: O'rta asrlar boshlanishi",
+      questions: [
+        { q: "O'rta asrlar qaysi davrni qamrab oladi?", options: ["V–XV asrlar", "III–VII asrlar", "XV–XVIII asrlar", "I–V asrlar"], correct: 0 }
+      ]
+    }
+  ]
+};
+
+let currentBook = null;
+let currentTopicIndex = 0;
+let currentIndex = 0;
+let score = 0;
+
+function openBook(bookName) {
+  currentBook = bookName;
+  const topics = testBooks[bookName] || [];
+  document.getElementById('topics-title').innerText = bookName;
+  document.getElementById('topics-count').innerText = topics.length + " mavzu";
+  const list = document.getElementById('topics-list');
+  list.innerHTML = '';
+  topics.forEach((topic, idx) => {
+    const div = document.createElement('div');
+    div.className = 'topic-item';
+    div.innerHTML = `<span class="topic-icon">📝</span><div><div class="topic-name">${topic.title}</div><div class="topic-count">${topic.questions.length} savol</div></div>`;
+    div.onclick = () => startTopic(idx);
+    list.appendChild(div);
+  });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-topics').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startTopic(idx) {
+  currentTopicIndex = idx;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('test-title').innerText = testBooks[currentBook][idx].title;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-test-run').classList.add('active');
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = testBooks[currentBook][currentTopicIndex].questions[currentIndex];
+  const total = testBooks[currentBook][currentTopicIndex].questions.length;
+  document.getElementById('test-progress').innerText = `${currentIndex + 1} / ${total}`;
+  document.getElementById('test-question').innerText = q.q;
+  const opts = document.getElementById('test-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'test-option';
+    btn.innerText = opt;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(selected) {
+  const q = testBooks[currentBook][currentTopicIndex].questions[currentIndex];
+  if (selected === q.correct) score++;
+  currentIndex++;
+  if (currentIndex < testBooks[currentBook][currentTopicIndex].questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const total = testBooks[currentBook][currentTopicIndex].questions.length;
+  document.getElementById('test-question').innerText = "Test yakunlandi!";
+  document.getElementById('test-options').innerHTML = `<div class="test-result">To'g'ri javoblar: ${score} / ${total}</div>`;
+  document.getElementById('test-progress').innerText = "Natija";
+}
+
+function goBackToTests() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-tests').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBackToTopics() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-topics').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderFolders('guides-grid', guidesData, false);
+renderFolders('tests-grid', testsData, true);
 </script>
 </body>
 </html>
 """
 
-# ================= VEB-SERVER =================
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(HTML_PAGE.encode("utf-8"))
-
     def log_message(self, format, *args):
         pass
 
@@ -272,11 +404,7 @@ async def start_web_server():
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
 
-# ================= TELEGRAM BOT =================
-bot = Bot(
-    token=BOT_TOKEN,
-    default=DefaultBotProperties(parse_mode=ParseMode.HTML)
-)
+bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
 @dp.message(Command("start"))
@@ -284,14 +412,9 @@ async def start_handler(message: types.Message):
     user_id = message.from_user.id
     username = message.from_user.first_name or "Foydalanuvchi"
     web_app = WebAppInfo(url=f"{WEBAPP_URL}?id={user_id}&name={username}")
-    keyboard = InlineKeyboardMarkup(
-        inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]]
-    )
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
     await message.answer(
-        f"Salom, <b>{username}</b>!\n\n"
-        f"<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\n"
-        f"ID: <code>{user_id}</code>\n"
-        f"Tarix kurslarini boshlash uchun pastdagi tugmani bosing:",
+        f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
         reply_markup=keyboard
     )
 
