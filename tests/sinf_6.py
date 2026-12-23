@@ -270,8 +270,6 @@ SINF_6 = {
         { "q": "Qayerda yozuvni 'muqaddas kalom' yoki 'ma'budlar kalomi' deb nomlashgan?", "options": ["Mesopotamiyada","Yunonistonda","Italiyada","Misrda"], "correct": 3, "explain": "Misrda." },
         { "q": "Qachon Jak-Fransua Shampolyon qadimgi Misr matnlarini o'qishga erishgan?", "options": ["1821-yilda","1822-yilda","1823-yilda","1824-yilda"], "correct": 1, "explain": "1822-yilda." }
       ]
-    }
-  ]
 },
 {
   "title": "11-m. MESOPOTAMIYA SIVILIZATSIYALARI",
@@ -530,4 +528,6 @@ SINF_6 = {
     { "q": "Mil. avv. VII asrda Marg'iyona va So'g'diyona qaysi davlatning siyosiy va madaniy ta'sirida bo'lgan?", "options": ["Baqtriyaning","Dovonning","Xorazmning","Parfiyaning"], "correct": 0, "explain": "Baqtriyaning ta'sirida bo'lgan." },
     { "q": "Qadimda Zarafshon va Qashqadaryo vohasida xo'jalikning qanday turi bilan shug'ullanuvchi ko'plab aholi istiqomat qilgan?", "options": ["Dehqonchilik","Hunarmandchilik","Savdo-sotiq","Chorvachilik"], "correct": 0, "explain": "Dehqonchilik bilan shug'ullanuvchi aholi." }
   ]
+}
+]
 }
