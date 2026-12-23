@@ -340,10 +340,21 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px 1
 </div>
 
 <script>
-const tg=window.Telegram.WebApp;tg.expand();tg.setHeaderColor('#0B0F19');tg.setBackgroundColor('#0B0F19');
+// === Telegram WebApp xavfsiz ishga tushirish ===
+try {
+  if (window.Telegram && window.Telegram.WebApp) {
+    var tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0B0F19');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0B0F19');
+  }
+} catch (e) {
+  console.log('Telegram WebApp yo\'q:', e);
+}
+
 const params=new URLSearchParams(window.location.search);
-const un=params.get('name')||tg.initDataUnsafe?.user?.first_name||'Sardorbek';
-const ui=params.get('id')||tg.initDataUnsafe?.user?.id||'0';
+const un=params.get('name')||(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe?.user?.first_name)||'Sardorbek';
+const ui=params.get('id')||(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe?.user?.id)||'0';
 document.getElementById('username').innerText=un;
 document.getElementById('profile-name').innerText=un;
 document.getElementById('profile-id').innerText=ui;
@@ -361,7 +372,8 @@ document.querySelectorAll('.nav-item').forEach(function(item){
     document.querySelectorAll('.nav-item').forEach(function(el){el.classList.remove('active');});
     item.classList.add('active');
     document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active');});
-    document.getElementById('page-'+pg).classList.add('active');
+    var target = document.getElementById('page-'+pg);
+    if (target) target.classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
