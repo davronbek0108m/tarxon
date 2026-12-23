@@ -207,26 +207,32 @@ document.querySelectorAll('.nav-item').forEach(item=>{
   });
 });
 
-// === 11 ta papka (emoji nom oldida) ===
-const folderData = [
-  { name: "6-Qadimgi dunyo tarixi 2022", icon: "🏛️" },
-  { name: "7-Jahon tarixi 2022", icon: "🌍" },
-  { name: "7-O'zbekiston tarixi 2022", icon: "🇺🇿" },
-  { name: "8-Jahon tarixi 2024", icon: "🌏" },
-  { name: "8-O'zbekiston tarixi 2023", icon: "📜" },
-  { name: "9-Jahon tarixi 2024", icon: "🗺️" },
-  { name: "9-O'zbekiston tarixi 2024", icon: "🏺" },
-  { name: "10-Jahon tarixi 2022", icon: "🌐" },
-  { name: "10-O'zbekiston tarixi 2022", icon: "📖" },
-  { name: "11-Jahon tarixi 2025", icon: "🎓" },
-  { name: "11-O'zbekiston tarixi 2025", icon: "🏆" }
+// === 11 ta papka nomlari ===
+const folderNames = [
+  "6-Qadimgi dunyo tarixi 2022",
+  "7-Jahon tarixi 2022",
+  "7-O'zbekiston tarixi 2022",
+  "8-Jahon tarixi 2024",
+  "8-O'zbekiston tarixi 2023",
+  "9-Jahon tarixi 2024",
+  "9-O'zbekiston tarixi 2024",
+  "10-Jahon tarixi 2022",
+  "10-O'zbekiston tarixi 2022",
+  "11-Jahon tarixi 2025",
+  "11-O'zbekiston tarixi 2025"
 ];
 
-function renderFolders(containerId) {
+// Qo'llanmalar uchun barcha papkaga bir xil emoji: 📜 (qadimiy qog'oz farmon)
+const guidesData = folderNames.map(name => ({ name, icon: "📜" }));
+
+// Testlar uchun barcha papkaga bir xil emoji: 🏆
+const testsData = folderNames.map(name => ({ name, icon: "🏆" }));
+
+function renderFolders(containerId, data) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
-  folderData.forEach(item => {
+  data.forEach(item => {
     const div = document.createElement('div');
     div.className = 'folder-card';
     div.innerHTML = `<span class="f-icon">${item.icon}</span><span class="f-name">${item.name}</span>`;
@@ -235,8 +241,8 @@ function renderFolders(containerId) {
   });
 }
 
-renderFolders('guides-grid');
-renderFolders('tests-grid');
+renderFolders('guides-grid', guidesData);
+renderFolders('tests-grid', testsData);
 </script>
 </body>
 </html>
