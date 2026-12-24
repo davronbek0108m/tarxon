@@ -1588,6 +1588,653 @@ SINF_6 = {
     }
   ]
 },
-  ]
-}
-
+  {
+    "title": "44-m. RIM RESPUBLIKASI",
+    "questions": [
+      {
+        "q": "Rimning tub aholisi qanday atalgan?",
+        "options": [
+          "Patriarx",
+          "Patritsiy",
+          "Plebey",
+          "Periyek"
+        ],
+        "correct": 1,
+        "explain": "Rimning tub aholisi – qadimgi urug'larning vakillari patritsiylar deb atalgan."
+      },
+      {
+        "q": "Rim hukmdorlari muhim masalalarni muhokama qilish uchun ... ni chaqirganlar.",
+        "options": [
+          "Senat kengashi",
+          "Xalq majlisi",
+          "Beshyuzlar kengashi",
+          "Oqsoqollar majlisi"
+        ],
+        "correct": 1,
+        "explain": "Rim hukmdorlari muhim masalalarni muhokama qilish uchun Xalq majlisini chaqirganlar."
+      },
+      {
+        "q": "Rim respublikasida plebeylar talabiga ko'ra, necha patritsiydan iborat hay'at tuzilib, ular qonunlarning yozma majmuasini tuzishlari kerak bo'lgan?",
+        "options": [
+          "10 ta patritsiydan",
+          "11 ta patritsiydan",
+          "13 ta patritsiydan",
+          "12 ta patritsiydan"
+        ],
+        "correct": 0,
+        "explain": "Plebeylar talabiga ko'ra, 10 ta patritsiydan iborat hay'at (dekemvirlar) tuzilib, yozma qonunlar majmuasini tuzganlar."
+      },
+      {
+        "q": "Rim respublikasida konsul jinoyatchilarni jazolash imkoniyatiga egaligi alomati sifatida liktorlar ... .",
+        "options": [
+          "Qo'llariga o'rtasiga boltacha sanchilgan qayishqoq arqonchalardan bog'lama taqib yurishardi",
+          "Yelkalariga o'rtasiga boltacha sanchilgan qayishqoq arqonchalardan bog'lama taqib yurishardi",
+          "Boshlariga o'rtasiga boltacha sanchilgan qayishqoq arqonchalardan bog'lama taqib yurishardi",
+          "Bellariga o'rtasiga boltacha sanchilgan qayishqoq arqonchalardan bog'lama taqib yurishardi"
+        ],
+        "correct": 1,
+        "explain": "Liktorlar konsulning jinoyatchilarni jazolash huquqi alomati sifatida yelkalariga boltacha sanchilgan arqon bog'lamalarini taqib yurishardi."
+      },
+      {
+        "q": "Rim respublikasida Xalq majlisi qanday huquqlarga ega edi?",
+        "options": [
+          "Faqat qonunlarni tasdiqlash huquqiga",
+          "Qonunlarni qabul qilish, mansabdorlarni saylash, urush va sulh masalalarini hal qilish va sud qilish huquqiga",
+          "Faqat mansabdorlarni saylash huquqiga",
+          "Faqat urush e'lon qilish huquqiga"
+        ],
+        "correct": 1,
+        "explain": "Xalq majlisi qonunlarni qabul qilish, mansabdorlarni saylash, urush-sulh masalalarini hal qilish va sud qilish kabi keng huquqlarga ega edi."
+      },
+      {
+        "q": "Rimga ko'chib kelgan odamlar va ularning avlodlari qanday atalgan?",
+        "options": [
+          "Patritsiy",
+          "Plebey",
+          "Periyek",
+          "Patriarx"
+        ],
+        "correct": 1,
+        "explain": "Rimga ko'chib kelgan odamlar va ularning avlodlari plebeylar deb atalgan."
+      },
+      {
+        "q": "Rim respublikasida qo'zg'olon ko'targan plebeylar qayerga ketib qolganlar va o'z qonunlariga ega bo'lgan yangi shahar tashkil qilamiz, deb patritsiylarni ogohlantirganlar?",
+        "options": [
+          "Rim atrofidagi Muqaddas tog'ga",
+          "Rim atrofidagi Muqaddas tekislikka",
+          "Rim atrofidagi Muqaddas ko'lga",
+          "Rim atrofidagi Muqaddas o'rmonga"
+        ],
+        "correct": 0,
+        "explain": "Qo'zg'olon ko'targan plebeylar Rim atrofidagi Muqaddas tog'ga ketib qolib, yangi shahar tashkil qilishga tayyor ekanliklarini bildirganlar."
+      },
+      {
+        "q": "Rimdagi '12 jadval qonunlari' nimaga yozilib osib qo'yilgan edi?",
+        "options": [
+          "Mis lavhaga",
+          "Yog'och lavhaga",
+          "Temir lavhaga",
+          "Sopol lavhaga"
+        ],
+        "correct": 0,
+        "explain": "'12 jadval qonunlari' mis lavhaga yozilib, Forum maydonida osib qo'yilgan edi."
+      },
+      {
+        "q": "Rim respublikasida Xalq majlisining qarorini qaysi organ tasdiqlagan?",
+        "options": [
+          "Agora",
+          "Senat",
+          "Kongress",
+          "Forum"
+        ],
+        "correct": 1,
+        "explain": "Xalq majlisining qarorlarini Senat tasdiqlagan."
+      },
+      {
+        "q": "Qachondan Rim davlati respublika deb yuritila boshlangan?",
+        "options": [
+          "Mil. avv. VI asr oxiridan",
+          "Mil. avv. V asr oxiridan",
+          "Mil. avv. VII asr oxiridan",
+          "Mil. avv. VIII asr oxiridan"
+        ],
+        "correct": 0,
+        "explain": "Rim davlati miloddan avvalgi VI asr oxiridan (mil. avv. 509-yildan) respublika deb yuritila boshlangan."
+      },
+      {
+        "q": "'Senat' so'zi lotinchada qanday ma'noni anglatadi?",
+        "options": [
+          "'Aslzodalar yig'ini'",
+          "'Donolar kengashi'",
+          "'Oqsoqollar kengashi'",
+          "'Senatorlar yig'ini'"
+        ],
+        "correct": 2,
+        "explain": "'Senat' lotincha 'senex' (qari, keksa) so'zidan olingan bo'lib, 'oqsoqollar kengashi' ma'nosini anglatadi."
+      },
+      {
+        "q": "Rim respublikasida nima uchun liktorlar yelkalariga o'rtasiga boltacha sanchilgan qayishqoq arqonchalardan bog'lama taqib yurishardi?",
+        "options": [
+          "Konsul jinoyatchilarni jazolash imkoniyatiga egaligi alomati sifatida",
+          "Diktator jinoyatchilarni jazolash imkoniyatiga egaligi alomati sifatida",
+          "Senat jinoyatchilarni jazolash imkoniyatiga egaligi alomati sifatida",
+          "Liktor jinoyatchilarni jazolash imkoniyatiga egaligi alomati sifatida"
+        ],
+        "correct": 0,
+        "explain": "Liktorlar konsulning jinoyatchilarni jazolash imkoniyatiga ega ekanligi alomati sifatida bu bog'lamalarni taqib yurishardi."
+      },
+      {
+        "q": "Rim respublikasida Xalq majlisi patritsiylardan bir yil muddatga hokim qilib saylagan ikki kishi nima deb atalgan?",
+        "options": [
+          "Arxont",
+          "Strateg",
+          "Diktator",
+          "Konsul"
+        ],
+        "correct": 3,
+        "explain": "Xalq majlisi patritsiylardan bir yil muddatga ikki konsulni hokim qilib saylagan."
+      },
+      {
+        "q": "Qadimgi Rim qonunchiligi nimaga asoslangan edi?",
+        "options": [
+          "Og'zaki qonunlarga",
+          "Qabila qonunlariga",
+          "Yozma qonunlarga",
+          "Diniy qonunlarga"
+        ],
+        "correct": 0,
+        "explain": "Qadimgi Rim qonunchiligi ogʻzaki qonunlarga tayangan edi."
+      },
+      {
+        "q": "Rim respublikasida konsullar necha nafar bo'lgan?",
+        "options": [
+          "1 nafar",
+          "2 nafar",
+          "4 nafar",
+          "3 nafar"
+        ],
+        "correct": 1,
+        "explain": "Rim respublikasida har yili 2 nafar konsul saylangan."
+      },
+      {
+        "q": "Rim respublikasida diktator hokimiyatda necha oydan ko'p tura olmas edi?",
+        "options": [
+          "6 oy",
+          "5 oy",
+          "7 oy",
+          "8 oy"
+        ],
+        "correct": 0,
+        "explain": "Rim respublikasida diktator hokimiyatda 6 oydan ko'p tura olmas edi."
+      },
+      {
+        "q": "Rim respublikasida har bir konsulni 12 kishidan iborat faxriy qorovul – ... qo'riqlab yurar edi.",
+        "options": [
+          "'liktor'",
+          "'gastat'",
+          "'senturion'",
+          "'goplit'"
+        ],
+        "correct": 0,
+        "explain": "Har bir konsulni 12 kishidan iborat faxriy qorovul – liktorlar qo'riqlab yurar edi."
+      },
+      {
+        "q": "'Veto' so'zi qanday ma'noni anglatadi?",
+        "options": [
+          "Taqiqlayman",
+          "Takrorlayman",
+          "Taqdirlayman",
+          "Tasdiqlayman"
+        ],
+        "correct": 0,
+        "explain": "'Veto' lotincha 'taqiqlayman' ma'nosini anglatadi."
+      },
+      {
+        "q": "Rim respublikasida saylov kuni konsullikka o'z nomzodini qo'ygan badavlat quldorlar nima kiyib olishgan?",
+        "options": [
+          "'Kandida' deb ataluvchi qora-harir libos",
+          "'Kandida' deb ataluvchi oq-harir libos",
+          "'Kandida' deb ataluvchi ko'k-harir libos",
+          "'Kandida' deb ataluvchi qizil-harir libos"
+        ],
+        "correct": 1,
+        "explain": "Konsullikka nomzodlar 'kandida' deb ataluvchi oq-harir libos kiyib olishgan – shundan 'kandidat' so'zi kelib chiqqan."
+      },
+      {
+        "q": "Kimlar yil davomida Rim respublikasini boshqarib, rimliklarni sud qilar, harbiy davrlarda qo'shinlarga qo'mondonlik qilib, har yili Xalq majlisiga hisobot berar edilar?",
+        "options": [
+          "Strateglar",
+          "Arxontlar",
+          "Diktatorlar",
+          "Konsullar"
+        ],
+        "correct": 3,
+        "explain": "Konsullar yil davomida Rim respublikasini boshqarib, sud qilar, qo'shinlarga qo'mondonlik qilib, Xalq majlisiga hisobot berar edilar."
+      },
+      {
+        "q": "Rim respublikasida har bir konsulni necha kishidan iborat faxriy qorovul – 'liktorlar' qo'riqlab yurar edi?",
+        "options": [
+          "11 kishidan iborat",
+          "10 kishidan iborat",
+          "9 kishidan iborat",
+          "12 kishidan iborat"
+        ],
+        "correct": 3,
+        "explain": "Har bir konsulni 12 kishidan iborat liktorlar qo'riqlab yurar edi."
+      },
+      {
+        "q": "Rimning markaziy maydoni qanday atalgan?",
+        "options": [
+          "Senat",
+          "Agora",
+          "Forum",
+          "Villa"
+        ],
+        "correct": 2,
+        "explain": "Rimning markaziy maydoni Forum deb atalgan."
+      },
+      {
+        "q": "Rim respublikasida qaysi lavozim qashshoq rimliklar manfaatlarini ifoda etgan?",
+        "options": [
+          "Xalq konsuli",
+          "Xalq liktori",
+          "Xalq tribuni",
+          "Xalq senatori"
+        ],
+        "correct": 2,
+        "explain": "Xalq tribuni lavozimi qashshoq rimliklar (plebeylar) manfaatlarini ifoda etgan."
+      },
+      {
+        "q": "Qachon Rimning barcha fuqarolari mavqeidan qat'iy nazar qonun oldida teng deb hisoblangan qonunlar qabul qilingan?",
+        "options": [
+          "Mil. avv. IV asr oxirlarida",
+          "Mil. avv. III asr boshlarida",
+          "Mil. avv. III asr oxirlarida",
+          "Mil. avv. IV asr boshlarida"
+        ],
+        "correct": 1,
+        "explain": "Miloddan avvalgi III asr boshlarida (mil. avv. 287-yilda Gortenziy qonuni bilan) Rimning barcha fuqarolari qonun oldida teng deb hisoblangan."
+      },
+      {
+        "q": "Rim respublikasida qaysi lavozim cheklanmagan hokimiyatga ega bo'lgan?",
+        "options": [
+          "Strateg",
+          "Diktator",
+          "Arxont",
+          "Konsul"
+        ],
+        "correct": 1,
+        "explain": "Diktator favqulodda holatlarda tayinlanib, cheklanmagan hokimiyatga ega bo'lgan, ammo 6 oydan ko'p hokimiyatda tura olmagan."
+      },
+      {
+        "q": "Konsullar yil davomida Rim respublikasini boshqarib, ... . \n1) Urush e'lon qilar va sulh tuzar edilar; \n2) Qonunlarni tasdiqlar va bekor qilar edilar; \n3) Barcha muhim mansabdor shaxslarni tayinlar edilar; \n4) Rimliklarni sud qilar edilar; \n5) Harbiy davrlarda qo'shinlarga qo'mondonlik qilishar edilar; \n6) Har yili Xalq majlisiga hisobot berar edilar.",
+        "options": [
+          "1, 2, 3, 4, 5, 6",
+          "2, 3, 4, 5, 6",
+          "3, 4, 5, 6",
+          "4, 5, 6"
+        ],
+        "correct": 3,
+        "explain": "Konsullar rimliklarni sud qilar (4), qo'shinlarga qo'mondonlik qilar (5) va Xalq majlisiga hisobot berar edilar (6). Qonun tasdiqlash va bekor qilish Senat va Xalq majlisining vakolati edi."
+      },
+      {
+        "q": "'Respublika' so'zi qanday ma'noni anglatadi?",
+        "options": [
+          "'Xalq ishi, umumiy ish'",
+          "'Shoh ishi, buyuk ish'",
+          "'E'tiqod ishi, din ishi'",
+          "'Davlat ishi, taxt ishi'"
+        ],
+        "correct": 0,
+        "explain": "'Respublika' lotincha 'res publica' so'zlaridan olingan bo'lib, 'xalq ishi, umumiy ish' ma'nosini anglatadi."
+      },
+      {
+        "q": "Rim respublikasida urush boshlangan taqdirda yoki xalq qo'zg'oloni ro'y berganda qaysi lavozim tayinlanar edi?",
+        "options": [
+          "Strateg va uning o'rinbosari",
+          "Arxont va uning o'rinbosari",
+          "Konsul va uning o'rinbosari",
+          "Diktator va uning o'rinbosari"
+        ],
+        "correct": 3,
+        "explain": "Favqulodda holatlarda (urush, qo'zg'olon) diktator va uning o'rinbosari tayinlanar edi."
+      },
+      {
+        "q": "Rim respublikasida '12 jadval qonunlari' nimani daxlsiz deb e'lon qilgan?",
+        "options": [
+          "So'z erkinligini",
+          "Davlat hududini",
+          "Xususiy mulkni",
+          "Yashash huquqini"
+        ],
+        "correct": 2,
+        "explain": "'12 jadval qonunlari' xususiy mulkni daxlsiz deb e'lon qilgan."
+      },
+      {
+        "q": "Rim respublikasida qaysi lavozimdagi shaxs 'veto' so'zini aytishi mumkin bo'lgan va bunday holda qonun qabul qilinmas edi?",
+        "options": [
+          "Xalq konsuli",
+          "Xalq tribuni",
+          "Xalq liktori",
+          "Xalq senatori"
+        ],
+        "correct": 1,
+        "explain": "Xalq tribuni 'veto' so'zini aytish huquqiga ega bo'lgan, bu holda Senat qarori qabul qilinmas edi."
+      },
+      {
+        "q": "Rim respublikasida qaysi lavozim majlislarda barcha fuqarolarning teng va yashirin ovozi bilan saylanar edi?",
+        "options": [
+          "Xalq tribuni",
+          "Xalq konsuli",
+          "Xalq senatori",
+          "Xalq liktori"
+        ],
+        "correct": 0,
+        "explain": "Xalq tribuni lavozimi majlislarda barcha fuqarolarning teng va yashirin ovozi bilan saylanar edi."
+      }
+    ]
+  },
+  {
+    "title": "45-m. RIM RESPUBLIKASIDA HAYOT",
+    "questions": [
+      {
+        "q": "Qadimgi rimliklarda bosh ma'bud qanday nomlangan?",
+        "options": [
+          "Vulkan",
+          "Yupiter",
+          "Mars",
+          "Neptun"
+        ],
+        "correct": 1,
+        "explain": "Yupiter qadimgi rimliklarning bosh ma'budi bo'lib, osmon, momaqaldiroq va yashin xudosi hisoblangan."
+      },
+      {
+        "q": "Muhim ishni boshlashdan oldin rimliklar bu ishda madad berishi uchun ... .",
+        "options": [
+          "fol ochtirar edilar",
+          "xalqqa non tarqatar edilar",
+          "gladiatorlar o'yinlarini o'tkazar edilar",
+          "xudolarga qurbonliklar bag'ishlar edilar"
+        ],
+        "correct": 3,
+        "explain": "Muhim ishni boshlashdan oldin rimliklar bu ishda madad berishi uchun xudolarga qurbonliklar bag'ishlar edilar. "
+      },
+      {
+        "q": "Qadimgi rimliklar barcha muhim ishlarni nimadan boshlashgan?",
+        "options": [
+          "Qurbonlik qilishdan",
+          "Ibodat qilishdan",
+          "Fol ochishdan",
+          "Ehson tarqatishdan"
+        ],
+        "correct": 2,
+        "explain": "Qadimgi rimliklar barcha muhim ishlarni fol ochishdan boshlashgan – bu xudolarning irodasini bilish uchun zarur deb hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda dengiz ma'budi qanday nomlangan?",
+        "options": [
+          "Yupiter",
+          "Uran",
+          "Vulkan",
+          "Neptun"
+        ],
+        "correct": 3,
+        "explain": "Neptun qadimgi rimliklarda dengiz va oqar suvlar ma'budi hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda fol ochish kimlarning yordamida amalga oshirilgan?",
+        "options": [
+          "Avgurlar",
+          "Magistrlar",
+          "Vestalkalar",
+          "Pontifiklar"
+        ],
+        "correct": 0,
+        "explain": "Avgurlar qadimgi Rimda fol ochish va xudolarning irodasini bashorat qilish bilan shug'ullangan ruhoniylar bo'lgan."
+      },
+      {
+        "q": "'Forum' nima?",
+        "options": [
+          "Rim imperiyasidagi bozorlar",
+          "Rimning muqaddas tepaligi",
+          "Rimdagi barcha xudolar ibodatxonasi",
+          "Rimning markaziy maydoni"
+        ],
+        "correct": 3,
+        "explain": "Forum Rimning markaziy maydoni bo'lib, jamoat va siyosiy hayotning markazi hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda xonadon o'chog'i va oila ma'budasi qanday nomlangan?",
+        "options": [
+          "Diana",
+          "Venera",
+          "Fortuna",
+          "Vesta"
+        ],
+        "correct": 3,
+        "explain": "Vesta qadimgi rimliklarda xonadon o'chog'i va oila ma'budasi hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda pontifiklar hay'atiga necha nafardan necha nafargacha ruhoniylar jamlangan edi?",
+        "options": [
+          "5 nafardan 15 nafargacha",
+          "8 nafardan 18 nafargacha",
+          "7 nafardan 17 nafargacha",
+          "6 nafardan 16 nafargacha"
+        ],
+        "correct": 0,
+        "explain": "Pontifiklar hay'atiga 5 nafardan 15 nafargacha ruhoniylar jamlangan edi."
+      },
+      {
+        "q": "Shisha yoki tosh parchalaridan ishlangan suratlar qanday ataladi?",
+        "options": [
+          "Mozaika",
+          "Freska",
+          "Miniatyura",
+          "Ikona"
+        ],
+        "correct": 0,
+        "explain": "Shisha yoki tosh parchalaridan ishlangan suratlar mozaika deb ataladi."
+      },
+      {
+        "q": "Xom suvoqqa ishlangan rasm qanday ataladi?",
+        "options": [
+          "Mozaika",
+          "Ikona",
+          "Freska",
+          "Miniatyura"
+        ],
+        "correct": 2,
+        "explain": "Xom (nam) suvoqqa ishlangan rasm freska deb ataladi."
+      },
+      {
+        "q": "Qadimgi rimliklarda olov va temirchilar xudosi qanday nomlangan?",
+        "options": [
+          "Neptun",
+          "Vulqon",
+          "Merkuriy",
+          "Yupiter"
+        ],
+        "correct": 1,
+        "explain": "Vulqon qadimgi rimliklarda olov, temirchilik va hunarmandchilik xudosi hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda ov ma'budasi qanday nomlangan?",
+        "options": [
+          "Vesta",
+          "Diana",
+          "Fortuna",
+          "Venera"
+        ],
+        "correct": 1,
+        "explain": "Diana qadimgi rimliklarda ov ma'budasi hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklar olov yonib turar ekan, ... mavjuddir deb hisoblashgan.",
+        "options": [
+          "Koinot",
+          "Olam",
+          "Rim",
+          "Hayot"
+        ],
+        "correct": 3,
+        "explain": "Qadimgi rimliklar Vesta ibodatxonasidagi olov yonib turar ekan, hayot mavjuddir deb hisoblashgan."
+      },
+      {
+        "q": "Rim respublikasida o'g'il bolalar 14 yoshga to'lgunga qadar qanday toga kiyishgan?",
+        "options": [
+          "Yashil yo'lli toga",
+          "Qora yo'lli toga",
+          "Moviy yo'lli toga",
+          "Pushti yo'lli toga"
+        ],
+        "correct": 3,
+        "explain": "Rim respublikasida o'g'il bolalar 14 yoshga to'lgunga qadar pushti yo'lli toga kiyishgan."
+      },
+      {
+        "q": "Qadimgi rimliklarda urush ma'budi qanday nomlangan?",
+        "options": [
+          "Yupiter",
+          "Mars",
+          "Uran",
+          "Vulkan"
+        ],
+        "correct": 1,
+        "explain": "Mars qadimgi rimliklarda urush ma'budi hisoblangan, dastlab esa dala va hosil xudosi bo'lgan."
+      },
+      {
+        "q": "Rim bozorlarida katta tovar bo'lmish ... talab ko'p edi.",
+        "options": [
+          "oltinga",
+          "togaga",
+          "qulga",
+          "qurolga"
+        ],
+        "correct": 2,
+        "explain": "Rim bozorlarida katta tovar bo'lmish qulga talab ko'p edi – qul savdosi muhim daromad manbai hisoblangan."
+      },
+      {
+        "q": "Qadimgi rimliklarda kimlar bayramlar taqvimi, marosimlar, tantanalar tartibini tuzishgan?",
+        "options": [
+          "Avgurlar",
+          "Magistrlar",
+          "Vestalkalar",
+          "Pontifiklar"
+        ],
+        "correct": 3,
+        "explain": "Pontifiklar bayramlar taqvimi, marosimlar va tantanalar tartibini tuzishgan."
+      },
+      {
+        "q": "Qadimgi rimliklarda qaysi ma'bud Rim davlatining homiysi hisoblangan?",
+        "options": [
+          "Neptun",
+          "Uran",
+          "Mars",
+          "Yupiter"
+        ],
+        "correct": 3,
+        "explain": "Yupiter Rim davlatining bosh homiysi va himoyachisi hisoblangan."
+      },
+      {
+        "q": "Qadimgi Rimda qaysi ma'bud ibodatxonasida doimo olov yonib turgan?",
+        "options": [
+          "Mars ibodatxonasida",
+          "Vesta ibodatxonasida",
+          "Yupiter ibodatxonasida",
+          "Vulqon ibodatxonasida"
+        ],
+        "correct": 1,
+        "explain": "Vesta ibodatxonasida doimo olov yonib turgan – uni vestalkalar (Vesta ruhoniya qizlari) saqlab turgan."
+      },
+      {
+        "q": "Rim respublikasida nima odamlarning jamiyatdagi mavqeini bildirgan?",
+        "options": [
+          "Bilim darajasining yuqoriligi",
+          "Yuqori lavozimlarda ishlashi",
+          "Uy-joylarining hashamati",
+          "Kiyib yuradigan liboslari"
+        ],
+        "correct": 3,
+        "explain": "Rim respublikasida kiyib yuradigan liboslar (masalan, toga turi va rangi) odamlarning jamiyatdagi mavqeini bildirgan."
+      },
+      {
+        "q": "Qadimgi rimliklarda savdo-sotiq ma'budi qanday nomlangan?",
+        "options": [
+          "Neptun",
+          "Yupiter",
+          "Vulqon",
+          "Merkuriy"
+        ],
+        "correct": 3,
+        "explain": "Merkuriy qadimgi rimliklarda savdo-sotiq va savdogarlar ma'budi hisoblangan."
+      },
+      {
+        "q": "Rim respublikasida o'g'il bolalar necha yoshga kirganlarida ular voyaga yetgan shaxs hisoblanar edi?",
+        "options": [
+          "16 yoshga",
+          "12 yoshga",
+          "18 yoshga",
+          "14 yoshga"
+        ],
+        "correct": 3,
+        "explain": "Rim respublikasida o'g'il bolalar 14 yoshga kirganlarida ular voyaga yetgan shaxs hisoblanar edi."
+      },
+      {
+        "q": "Shaharga suv keladigan, ustida anhori bo'lgan baland ko'prik qanday atalgan?",
+        "options": [
+          "Arena",
+          "Akveduk",
+          "Akropol",
+          "Agora"
+        ],
+        "correct": 1,
+        "explain": "Akveduk – shaharga suv keladigan, ustida anhori bo'lgan baland ko'prik."
+      },
+      {
+        "q": "Qadimgi rimliklarda kim xudolar bilan maslahatlashib olib, xulosa beradi, deb hisoblashgan?",
+        "options": [
+          "Buyuk avgur",
+          "Buyuk pontifik",
+          "Buyuk magistr",
+          "Buyuk vestalka"
+        ],
+        "correct": 1,
+        "explain": "Buyuk pontifik xudolar bilan maslahatlashib, ularning irodasi haqida xulosa beradi deb hisoblashgan."
+      },
+      {
+        "q": "Rim respublikasida o'g'il bolalar necha yoshga kirganlarida oppoq toga kiya boshlar edilar?",
+        "options": [
+          "13 yoshga",
+          "15 yoshga",
+          "16 yoshga",
+          "14 yoshga"
+        ],
+        "correct": 3,
+        "explain": "Rim respublikasida o'g'il bolalar 14 yoshga kirganlarida oppoq toga kiya boshlar edilar – bu voyaga yetganlikning belgisi edi."
+      },
+      {
+        "q": "Qadimgi rimliklarda qaysi ma'bud osmon, momaqaldiroq va yashin podshosi hisoblangan?",
+        "options": [
+          "Morfey",
+          "Yupiter",
+          "Vulkan",
+          "Neptun"
+        ],
+        "correct": 1,
+        "explain": "Yupiter osmon, momaqaldiroq va yashin podshosi hisoblangan."
+      },
+      {
+        "q": "Qadimgi Rimda pontifiklar hay'atiga kim rahbarlik qilgan?",
+        "options": [
+          "Buyuk avgur",
+          "Buyuk magistr",
+          "Buyuk vestalka",
+          "Buyuk pontifik"
+        ],
+        "correct": 3,
+        "explain": "Pontifiklar hay'atiga Buyuk pontifik (Pontifex Maximus) rahbarlik qilgan – bu Rimdagi eng yuqori diniy lavozim edi."
+      }
+    ]
+  },
+]
+    }
