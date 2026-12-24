@@ -1308,5 +1308,286 @@ SINF_6 = {
     }
   ]
 },
+    {
+  "title": "43-m. QADIMGI ITALIYA VA UNING AHOLISI",
+  "questions": [
+    {
+      "q": "Qachon Rim respublika deb e'lon qilingan?",
+      "options": [
+        "Mil. avv. 509-yilda",
+        "Mil. avv. 510-yilda",
+        "Mil. avv. 512-yilda",
+        "Mil. avv. 511-yilda"
+      ],
+      "correct": 0,
+      "explain": "Rim miloddan avvalgi 509-yilda so'nggi shoh Mag'rur Tarkviniy quvilgandan keyin respublika deb e'lon qilingan."
+    },
+    {
+      "q": "Italiyada kimlar Sharq mamlakatlari bilan erkin savdo-sotiq qilish uchun yunon koloniyalari bilan kurash boshlaganlar?",
+      "options": [
+        "Etrusklar",
+        "Samniylar",
+        "Lotinlar",
+        "Liqurlar"
+      ],
+      "correct": 0,
+      "explain": "Etrusklar Sharq mamlakatlari bilan erkin savdo-sotiq qilish uchun yunon koloniyalari bilan kurash boshlaganlar."
+    },
+    {
+      "q": "Qadimgi Italiya aholisining asosiy mashg'uloti nima bo'lgan?",
+      "options": [
+        "Dehqonchilik va chorvachilik",
+        "Ovchilik va savdo-sotiq",
+        "Chorvachilik va hunarmandchilik",
+        "Savdo-sotiq va dehqonchilik"
+      ],
+      "correct": 0,
+      "explain": "Qadimgi Italiya aholisining asosiy mashg'uloti qadimdan dehqonchilik va chorvachilik bo'lgan."
+    },
+    {
+      "q": "Apennin yarim orolida joylashgan davlatni toping.",
+      "options": [
+        "Italiya",
+        "Ispaniya",
+        "Angliya",
+        "Fransiya"
+      ],
+      "correct": 0,
+      "explain": "Italiya Apennin yarim orolida joylashgan."
+    },
+    {
+      "q": "Rivoyatga ko'ra, voyaga yetganlarida Romul va Rem qaysi daryo bo'yida shahar barpo etishga ahd qilishgan?",
+      "options": [
+        "Tibr daryosi",
+        "Rubikon daryosi",
+        "Po daryosi",
+        "Stiks daryosi"
+      ],
+      "correct": 0,
+      "explain": "Romul va Rem voyaga yetganda Tibr daryosi bo'yida shahar barpo etishga ahd qilganlar – bu Rim shahriga asos bo'lgan."
+    },
+    {
+      "q": "Apennin yarimorolining qabilalari qanday nomlangan?",
+      "options": [
+        "Gallar",
+        "Keltlar",
+        "Italiklar",
+        "Lotinlar"
+      ],
+      "correct": 2,
+      "explain": "Apennin yarimorolining qabilalari umumiy nom bilan italiklar deb atalgan."
+    },
+    {
+      "q": "Nima sababdan Mag'rur Tarkviniy laqabli kishi Rimdan quvilgan?",
+      "options": [
+        "Davlat xazinasini talon-taroj qilgani uchun",
+        "Senatga qarshi qo'zg'olon ko'targani uchun",
+        "Mamlakatga saylab qo'yilgan hukmdorni o'ldirib, hokimiyatni egallab olgani uchun",
+        "Shaharni qamal qilgan gallarga yordam bergani uchun"
+      ],
+      "correct": 2,
+      "explain": "Mag'rur Tarkviniy saylab qo'yilgan hukmdorni o'ldirib, hokimiyatni zo'rlik bilan egallab olgani uchun Rimdan quvilgan."
+    },
+    {
+      "q": "Italiya qayerda joylashgan?",
+      "options": [
+        "Qrim yarim orolida",
+        "Bolqon yarim orolida",
+        "Pireney yarim orolida",
+        "Apennin yarim orolida"
+      ],
+      "correct": 3,
+      "explain": "Italiya Apennin yarim orolida joylashgan."
+    },
+    {
+      "q": "Etrusklar Sharq mamlakatlari bilan erkin savdo-sotiq qilish uchun yunon koloniyalari bilan kurash boshlaganlarida qaysi mamlakat ularga qo'shilgan?",
+      "options": [
+        "Misr",
+        "Karfagen",
+        "Numidiya",
+        "Finikiya"
+      ],
+      "correct": 1,
+      "explain": "Etrusklarga bu kurashda Karfagen qo'shilgan."
+    },
+    {
+      "q": "Mil. avv. VIII asrda etrusklar Italiyada nechta shahar-davlat tuzishgan?",
+      "options": [
+        "11 ta",
+        "10 ta",
+        "12 ta",
+        "9 ta"
+      ],
+      "correct": 2,
+      "explain": "Miloddan avvalgi VIII asrda etrusklar Italiyada 12 ta shahar-davlat tuzishgan."
+    },
+    {
+      "q": "Rim nechta tepalikda joylashgan?",
+      "options": [
+        "7 ta",
+        "8 ta",
+        "6 ta",
+        "5 ta"
+      ],
+      "correct": 0,
+      "explain": "Rim shahri 7 ta tepalikda joylashgan."
+    },
+    {
+      "q": "Karfagen qayerning koloniyasi bo'lgan?",
+      "options": [
+        "Suriyaning",
+        "Nubiyaning",
+        "Liviyaning",
+        "Finikiyaning"
+      ],
+      "correct": 3,
+      "explain": "Karfagen Finikiyaning koloniyasi bo'lgan."
+    },
+    {
+      "q": "Karfagen qayerda joylashgan edi?",
+      "options": [
+        "Afrikaning sharqiy sohilida",
+        "Afrikaning janubiy sohilida",
+        "Afrikaning g'arbiy sohilida",
+        "Afrikaning shimoliy sohilida"
+      ],
+      "correct": 3,
+      "explain": "Karfagen Afrikaning shimoliy sohilida joylashgan edi."
+    },
+    {
+      "q": "Mil. avv. VIII asrda kimlar Italiyada 12 ta shahar-davlat tuzishgan?",
+      "options": [
+        "Samniylar",
+        "Liqurlar",
+        "Etrusklar",
+        "Lotinlar"
+      ],
+      "correct": 2,
+      "explain": "Etrusklar miloddan avvalgi VIII asrda Italiyada 12 ta shahar-davlat tuzishgan."
+    },
+    {
+      "q": "'Italiya' so'zi qanday ma'noni anglatadi?",
+      "options": [
+        "'Italiklar mamlakati'",
+        "'Bo'rilar mamlakati'",
+        "'Buzoqchalar mamlakati'",
+        "'O'tloqlar mamlakati'"
+      ],
+      "correct": 2,
+      "explain": "'Italiya' yunoncha so'z bo'lib, 'buzoqchalar mamlakati' ma'nosini anglatadi – bu sero't yaylov-o'tloqlari bilan bog'liq."
+    },
+    {
+      "q": "Etrusklar nima uchun yunon koloniyalari bilan kurash boshlaganlar?",
+      "options": [
+        "Sharq mamlakatlari bilan erkin savdo-sotiq qilish uchun",
+        "Shimoliy Afrikadagi Karfagen bilan ittifoq tuzish uchun",
+        "Italiyadagi yunon koloniyalarida hukmron bo'lish uchun",
+        "O'rta Yer dengizida hukmronlikni qo'lga kiritish uchun"
+      ],
+      "correct": 0,
+      "explain": "Etrusklar Sharq mamlakatlari bilan erkin savdo-sotiq qilish uchun yunon koloniyalari bilan kurash boshlaganlar."
+    },
+    {
+      "q": "Apennin yarimorolidagi eng katta daryo qaysi?",
+      "options": [
+        "Po daryosi",
+        "Rubikon daryosi",
+        "Tibr daryosi",
+        "Stiks daryosi"
+      ],
+      "correct": 0,
+      "explain": "Po daryosi Apennin yarimorolidagi eng katta daryo hisoblanadi."
+    },
+    {
+      "q": "Nima Rim shahridagi lotinlarni qo'shni qabilalar hujumlaridan himoya qilar edi? \n1) Tog'; \n2) O'rmon; \n3) Daryo; \n4) Botqoqlik.",
+      "options": [
+        "3, 4",
+        "1, 2",
+        "2, 4",
+        "1, 3"
+      ],
+      "correct": 0,
+      "explain": "Rimdagi lotinlarni daryo (3) va botqoqlik (4) qo'shni qabilalar hujumidan himoya qilar edi."
+    },
+    {
+      "q": "Rivoyatga ko'ra, dunyoga kelganlaridan so'ng Romul va Remni savatga solib, qaysi daryo bo'yiga tashlab ketganlar?",
+      "options": [
+        "Po daryosi",
+        "Tibr daryosi",
+        "Rubikon daryosi",
+        "Stiks daryosi"
+      ],
+      "correct": 1,
+      "explain": "Rivoyatga ko'ra, Romul va Remni dunyoga kelganlaridan so'ng savatga solib Tibr daryosi bo'yiga tashlab ketishgan."
+    },
+    {
+      "q": "Rimdagi qaysi tepalikda dushmanlardan himoyalanish uchun qal'a bunyod etilgan?",
+      "options": [
+        "Palatin",
+        "Vatikan",
+        "Kapitoliy",
+        "Aventin"
+      ],
+      "correct": 2,
+      "explain": "Kapitoliy tepaligida dushmanlardan himoyalanish uchun qal'a (qo'rg'on) bunyod etilgan."
+    },
+    {
+      "q": "Rim shahri qaysi daryo bo'yidagi dehqonchilik manzilgohlaridan boshlangan?",
+      "options": [
+        "Tibr daryosi",
+        "Stiks daryosi",
+        "Po daryosi",
+        "Rubikon daryosi"
+      ],
+      "correct": 0,
+      "explain": "Rim shahri Tibr daryosi bo'yidagi dehqonchilik manzilgohlaridan boshlangan."
+    },
+    {
+      "q": "Rim shahrining timsoli nima hisoblanadi?",
+      "options": [
+        "Ona qoplon",
+        "Ona sirtlon",
+        "Ona ayiq",
+        "Ona bo'ri"
+      ],
+      "correct": 3,
+      "explain": "Rim shahrining timsoli Ona bo'ri hisoblanadi – afsonaga ko'ra Romul va Remni bo'ri emizib boqgan."
+    },
+    {
+      "q": "Etrusklarning asosiy mashg'uloti nima bo'lgan?",
+      "options": [
+        "Hunarmandchilik",
+        "Savdo-sotiq",
+        "Chorvachilik",
+        "Dehqonchilik"
+      ],
+      "correct": 3,
+      "explain": "Etrusklarning asosiy mashg'uloti dehqonchilik bo'lgan – ular botqoq yerlarni quritib, sun'iy sug'orish ishlarini mohirona amalga oshirganlar."
+    },
+    {
+      "q": "Italiyaning shimoli-g'arbiy qismida kimlar yashagan?",
+      "options": [
+        "Liqurlar",
+        "Etrusklar",
+        "Samniylar",
+        "Lotinlar"
+      ],
+      "correct": 1,
+      "explain": "Italiyaning shimoli-g'arbiy qismida etrusklar yashagan."
+    },
+    {
+      "q": "Qachon etrusklar Italiyada 12 ta shahar-davlat tuzishgan?",
+      "options": [
+        "Mil. avv. V asrda",
+        "Mil. avv. VIII asrda",
+        "Mil. avv. VII asrda",
+        "Mil. avv. VI asrda"
+      ],
+      "correct": 1,
+      "explain": "Etrusklar miloddan avvalgi VIII asrda Italiyada 12 ta shahar-davlat tuzishgan."
+    }
+  ]
+},
   ]
 }
+
