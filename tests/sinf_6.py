@@ -2236,5 +2236,1400 @@ SINF_6 = {
       }
     ]
   },
+  {
+    "title": "46-m. QULLAR VA GLADIATORLAR",
+    "questions": [
+      {
+        "q": "Qachon Spartak lashkari tor-mor etilgan?",
+        "options": [
+          "Mil. avv. 71-yil bahorida",
+          "Mil. avv. 69-yil qishida",
+          "Mil. avv. 70-yil yozida",
+          "Mil. avv. 68-yil kuzida"
+        ],
+        "correct": 0,
+        "explain": "Spartak lashkari miloddan avvalgi 71-yilda Silarius daryosi bo'yidagi jangda tor-mor etilgan."
+      },
+      {
+        "q": "Rimliklarning sevimli tomoshalaridan biri bu … bo'lgan.",
+        "options": [
+          "sport o'yini",
+          "teatr tomoshasi",
+          "otlar poygasi",
+          "gladiatorlar jangi"
+        ],
+        "correct": 3,
+        "explain": "Gladiatorlar jangi rimliklarning eng sevimli tomoshalaridan biri bo'lgan."
+      },
+      {
+        "q": "Rimda mayda yer ijarachilari qanday atalgan?",
+        "options": [
+          "Allod",
+          "Senor",
+          "Kolon",
+          "Domen"
+        ],
+        "correct": 2,
+        "explain": "Rimda mayda yer ijarachilari kolon deb atalgan."
+      },
+      {
+        "q": "Spartak Rim armiyasida xizmat qilishdan bosh tortganligi uchun qaysi shahardagi gladiatorlik maktabiga sotib yuborilgan?",
+        "options": [
+          "Kapuyadagi",
+          "Neapoldagi",
+          "Rimdagi",
+          "Pompeydagi"
+        ],
+        "correct": 0,
+        "explain": "Spartak Kapuya shahridagi gladiatorlik maktabiga sotib yuborilgan."
+      },
+      {
+        "q": "Spartak boshchiligidagi qo'zg'olonchilar qaysi tog'dagi qoyaga chiqib olganlar?",
+        "options": [
+          "Vezuviy tog'idagi",
+          "Olimp tog'idagi",
+          "Lasko tog'idagi",
+          "Golgofa tog'idagi"
+        ],
+        "correct": 0,
+        "explain": "Spartak boshchiligidagi qo'zg'olonchilar Vezuviy tog'idagi qoyaga chiqib olganlar."
+      },
+      {
+        "q": "Spartak nima uchun Kapuya shahridagi gladiatorlik maktabiga sotib yuborilgan?",
+        "options": [
+          "Rimga qarshi kurashayotgan daklarga yordam bergani uchun",
+          "Frakiyada Rim prokonsuli hayotiga qasd qilganligi uchun",
+          "Rimga qarshi qo'zg'olon ko'tarishga uringanligi uchun",
+          "Rim armiyasida xizmat qilishdan bosh tortganligi uchun"
+        ],
+        "correct": 3,
+        "explain": "Spartak Rim armiyasida xizmat qilishdan bosh tortganligi uchun gladiatorlik maktabiga sotib yuborilgan."
+      },
+      {
+        "q": "Spartak va uning qancha tarafdorlari qorovullarga hujum qilganlar va gladiatorlar maktabidan qochib ketganlar?",
+        "options": [
+          "100 ga yaqin",
+          "400 ga yaqin",
+          "300 ga yaqin",
+          "200 ga yaqin"
+        ],
+        "correct": 3,
+        "explain": "Spartak va 200 ga yaqin tarafdorlari fitna uyushtirib, gladiatorlar maktabidan qochib ketganlar."
+      },
+      {
+        "q": "O'z mehnat qurollari, urug'ligi bor, oilasi bilan birga yashaydigan 'kulbali qullar' qayerda bo'lgan?",
+        "options": [
+          "Spartada",
+          "Bobilda",
+          "Rimda",
+          "Afinada"
+        ],
+        "correct": 2,
+        "explain": "'Kulbali qullar' Rimda bo'lgan – ular o'z mehnat qurollari va oilasi bilan birga yashagan."
+      },
+      {
+        "q": "Spartakka qarshi kurashgan Rim sarkardasi kim?",
+        "options": [
+          "Oktavian Avgust",
+          "Mark Krass",
+          "Yuliy Sezar",
+          "Mark Antoniy"
+        ],
+        "correct": 1,
+        "explain": "Mark Krass Spartakka qarshi kurashgan va uning lashkarini tor-mor etgan Rim sarkardasi."
+      },
+      {
+        "q": "Qachon Spartak qo'zg'oloni bo'lib o'tgan?",
+        "options": [
+          "Mil. avv. 76-73-yillarda",
+          "Mil. avv. 74-71-yillarda",
+          "Mil. avv. 75-72-yillarda",
+          "Mil. avv. 77-74-yillarda"
+        ],
+        "correct": 1,
+        "explain": "Spartak qo'zg'oloni miloddan avvalgi 74-71-yillarda bo'lib o'tgan."
+      },
+      {
+        "q": "Kim boshchiligidagi qullar qo'zg'oloni qadimgi dunyoda eng ommaviy va uyushgan qo'zg'olonlardan biri bo'lgan?",
+        "options": [
+          "Ganik",
+          "Kriks",
+          "Spartak",
+          "Desebal"
+        ],
+        "correct": 2,
+        "explain": "Spartak boshchiligidagi qullar qo'zg'oloni qadimgi dunyoda eng ommaviy va uyushgan qo'zg'olonlardan biri bo'lgan."
+      },
+      {
+        "q": "Spartak qo'shinlarini tor-mor etish uchun Vezuviy tog'lariga qancha qo'shin jo'natilgan?",
+        "options": [
+          "3000 ming kishilik qo'shin",
+          "4000 ming kishilik qo'shin",
+          "5000 ming kishilik qo'shin",
+          "2000 ming kishilik qo'shin"
+        ],
+        "correct": 0,
+        "explain": "Spartak qo'shinlarini tor-mor etish uchun Vezuviy tog'lariga 3000 kishilik qo'shin jo'natilgan."
+      },
+      {
+        "q": "Kolizey amfiteatri qayerda qurilgan?",
+        "options": [
+          "Bobilda",
+          "Rimda",
+          "Afinada",
+          "Spartada"
+        ],
+        "correct": 1,
+        "explain": "Kolizey amfiteatri Rimda qurilgan – gladiatorlar jangi va boshqa tomoshalar uchun mo'ljallangan."
+      },
+      {
+        "q": "Kolizey amfiteatriga qancha tomoshabin sig'gan?",
+        "options": [
+          "60 ming",
+          "80 ming",
+          "50 ming",
+          "70 ming"
+        ],
+        "correct": 2,
+        "explain": "Kolizey amfiteatriga 50 ming tomoshabin sig'gan."
+      },
+      {
+        "q": "Mil. avv. 74-71-yillarda Rimda kim boshchiligida qo'zg'olon bo'lgan?",
+        "options": [
+          "Kriks",
+          "Spartak",
+          "Ganik",
+          "Desebal"
+        ],
+        "correct": 1,
+        "explain": "Miloddan avvalgi 74-71-yillarda Rimda Spartak boshchiligida qo'zg'olon bo'lgan."
+      },
+      {
+        "q": "Spartak qayerlik bo'lgan?",
+        "options": [
+          "Gretsiyalik",
+          "Galliyalik",
+          "Frakiyalik",
+          "Makedoniyalik"
+        ],
+        "correct": 2,
+        "explain": "Spartak Frakiyalik bo'lgan."
+      }
+    ]
+  },
+  {
+    "title": "47-m. RIM RESPUBLIKASINING QULASHI",
+    "questions": [
+      {
+        "q": "Qayerdagi urushlardagi g'alabalari tufayli Yuliy Sezarning nufuzi va obro'yi ancha ortgan?",
+        "options": [
+          "Galliyadagi",
+          "Gretsiyadagi",
+          "Frakiyadagi",
+          "Ispaniyadagi"
+        ],
+        "correct": 0,
+        "explain": "Galliya urushlaridagi g'alabalari tufayli Yuliy Sezarning nufuzi va obro'yi ancha ortgan."
+      },
+      {
+        "q": "Rim imperiyasi Trayan zamonida qaysi daryo bo'ylarida yashovchi daklar bilan urushlar olib borgan?",
+        "options": [
+          "Elba",
+          "Reyn",
+          "Dunay",
+          "Dnepr"
+        ],
+        "correct": 2,
+        "explain": "Trayan zamonida Rim imperiyasi Dunay daryosi bo'ylarida yashovchi daklar bilan urushlar olib borgan."
+      },
+      {
+        "q": "Trayan ustuni balandligi qancha?",
+        "options": [
+          "30 metr",
+          "10 metr",
+          "40 metr",
+          "20 metr"
+        ],
+        "correct": 2,
+        "explain": "Trayan ustunining balandligi 40 metrga teng."
+      },
+      {
+        "q": "Rimda kimning hukmronligi davrida Suriya va Mesopotamiya hududlari imperiya tarkibiga qo'shib olingan?",
+        "options": [
+          "Adrian davrida",
+          "Feodosiy davrida",
+          "Konstantin davrida",
+          "Trayan davrida"
+        ],
+        "correct": 3,
+        "explain": "Trayan davrida Suriya va Mesopotamiya hududlari Rim imperiyasi tarkibiga qo'shib olingan – bu davrda imperiya eng katta hududga ega bo'lgan."
+      },
+      {
+        "q": "Yuliy Sezar Rimga boruvchi yo'ldagi qaysi daryodan kechib o'tar ekan, 'Qur'a tashlandi!' degan iborani aytgan?",
+        "options": [
+          "Rubikon daryosidan",
+          "Po daryosidan",
+          "Stiks daryosidan",
+          "Tibr daryosidan"
+        ],
+        "correct": 0,
+        "explain": "Yuliy Sezar Rubikon daryosidan kechib o'tar ekan, 'Qur'a tashlandi!' iborasini aytgan – bu qaytarib bo'lmaydigan qarorni anglatadi."
+      },
+      {
+        "q": "Galliya urushlaridagi g'alabalari tufayli kimning nufuzi va obro'yi ancha ortgan?",
+        "options": [
+          "Mark Antoniyning",
+          "Mark Krassning",
+          "Yuliy Sezarning",
+          "Oktavian Avgustning"
+        ],
+        "correct": 2,
+        "explain": "Galliya urushlaridagi g'alabalari tufayli Yuliy Sezarning nufuzi va obro'yi ancha ortgan."
+      },
+      {
+        "q": "Qaysi davr Rim imperiyasining 'oltin asri' deyiladi?",
+        "options": [
+          "Milodiy II asr",
+          "Mil. avv. II asr",
+          "Milodiy I asr",
+          "Mil. avv. I asr"
+        ],
+        "correct": 0,
+        "explain": "Milodiy II asr Rim imperiyasining 'oltin asri' deyiladi – bu davrda imperiya eng yuksak rivojiga yetgan."
+      },
+      {
+        "q": "Qaysi mamlakat qirg'oqlarida Mark Antoniy va Oktavian Avgust flotlari o'rtasida jang bo'lgan?",
+        "options": [
+          "Finikiya",
+          "Misr",
+          "Yunoniston",
+          "Italiya"
+        ],
+        "correct": 2,
+        "explain": "Mark Antoniy va Oktavian Avgust flotlari o'rtasidagi hal qiluvchi Aktium jangi Yunoniston qirg'oqlarida bo'lib o'tgan."
+      },
+      {
+        "q": "Shimoliy Yunonistonda Brut qo'shin to'plab, Rimga jiddiy xavf sola boshlagach, kimlar o'zaro ittifoq tuzib, Brut boshliq respublika taradorlarini tor-mor etganlar? \n1) Yuliy Sezar; \n2) Oktavian Avgust; \n3) Mark Krass; \n4) Mark Antoniy.",
+        "options": [
+          "1, 2",
+          "3, 4",
+          "1, 3",
+          "2, 4"
+        ],
+        "correct": 3,
+        "explain": "Oktavian Avgust (2) va Mark Antoniy (4) o'zaro ittifoq tuzib, Brut boshliq respublika taradorlarini tor-mor etganlar."
+      },
+      {
+        "q": "Mark Antoniyning qaysi ishi Oktavian Avgustning noroziligiga sabab bo'lgan?",
+        "options": [
+          "Misrdan Rimga keladigan g'allani to'xtatib qo'yishi",
+          "Oktavian legionlarini o'z tafariga og'dirib olishga urinishi",
+          "O'zining yakka hukmronligini o'rnatishga intilishi",
+          "Nikoh sovg'asi tariqasida Misr malikasi Kleopatraga Rimning sharqiy provinsiyalarini berishi"
+        ],
+        "correct": 3,
+        "explain": "Mark Antoniyning nikoh sovg'asi tariqasida Kleopatraga Rimning sharqiy provinsiyalarini berishi Oktavianning noroziligiga sabab bo'lgan."
+      },
+      {
+        "q": "Kleopatra qayerning malikasi edi?",
+        "options": [
+          "Yunonistonning",
+          "Liviyaning",
+          "Misrning",
+          "Mesopotamiyaning"
+        ],
+        "correct": 2,
+        "explain": "Kleopatra Misrning malikasi (qirolichasi) edi."
+      },
+      {
+        "q": "Qachon Rimda muntazam yollanma qo'shinlarga tayanuvchi harbiy boshliqlar real kuchga aylanganlar?",
+        "options": [
+          "Milodiy II asrda",
+          "Mil. avv. II asrda",
+          "Mil. avv. I asrda",
+          "Milodiy I asrda"
+        ],
+        "correct": 2,
+        "explain": "Miloddan avvalgi I asrda Rimda muntazam yollanma qo'shinlarga tayanuvchi harbiy boshliqlar real kuchga aylanganlar."
+      },
+      {
+        "q": "Kimlarning hukmronligi davrida Rim imperiyasi inqirozi boshlangan?",
+        "options": [
+          "Trayan va Adrian",
+          "Avreliy va Kommod",
+          "Tiberiy va Klavdiy",
+          "Kaligula va Neron"
+        ],
+        "correct": 3,
+        "explain": "Kaligula va Neron hukmronligi davrida Rim imperiyasi inqirozi boshlangan."
+      },
+      {
+        "q": "Qachon Trayan Rimda imperator taxtini egallagan?",
+        "options": [
+          "97-yilda",
+          "98-yilda",
+          "100-yilda",
+          "99-yilda"
+        ],
+        "correct": 1,
+        "explain": "Trayan milodiy 98-yilda Rim imperatori taxtini egallagan."
+      },
+      {
+        "q": "Yuliy Sezarni o'ldirish fitnasiga kim boshchilik qilgan?",
+        "options": [
+          "Antoniy",
+          "Pompey",
+          "Brut",
+          "Oktavian"
+        ],
+        "correct": 2,
+        "explain": "Yuliy Sezarni o'ldirish fitnasiga Brut boshchilik qilgan."
+      },
+      {
+        "q": "Rim hukmdorlari ramzi nima hisoblangan?",
+        "options": [
+          "Qoplon",
+          "Ona bo'ri",
+          "Quyosh",
+          "Burgut"
+        ],
+        "correct": 3,
+        "explain": "Burgut Rim hukmdorlari va Rim legionlari ramzi hisoblangan."
+      },
+      {
+        "q": "Spartak qo'zg'oloni bostirilganidan keyin Rimda kimlar hokimiyat uchun ancha vaqt kurash olib borganlar? \n1) Sezar; \n2) Oktavian; \n3) Krass; \n4) Pompey.",
+        "options": [
+          "3, 4",
+          "1, 3",
+          "1, 2",
+          "2, 4"
+        ],
+        "correct": 0,
+        "explain": "Spartak qo'zg'olonidan keyin Krass (3) va  Pompey (4) hokimiyat uchun kurash olib borganlar."
+      },
+      {
+        "q": "Qachon Rimning kuch-qudrati qayta tiklangan?",
+        "options": [
+          "Milodiy II asr boshlarida",
+          "Milodiy I asr boshlarida",
+          "Milodiy II asr oxirlarida",
+          "Milodiy I asr oxirlarida"
+        ],
+        "correct": 0,
+        "explain": "Milodiy II asr boshlarida Rimning kuch-qudrati qayta tiklangan."
+      },
+      {
+        "q": "Oktavian va Mark Antoniy ikkalasi ittifoq tuzganidan so'ng, Oktavian Rim davlatining qaysi qismini o'z qo'liga olgan?",
+        "options": [
+          "G'arbiy qismini",
+          "Sharqiy qismini",
+          "Shimoliy qismini",
+          "Janubiy qismini"
+        ],
+        "correct": 0,
+        "explain": "Oktavian Rim davlatining g'arbiy qismini o'z qo'liga olgan."
+      },
+      {
+        "q": "Trayan ustunida qanday manzara tasvirlangan?",
+        "options": [
+          "Saklar bilan urush manzaralari",
+          "Keltlar bilan urush manzaralari",
+          "Daklar bilan urush manzaralari",
+          "Hunlar bilan urush manzaralari"
+        ],
+        "correct": 2,
+        "explain": "Trayan ustunida daklar bilan urush manzaralari tasvirlangan."
+      },
+      {
+        "q": "Milodiy 98-yilda kim Rim imperatori taxtini egallagan?",
+        "options": [
+          "Konstantin",
+          "Feodosiy",
+          "Trayan",
+          "Adrian"
+        ],
+        "correct": 2,
+        "explain": "Milodiy 98-yilda Trayan Rim imperatori taxtini egallagan."
+      },
+      {
+        "q": "Nikoh sovg'asi tariqasida Mark Antoniy Misr malikasi Kleopatraga qaysi hududlarni bergan?",
+        "options": [
+          "Rimning shimoliy provinsiyalarini",
+          "Rimning janubiy provinsiyalarini",
+          "Rimning sharqiy provinsiyalarini",
+          "Rimning g'arbiy provinsiyalarini"
+        ],
+        "correct": 2,
+        "explain": "Mark Antoniy nikoh sovg'asi tariqasida Kleopatraga Rimning sharqiy provinsiyalarini bergan."
+      },
+      {
+        "q": "Yollanma askarlarni Rimning harbiy kuch-qudrati va davlatning kuchayishi emas, faqat nima qiziqtirardi?",
+        "options": [
+          "O'lja",
+          "Yer",
+          "Maosh",
+          "Unvon"
+        ],
+        "correct": 0,
+        "explain": "Yollanma askarlarni davlat manfaati emas, faqat o'lja qiziqtirardi."
+      },
+      {
+        "q": "Kim Rimda mil. avv. 49-yilda yakkahokimlik uchun oshkora kurashni boshlab yuborgan?",
+        "options": [
+          "Yuliy Sezar",
+          "Oktavian Avgust",
+          "Gney Pompey",
+          "Mark Krass"
+        ],
+        "correct": 0,
+        "explain": "Yuliy Sezar miloddan avvalgi 49-yilda Rubikon daryosidan o'tib, yakkahokimlik uchun oshkora kurashni boshlab yuborgan."
+      },
+      {
+        "q": "Oktavian bilan bo'lgan jangda yengilgan Kleopatra va Mark Antoniy qaysi shaharga qochganlar?",
+        "options": [
+          "Afinaga",
+          "Rimga",
+          "Aleksandriyaga",
+          "Vizantiyga"
+        ],
+        "correct": 2,
+        "explain": "Oktavian bilan bo'lgan Aktium jangida yengilgan Kleopatra va Mark Antoniy Aleksandriyaga qochganlar."
+      },
+      {
+        "q": "'Qur'a tashlandi!'. Ushbu ibora kimga tegishli?",
+        "options": [
+          "Oktavian Avgustga",
+          "Mark Krassga",
+          "Mark Antoniyga",
+          "Yuliy Sezarga"
+        ],
+        "correct": 3,
+        "explain": "'Qur'a tashlandi!' iborasi Yuliy Sezarga tegishli – u Rubikon daryosidan o'tar ekan shu so'zlarni aytgan."
+      },
+      {
+        "q": "Yuliy Sezar o'ldirilgach kim Rimda respublikani qayta tiklashga urinib ko'rgan?",
+        "options": [
+          "Brut",
+          "Oktavian",
+          "Pompey",
+          "Antoniy"
+        ],
+        "correct": 0,
+        "explain": "Yuliy Sezar o'ldirilgandan keyin Brut Rimda respublikani qayta tiklashga urinib ko'rgan."
+      },
+      {
+        "q": "Kim Rim imperiyasining asoschisi hisoblanadi?",
+        "options": [
+          "Mark Antoniy",
+          "Yuliy Sezar",
+          "Oktavian Avgust",
+          "Mark Krass"
+        ],
+        "correct": 2,
+        "explain": "Oktavian Avgust Rim imperiyasining asoschisi va birinchi imperatori hisoblanadi."
+      },
+      {
+        "q": "Kim Misr malikasi Kleopatraga uylangan?",
+        "options": [
+          "Mark Antoniy",
+          "Mark Krass",
+          "Gney Pompey",
+          "Oktavian Avgust"
+        ],
+        "correct": 0,
+        "explain": "Mark Antoniy Misr malikasi Kleopatraga uylangan."
+      },
+      {
+        "q": "Qaysi Rim imperatori Parfiya podsholigiga qarshi urushlar olib borgan?",
+        "options": [
+          "Adrian",
+          "Kommod",
+          "Konstantin",
+          "Trayan"
+        ],
+        "correct": 3,
+        "explain": "Trayan Parfiya podsholigiga qarshi urushlar olib borgan va imperiyaning hududlarini kengaytirgan."
+      },
+      {
+        "q": "Trayan ustuni qayerda qurilgan?",
+        "options": [
+          "Rimda",
+          "Afinada",
+          "Vizantiyda",
+          "Spartada"
+        ],
+        "correct": 0,
+        "explain": "Trayan ustuni Rimda qurilgan."
+      },
+      {
+        "q": "Qachon Yuliy Sezar Rimda yakkahokimlik uchun oshkora kurashni boshlab yuborgan?",
+        "options": [
+          "Mil. avv. 52-yilda",
+          "Mil. avv. 51-yilda",
+          "Mil. avv. 50-yilda",
+          "Mil. avv. 49-yilda"
+        ],
+        "correct": 3,
+        "explain": "Yuliy Sezar miloddan avvalgi 49-yilda yakkahokimlik uchun oshkora kurashni boshlab yuborgan."
+      },
+      {
+        "q": "Oktavian va Mark Antoniy ikkalasi ittifoq tuzganidan so'ng, Antoniy Rim davlatining qaysi qismini o'z qo'liga olgan?",
+        "options": [
+          "Sharqiy qismini",
+          "Shimoliy qismini",
+          "Janubiy qismini",
+          "G'arbiy qismini"
+        ],
+        "correct": 0,
+        "explain": "Mark Antoniy Rim davlatining sharqiy qismini o'z qo'liga olgan."
+      },
+      {
+        "q": "Rim imperiyasi Trayan zamonida Dunay daryosi bo'ylarida yashovchi qaysi qabila bilan urushlar olib borgan?",
+        "options": [
+          "Saklar bilan",
+          "Keltlar bilan",
+          "Hunlar bilan",
+          "Daklar bilan"
+        ],
+        "correct": 3,
+        "explain": "Trayan zamonida Rim imperiyasi Dunay daryosi bo'ylarida yashovchi daklar bilan urushlar olib borgan."
+      },
+      {
+        "q": "Nikoh sovg'asi tariqasida kim Misr malikasi Kleopatraga Rimning sharqiy provinsiyalarini bergan?",
+        "options": [
+          "Oktavian Avgust",
+          "Mark Antoniy",
+          "Mark Krass",
+          "Yuliy Sezar"
+        ],
+        "correct": 1,
+        "explain": "Mark Antoniy nikoh sovg'asi tariqasida Kleopatraga Rimning sharqiy provinsiyalarini bergan."
+      },
+      {
+        "q": "Qaysi Rim imperatorining zamonida Dunay daryosi bo'ylarida yashovchi daklar bilan urushlar olib borilgan?",
+        "options": [
+          "Adrian zamonida",
+          "Feodosiy zamonida",
+          "Konstantin zamonida",
+          "Trayan zamonida"
+        ],
+        "correct": 3,
+        "explain": "Trayan zamonida Dunay daryosi bo'ylarida yashovchi daklar bilan urushlar olib borilgan."
+      },
+      {
+        "q": "Qachon Yuliy Sezar hukmronligi tugagan?",
+        "options": [
+          "Mil. avv. 42-yilda",
+          "Mil. avv. 43-yilda",
+          "Mil. avv. 44-yilda",
+          "Mil. avv. 41-yilda"
+        ],
+        "correct": 2,
+        "explain": "Yuliy Sezar hukmronligi miloddan avvalgi 44-yilda u o'ldirilgandan keyin tugagan."
+      },
+      {
+        "q": "Yuliy Sezar yakkahokimlik uchun oshkora kurash boshlab yuborganda Pompeyning qo'shinlari qayerda edi?",
+        "options": [
+          "Britaniyada",
+          "Gretsiyada",
+          "Ispaniyada",
+          "Afrikada"
+        ],
+        "correct": 2,
+        "explain": "Yuliy Sezar yakkahokimlik uchun kurash boshlaganida Pompeyning qo'shinlari Ispaniyada edi."
+      }
+    ]
+  },
+  {
+    "title": "48-m. GʻARBIY RIM IMPERIYASINING TANAZZULI VA",
+    "questions": [
+      {
+        "q": "410-yilda Rim Alarix boshchiligidagi qaysi qabila tomonidan egallangan?",
+        "options": [
+          "Gotlar",
+          "Franklar",
+          "Hunlar",
+          "Vandallar"
+        ],
+        "correct": 0,
+        "explain": "410-yilda Alarix boshchiligidagi vestgotlar Rimni egallagan."
+      },
+      {
+        "q": "So'nggi G'arbiy Rim imperatori nomini toping.",
+        "options": [
+          "Avreliy",
+          "Konstantin",
+          "Romul",
+          "Oktavian"
+        ],
+        "correct": 2,
+        "explain": "So'nggi G'arbiy Rim imperatori Romul Avgustul 476-yilda Odoakr tomonidan taxtdan ag'darilgan."
+      },
+      {
+        "q": "Qachon Alarix boshchiligidagi gotlar Rimni egallaganlar?",
+        "options": [
+          "410-yilda",
+          "411-yilda",
+          "412-yilda",
+          "409-yilda"
+        ],
+        "correct": 0,
+        "explain": "Alarix boshchiligidagi gotlar Rimni 410-yilda egallaganlar."
+      },
+      {
+        "q": "Alarix boshchiligidagi gotlar Rimni necha kun talaganlar?",
+        "options": [
+          "4 kun",
+          "5 kun",
+          "6 kun",
+          "3 kun"
+        ],
+        "correct": 3,
+        "explain": "Alarix boshchiligidagi gotlar Rimni 3 kun talaganlar."
+      },
+      {
+        "q": "Kimning o'limidan so'ng Rim imperiyasi uning ikki o'g'li o'rtasida G'arbiy va Sharqiy qismlarga taqsimlangan?",
+        "options": [
+          "Trayanning",
+          "Adrianning",
+          "Feodosiyning",
+          "Konstantinning"
+        ],
+        "correct": 2,
+        "explain": "Feodosiy vafotidan so'ng (395-yil) Rim imperiyasi uning ikki o'g'li o'rtasida bo'linib ketgan."
+      },
+      {
+        "q": "Qachon G'arbiy Rim imperiyasi qulagan?",
+        "options": [
+          "474-yilda",
+          "472-yilda",
+          "476-yilda",
+          "478-yilda"
+        ],
+        "correct": 2,
+        "explain": "G'arbiy Rim imperiyasi 476-yilda qulaganiga tarixchilar ko'pchiligi qo'shiladi."
+      },
+      {
+        "q": "Alarix boshchiligidagi gotlar Rimni egallganda shaharning nechta darvozasi bo'lgan?",
+        "options": [
+          "16 ta",
+          "10 ta",
+          "12 ta",
+          "14 ta"
+        ],
+        "correct": 2,
+        "explain": "Alarix Rimni egallagan paytda shaharning 12 ta darvozasi bo'lgan."
+      },
+      {
+        "q": "Kimlar Rimda o'zlari bilan olib ketolmaydigan hamma narsani nobud qilganlar?",
+        "options": [
+          "Vandallar",
+          "Gotlar",
+          "Franklar",
+          "Hunlar"
+        ],
+        "correct": 0,
+        "explain": "Vandallar 455-yilda Rimni bosib olib, olib ketolmaydigan hamma narsani nobud qilganlar – shundan 'vandalizm' so'zi kelib chiqqan."
+      },
+      {
+        "q": "Vizantiy shahri qaysi bo'g'ozda joylashgan edi?",
+        "options": [
+          "Gibraltar bo'g'ozida",
+          "Bosfor bo'g'ozida",
+          "Bering bo'g'ozida",
+          "Dardanell bo'g'ozida"
+        ],
+        "correct": 1,
+        "explain": "Vizantiy shahri Bosfor bo'g'ozida joylashgan edi."
+      },
+      {
+        "q": "Qaysi shaharni 'boqiy shahar' deya ta'riflashgan?",
+        "options": [
+          "Bobilni",
+          "Rimni",
+          "Konstantinopolni",
+          "Afinani"
+        ],
+        "correct": 1,
+        "explain": "Rim 'boqiy shahar' (Urbs Aeterna) deb atalgan."
+      },
+      {
+        "q": "Qachon Bosfor bo'g'ozidagi Vizantiy shahri Rim imperiyasining poytaxti deb e'lon qilingan?",
+        "options": [
+          "331-yilda",
+          "329-yilda",
+          "332-yilda",
+          "330-yilda"
+        ],
+        "correct": 3,
+        "explain": "330-yilda Konstantin tomonidan Vizantiy shahri Rim imperiyasining yangi poytaxti deb e'lon qilingan."
+      },
+      {
+        "q": "Qachon Rim imperiyasi G'arbiy va Sharqiy qismlarga ajralgan?",
+        "options": [
+          "395-yilda",
+          "394-yilda",
+          "393-yilda",
+          "396-yilda"
+        ],
+        "correct": 0,
+        "explain": "Rim imperiyasi Feodosiy vafotidan keyin 395-yilda G'arbiy va Sharqiy qismlarga ajralgan."
+      },
+      {
+        "q": "330-yilda qaysi shahar Rim imperiyasining poytaxti deb e'lon qilingan?",
+        "options": [
+          "Megara",
+          "Ravenna",
+          "Vizantiy",
+          "Korinf"
+        ],
+        "correct": 2,
+        "explain": "330-yilda Vizantiy shahri Rim imperiyasining poytaxti deb e'lon qilingan va keyinchalik Konstantinopol deb atala boshlagan."
+      },
+      {
+        "q": "Imperiya ikkiga bo'lingach, G'arbiy Rim imperiyasi ... .",
+        "options": [
+          "alohida davlatlarga parchalana boshlagan",
+          "bir nechta shahar-respublikalarga bo'linib ketgan",
+          "imperatorning yagona hokimiyatini saqlab qolgan",
+          "varvar qabilalari ta'siriga tushib qolgan"
+        ],
+        "correct": 0,
+        "explain": "Imperiya bo'lingach, G'arbiy Rim imperiyasi alohida davlatlarga parchalana boshlagan."
+      },
+      {
+        "q": "Rimda kimning hukmronligi davridan so'ng rimliklar yirik bosqinchilik urushlarini olib borolmaganlar?",
+        "options": [
+          "Konstantin",
+          "Trayan",
+          "Feodosiy",
+          "Adrian"
+        ],
+        "correct": 1,
+        "explain": "Trayan hukmronligi davridan so'ng rimliklar yirik bosqinchilik urushlarini olib borolmaganlar."
+      },
+      {
+        "q": "G'arbiy Rim imperiyasiga qayerlar kirgan? \n1) Bolqon yarimoroli; \n2) Italiya; \n3) Kichik Osiyo; \n4) G'arbiy Yevropa; \n5) Misr; \n6) Shimoliy Afrika.",
+        "options": [
+          "1, 2, 3",
+          "1, 3, 5",
+          "2, 4, 6",
+          "4, 5, 6"
+        ],
+        "correct": 2,
+        "explain": "G'arbiy Rim imperiyasiga Italiya (2), G'arbiy Yevropa (4) va Shimoliy Afrika (6) kirgan."
+      },
+      {
+        "q": "Kim G'arbiy Rimning so'nggi imperatori Romulni taxtdan ag'dargan?",
+        "options": [
+          "Otton",
+          "Odoakr",
+          "Alarix",
+          "Attila"
+        ],
+        "correct": 1,
+        "explain": "German qabilalari sarkardasi Odoakr 476-yilda so'nggi G'arbiy Rim imperatori Romul Avgustulni taxtdan ag'dargan."
+      },
+      {
+        "q": "Kim G'arbiy Rim imperiyasiga barham bergan?",
+        "options": [
+          "Otton",
+          "Odoakr",
+          "Attila",
+          "Alarix"
+        ],
+        "correct": 1,
+        "explain": "Odoakr 476-yilda G'arbiy Rim imperiyasiga barham bergan."
+      },
+      {
+        "q": "Yunonlar kimlarni 'varvarlar' deb atashgan?",
+        "options": [
+          "Madaniy taraqqiyotning ancha yuqori pog'onasida turuvchi qabilalar va xalqlarni",
+          "Madaniy taraqqiyotning ancha quyi pog'onasida turuvchi qabilalar va xalqlarni",
+          "Tillari o'zlari uchun tushunarli bo'lgan qabilalar va xalqlarni",
+          "Tillari o'zlari uchun tushunarli bo'lmagan qabilalar va xalqlarni"
+        ],
+        "correct": 3,
+        "explain": "Yunonlar tillari o'zlari uchun tushunarli bo'lmagan xalqlarni 'varvar' deb atashgan – bu so'z 'bar-bar' (notanish tilda gapiruvchi) dan kelib chiqqan."
+      },
+      {
+        "q": "Qachon Qadimgi dunyo tarixi tugagan va O'rta asrlar tarixi boshlangan?",
+        "options": [
+          "474-yilda",
+          "472-yilda",
+          "470-yilda",
+          "476-yilda"
+        ],
+        "correct": 3,
+        "explain": "476-yil G'arbiy Rim imperiyasining qulashi qadimgi dunyo tarixining tugashi va o'rta asrlar tarixining boshlanishi deb hisoblanadi."
+      },
+      {
+        "q": "452-yilda kim boshchiligidagi hunlar Italiyaga bostirib kirganlar?",
+        "options": [
+          "Otton",
+          "Alarix",
+          "Attila",
+          "Odoakr"
+        ],
+        "correct": 2,
+        "explain": "452-yilda Attila boshchiligidagi hunlar Italiyaga bostirib kirganlar."
+      },
+      {
+        "q": "Sharqiy Rim imperiyasiga qayerlar kirgan? \n1) Bolqon yarimoroli; \n2) Italiya; \n3) Kichik Osiyo; \n4) G'arbiy Yevropa; \n5) Misr; \n6) Shimoliy Afrika.",
+        "options": [
+          "1, 3, 5",
+          "2, 4, 6",
+          "4, 5, 6",
+          "1, 2, 3"
+        ],
+        "correct": 0,
+        "explain": "Sharqiy Rim imperiyasiga Bolqon yarimoroli (1), Kichik Osiyo (3) va Misr (5) kirgan."
+      },
+      {
+        "q": "455-yilda kimlar Rimga hujum qilgan?",
+        "options": [
+          "Hunlar",
+          "Franklar",
+          "Vandallar",
+          "Gotlar"
+        ],
+        "correct": 2,
+        "explain": "455-yilda vandallar Rimga hujum qilib, shaharni ikki hafta talaganlar."
+      },
+      {
+        "q": "410-yilda kimlar gotlarga Rim shahri darvozasini ochib berganlar?",
+        "options": [
+          "Harbiylar",
+          "Qullar",
+          "Plebeylar",
+          "Senatorlar"
+        ],
+        "correct": 1,
+        "explain": "410-yilda qullar gotlarga Rim shahri darvozasini ichkaridan ochib berganlar."
+      },
+      {
+        "q": "410-yilda Rim kim boshchiligidagi gotlar tomonidan egallangan?",
+        "options": [
+          "Otton",
+          "Attila",
+          "Odoakr",
+          "Alarix"
+        ],
+        "correct": 3,
+        "explain": "410-yilda Alarix boshchiligidagi gotlar Rimni egallagan."
+      },
+      {
+        "q": "Alarix boshchiligidagi gotlar Rimni 410-yilning qaysi oyida egallashgan?",
+        "options": [
+          "Dekabr oyida",
+          "Avgust oyida",
+          "May oyida",
+          "Mart oyida"
+        ],
+        "correct": 1,
+        "explain": "Alarix boshchiligidagi gotlar Rimni 410-yilning 24-avgustida egallaganlar."
+      },
+      {
+        "q": "Odoakr kim bo'lgan?",
+        "options": [
+          "Sharqiy Rim imperiyasida mustaqil saltanat tuzgan imperator",
+          "German qabilalarining Rimdagi yollangan qo'shini sarkardasi",
+          "G'arbiy Rim imperiyasida taxtdan ag'darilgan so'nggi imperator",
+          "Rim imperiyasi hududiga sharqdan kelgan hunlarning hukmdori"
+        ],
+        "correct": 1,
+        "explain": "Odoakr german qabilalarining Rimdagi yollangan qo'shini sarkardasi bo'lgan."
+      },
+      {
+        "q": "Qachon Attila boshchiligidagi hunlar Italiyaga bostirib kirganlar?",
+        "options": [
+          "451-yilda",
+          "452-yilda",
+          "450-yilda",
+          "449-yilda"
+        ],
+        "correct": 1,
+        "explain": "Attila boshchiligidagi hunlar Italiyaga 452-yilda bostirib kirganlar."
+      },
+      {
+        "q": "Qachon Rimga germanlarning vandal qabilalari hujum qilgan?",
+        "options": [
+          "453-yilda",
+          "455-yilda",
+          "456-yilda",
+          "454-yilda"
+        ],
+        "correct": 1,
+        "explain": "Vandal qabilalari Rimga 455-yilda hujum qilgan."
+      },
+      {
+        "q": "Gotlar Rim shahrini ishg'ol qilganida nima uchun ibodatxonalar va kutubxonalar binolaridan tosh taxtalarni ko'chirib olib ketganlar?",
+        "options": [
+          "Ular qimmatbaho sanalgani uchun",
+          "Rimni butunlay vayron qilish uchun",
+          "Rimda o'lja sifatida olib ketishga arziydigan boshqa narsa qolmagani uchun",
+          "Qo'rg'onchalarini o'rab turgan devorlarni mustahkamlash uchun"
+        ],
+        "correct": 3,
+        "explain": "Gotlar ibodatxonalar va kutubxonalardan tosh taxtalarni ko'chirib olib ketganlar – ular bilan o'z qo'rg'onlarining devorlarini mustahkamlash uchun."
+      },
+      {
+        "q": "Kimlar ikki hafta davomida Rimni talaganlar?",
+        "options": [
+          "Hunlar",
+          "Vandallar",
+          "Franklar",
+          "Gotlar"
+        ],
+        "correct": 1,
+        "explain": "455-yilda vandallar ikki hafta davomida Rimni talaganlar."
+      },
+      {
+        "q": "Rim imperiyasida kimning buyrug'i bilan Vizantiy shahridagi barcha eski binolar buzib tashlangan va yangi shahar qurilgan?",
+        "options": [
+          "Adrian",
+          "Konstantin",
+          "Trayan",
+          "Feodosiy"
+        ],
+        "correct": 1,
+        "explain": "Konstantin buyrug'i bilan Vizantiy shahridagi eski binolar buzib tashlangan va yangi shahar – Konstantinopol qurilgan."
+      },
+      {
+        "q": "Imperiya ikkiga bo'lingach, Sharqiy Rim imperiyasi ... .",
+        "options": [
+          "alohida davlatlarga parchalana boshlagan",
+          "bir nechta shahar-respublikalarga bo'linib ketgan",
+          "imperatorning yagona hokimiyatini saqlab qolgan",
+          "varvar qabilalari ta'siriga tushib qolgan"
+        ],
+        "correct": 2,
+        "explain": "Imperiya bo'lingach, Sharqiy Rim imperiyasi (keyinchalik Vizantiya imperiyasi nomi bilan) imperatorning yagona hokimiyatini saqlab qolgan va 1453-yilgacha yashab kelgan."
+      },
+      {
+        "q": "Qachon Rim imperiyasining kuch-qudrati zaiflasha boshlagan?",
+        "options": [
+          "Milodiy II asrda",
+          "Milodiy I asrda",
+          "Milodiy IV asrda",
+          "Milodiy III asrda"
+        ],
+        "correct": 3,
+        "explain": "Rim imperiyasining kuch-qudrati milodiy III asrda zaiflasha boshlagan."
+      },
+      {
+        "q": "Milodiy III asrda Rim imperiyasining qaysi tarafidan ko'chmanchi qabilalar paydo bo'lganlar?",
+        "options": [
+          "Janubi-g'arbdan",
+          "Shimoli-sharqdan",
+          "Janubi-sharqdan",
+          "Shimoli-g'arbdan"
+        ],
+        "correct": 3,
+        "explain": "Milodiy III asrda Rim imperiyasining shimoli-gʻarbidan ko'chmanchi qabilalar paydo bo'lganlar."
+      },
+      {
+        "q": "Kimning zamonida Bosfor bo'g'ozidagi Vizantiy shahri Rim imperiyasining poytaxti deb e'lon qilingan?",
+        "options": [
+          "Feodosiy",
+          "Adrian",
+          "Trayan",
+          "Konstantin"
+        ],
+        "correct": 3,
+        "explain": "Konstantin zamonida (330-yilda) Vizantiy shahri Rim imperiyasining poytaxti deb e'lon qilingan."
+      },
+      {
+        "q": "Rimliklar kimlarni 'varvarlar' deb atashgan?",
+        "options": [
+          "Madaniy taraqqiyotning ancha yuqori pog'onasida turuvchi qabilalar va xalqlarni",
+          "Tillari o'zlari uchun tushunarli bo'lgan qabilalar va xalqlarni",
+          "Madaniy taraqqiyotning ancha quyi pog'onasida turuvchi qabilalar va xalqlarni",
+          "Tillari o'zlari uchun tushunarli bo'lmagan qabilalar va xalqlarni"
+        ],
+        "correct": 2,
+        "explain": "Rimliklar madaniy taraqqiyotning ancha quyi pog'onasida turuvchi xalqlarni 'varvar' deb atashgan."
+      }
+    ]
+  },
+  {
+    "title": "49-50-m. QADIMGI RIM MADANIYATI",
+    "questions": [
+      {
+        "q": "'Makedoniyalik Aleksandr tarixi' asarining muallifi kim?",
+        "options": [
+          "Tit Liviy",
+          "Arrian",
+          "Plutarx",
+          "Kvint Kursiy Ruf"
+        ],
+        "correct": 3,
+        "explain": "'Makedoniyalik Aleksandr tarixi' asarini Kvint Kursiy Ruf yozgan."
+      },
+      {
+        "q": "Iso payg'ambar ta'limoti izdoshlari nima deb atalgan?",
+        "options": [
+          "Yepiskoplar",
+          "Havoriylar",
+          "Apostollar",
+          "Xristianlar"
+        ],
+        "correct": 3,
+        "explain": "Iso payg'ambar ta'limoti izdoshlari xristianlar deb atalgan."
+      },
+      {
+        "q": "Gumbaz shaklida ustunlarsiz qurilgan ibodatxona qaysi?",
+        "options": [
+          "Galikarnas",
+          "Panteon",
+          "Artemida",
+          "Parfenon"
+        ],
+        "correct": 1,
+        "explain": "Panteon – Rimda gumbaz shaklida ustunlarsiz qurilgan 'barcha xudolar ibodatxonasi'."
+      },
+      {
+        "q": "Qachon imperator Konstantin xristianlik boshqa dinlar bilan teng bir din deb e'lon qilingan farmon chiqargan?",
+        "options": [
+          "342-yilda",
+          "325-yilda",
+          "330-yilda",
+          "313-yilda"
+        ],
+        "correct": 3,
+        "explain": "313-yilda imperator Konstantin Milan farmoni bilan xristianlikni boshqa dinlar bilan teng deb e'lon qilgan."
+      },
+      {
+        "q": "'Yevangeliya' so'zi qanday ma'noni anglatadi?",
+        "options": [
+          "'Xushxabar'",
+          "'Payg'ambar'",
+          "'Gapirmoq'",
+          "'Iymon'"
+        ],
+        "correct": 0,
+        "explain": "'Yevangeliya' yunoncha so'z bo'lib, 'xushxabar' ma'nosini anglatadi."
+      },
+      {
+        "q": "30 yoshida Iso o'n ikki nafar shogirdi bilan qayer bo'ylab sayohat qilgan?",
+        "options": [
+          "Falastin",
+          "Italiya",
+          "Mesopotamiya",
+          "Suriya"
+        ],
+        "correct": 0,
+        "explain": "30 yoshida Iso o'n ikki nafar shogirdi bilan Falastin bo'ylab sayohat qilib, ta'limot tarqatgan."
+      },
+      {
+        "q": "Qachon xristianlik dini vujudga kelgan?",
+        "options": [
+          "Mil. avv. II asrda",
+          "Milodiy II asrda",
+          "Milodiy I asrda",
+          "Mil. avv. I asrda"
+        ],
+        "correct": 2,
+        "explain": "Xristianlik dini milodiy I asrda Iso Masih ta'limoti asosida vujudga kelgan."
+      },
+      {
+        "q": "'Terma' so'zi yunonchada qanday ma'noni anglatadi?",
+        "options": [
+          "Hammom",
+          "Issiq",
+          "Tozalik",
+          "Sovuq"
+        ],
+        "correct": 1,
+        "explain": "'Terma' yunonchada 'issiq' ma'nosini anglatadi – rimliklar issiq suvli hammomlarini shunday ataganlar."
+      },
+      {
+        "q": "Qaysi imperator xristianlik boshqa dinlar bilan teng bir din deb e'lon qilingan farmon chiqargan?",
+        "options": [
+          "Konstantin",
+          "Trayan",
+          "Adrian",
+          "Feodosiy"
+        ],
+        "correct": 0,
+        "explain": "Imperator Konstantin 313-yilda Milan farmoni bilan xristianlikni boshqa dinlar bilan teng deb e'lon qilgan."
+      },
+      {
+        "q": "Quyidagi qaysi so'z 'Barcha xudolar ibodatxonasi' degan ma'noni anglatadi?",
+        "options": [
+          "Parfenon",
+          "Artemida",
+          "Galikarnas",
+          "Panteon"
+        ],
+        "correct": 3,
+        "explain": "'Panteon' yunoncha so'z bo'lib, 'barcha xudolar ibodatxonasi' ma'nosini anglatadi."
+      },
+      {
+        "q": "Iborani to'ldiring: 'Barcha yo'llar ... ga boradi'.",
+        "options": [
+          "Konstantinopol",
+          "Afina",
+          "Rim",
+          "Aleksandriya"
+        ],
+        "correct": 2,
+        "explain": "'Barcha yo'llar Rimga boradi' – bu mashhur ibora Rimdan barcha yo'nalishda qurilgan harbiy yo'llarni bildiradi."
+      },
+      {
+        "q": "Kim yunon-rim sarkardalari hayoti haqida kitob yozgan?",
+        "options": [
+          "Plutarx",
+          "Kvint Kursiy Ruf",
+          "Tit Liviy",
+          "Arrian"
+        ],
+        "correct": 0,
+        "explain": "Plutarx 'Mashhur kishilarning qiyosiy hayoti' asarida yunon-rim sarkardalari va davlat arboblari hayotini tasvirlagan."
+      },
+      {
+        "q": "'Yevangeliya' (Injil) nima?",
+        "options": [
+          "Payg'ambarlar haqidagi rivoyatlar",
+          "Iso Masih haqidagi rivoyatlar",
+          "Dunyo yaratilishi haqidagi rivoyatlar",
+          "Inson yaratilishi haqidagi rivoyatlar"
+        ],
+        "correct": 1,
+        "explain": "Yevangeliya (Injil) – Iso Masih hayoti va ta'limoti haqidagi rivoyatlar to'plami."
+      },
+      {
+        "q": "30 yoshida Iso necha nafar shogirdi bilan Falastin bo'ylab sayohat qilgan?",
+        "options": [
+          "18 nafar",
+          "12 nafar",
+          "10 nafar",
+          "14 nafar"
+        ],
+        "correct": 1,
+        "explain": "Iso 12 nafar shogirdi (havoriylar) bilan Falastin bo'ylab sayohat qilgan."
+      },
+      {
+        "q": "Iso payg'ambar shogirdlari qanday atalgan?",
+        "options": [
+          "Yepiskoplar",
+          "Apostollar",
+          "Kardinallar",
+          "Patriarxlar"
+        ],
+        "correct": 1,
+        "explain": "Iso payg'ambar shogirdlari apostollar (havoriylar) deb atalgan."
+      },
+      {
+        "q": "'Rim tarixi' asarining muallifi kim?",
+        "options": [
+          "Kvint Kursiy Ruf",
+          "Tit Liviy",
+          "Arrian",
+          "Plutarx"
+        ],
+        "correct": 1,
+        "explain": "'Rim tarixi' asarini Tit Liviy yozgan – bu 142 kitobdan iborat katta asar."
+      },
+      {
+        "q": "Rivoyatga ko'ra, vafotidan keyin nechanchi kuni Iso Masih qayta tirilib, osmonga ko'tarilib ketgan?",
+        "options": [
+          "O'ninchi kuni",
+          "Uchinchi kuni",
+          "Birinchi kuni",
+          "Yettinchi kuni"
+        ],
+        "correct": 1,
+        "explain": "Xristian rivoyatiga ko'ra, Iso Masih vafotidan keyin uchinchi kuni qayta tirilgan."
+      },
+      {
+        "q": "Dastlab rimlik zodagonlar bo'lmish patritsiylar qayerda yashardilar?",
+        "options": [
+          "Bir qavatli oddiy uylarda",
+          "Ikki qavatli shohona uylarda",
+          "Tepaliklar o'rtasidagi tekis joylarda",
+          "Tepaliklardagi villalarda"
+        ],
+        "correct": 0,
+        "explain": "Dastlab rimlik zodagonlar (patritsiylar) bir qavatli oddiy uylarda yashaganlar."
+      },
+      {
+        "q": "Rimda termalar qoshida ... ham bo'lgan.",
+        "options": [
+          "skriptoriyalar",
+          "kutubxona",
+          "gladiatorlar maktablari",
+          "kurash zallari"
+        ],
+        "correct": 1,
+        "explain": "Rimda termalar (hammomlar) qoshida kutubxona ham bo'lgan – bu ijtimoiy va madaniy markazlar edi."
+      },
+      {
+        "q": "Rimda 'stil' deb nimaga aytilgan?",
+        "options": [
+          "Ohak bilan qoplangan taxtachaga yozish uchun mo'ljallangan oddiy tayoqchaga",
+          "Mum bilan qoplangan taxtachaga yozish uchun mo'ljallangan metall tayoqchaga",
+          "Loy bilan qoplangan taxtachaga yozish uchun mo'ljallangan suyakdan yasalgan tayoqchaga",
+          "Qum bilan qoplangan taxtachaga yozish uchun mo'ljallangan tosh tayoqchaga"
+        ],
+        "correct": 1,
+        "explain": "'Stil' – mum bilan qoplangan taxtachaga yozish uchun mo'ljallangan metall tayoqcha."
+      },
+      {
+        "q": "Rimda badavlat xonadon farzandlari necha yoshdan maktabga qatnagan?",
+        "options": [
+          "7 yoshdan",
+          "6 yoshdan",
+          "5 yoshdan",
+          "8 yoshdan"
+        ],
+        "correct": 1,
+        "explain": "Rimda badavlat xonadon farzandlari 6 yoshdan maktabga qatnagan."
+      },
+      {
+        "q": "Necha yoshida Iso o'n ikki nafar shogirdi bilan Falastin bo'ylab sayohat qilgan?",
+        "options": [
+          "25 yoshida",
+          "30 yoshida",
+          "35 yoshida",
+          "20 yoshida"
+        ],
+        "correct": 1,
+        "explain": "Iso 30 yoshida o'n ikki nafar shogirdi bilan Falastin bo'ylab sayohat qilgan."
+      },
+      {
+        "q": "Xristianlik diniga kim asos solgan?",
+        "options": [
+          "Iso payg'ambar",
+          "Dovud payg'ambar",
+          "Muso payg'ambar",
+          "Nuh payg'ambar"
+        ],
+        "correct": 0,
+        "explain": "Xristianlik diniga Iso Masih (Iso payg'ambar) asos solgan."
+      },
+      {
+        "q": "Rim tarixchilarini to'g'ri toping. \n1) Kvint Kursiy Ruf; \n2) Arrian; \n3) Tit Liviy; \n4) Strabon; \n5) Plutarx; \n6) Gerodot.",
+        "options": [
+          "1, 2",
+          "4, 5",
+          "2, 4",
+          "1, 3"
+        ],
+        "correct": 3,
+        "explain": "Rim tarixchilari: Kvint Kursiy Ruf (1) va Tit Liviy (3). Arrian va Plutarx yunon tarixchilari, Strabon va Gerodot esa yunon geografi va tarixchilari."
+      },
+      {
+        "q": "Rimda 'terma' deb nimalarga aytilgan?",
+        "options": [
+          "Ibodatxonalarga",
+          "Teatrlarga",
+          "Qasrlarga",
+          "Hammomlarga"
+        ],
+        "correct": 3,
+        "explain": "Rimda 'terma' deb hammomlarga aytilgan."
+      },
+      {
+        "q": "Dastlab badavlat bo'lmagan oddiy rimliklar qayerda yashaganlar?",
+        "options": [
+          "Tepaliklar o'rtasidagi tekis joylarda",
+          "Bir qavatli oddiy uylarda",
+          "Tepaliklardagi villalarda",
+          "Ikki qavatli shohona uylarda"
+        ],
+        "correct": 0,
+        "explain": "Dastlab badavlat bo'lmagan oddiy rimliklar tepaliklar o'rtasidagi tekis joylarda yashaganlar."
+      },
+      {
+        "q": "Xristianlar jamoalariga kimlar peshvolik qiladi?",
+        "options": [
+          "Apostollar",
+          "Kardinallar",
+          "Patriarxlar",
+          "Yepiskoplar"
+        ],
+        "correct": 3,
+        "explain": "Xristianlar jamoalariga yepiskoplar peshvolik qiladi."
+      },
+      {
+        "q": "Iso payg'ambar qaysi shaharda tug'ilgan?",
+        "options": [
+          "Nazaret",
+          "Xanaan",
+          "Iyerusalim",
+          "Vifleyem"
+        ],
+        "correct": 3,
+        "explain": "Iso payg'ambar Vifleyem shahrida tug'ilgan."
+      },
+      {
+        "q": "Qachon Rim eng yirik va aholisi ko'p shaharga aylangan?",
+        "options": [
+          "Mil. avv. II asrda",
+          "Milodiy II asrda",
+          "Mil. avv. I asrda",
+          "Milodiy I asrda"
+        ],
+        "correct": 3,
+        "explain": "Rim milodiy I asrda eng yirik va aholisi ko'p shaharga aylangan – taxminan 1 million kishi yashagan."
+      },
+      {
+        "q": "Rimdagi grammatikada (o'rta maktabda) qanday fanlar o'qitilgan? \n1) Tibbiyot; \n2) Tarix; \n3) Geografiya; \n4) Geometriya; \n5) Musiqa; \n6) Astronomiya.",
+        "options": [
+          "2, 3, 4, 5, 6",
+          "4, 5, 6",
+          "3, 4, 5, 6",
+          "1, 2, 3, 4, 5, 6"
+        ],
+        "correct": 0,
+        "explain": "Rimdagi grammatikada (o'rta maktabda) tarix (2), geografiya (3), geometriya (4), musiqa (5) va astronomiya (6) o'qitilgan."
+      },
+      {
+        "q": "Qayerning me'morchiligida triumf arkalar keng tarqalgan?",
+        "options": [
+          "Karfagen",
+          "Makedoniya",
+          "Rim",
+          "Yunoniston"
+        ],
+        "correct": 2,
+        "explain": "Triumf arkalar Rim me'morchiligida keng tarqalgan – g'alaba qozongan sarkardalar sharafiga qurilgan."
+      },
+      {
+        "q": "Iso payg'ambarni o'lim jazosiga mahkum etgan Rim noibi kim?",
+        "options": [
+          "Ovidiy Nazon",
+          "Emiliy Pavel",
+          "Fulviy Flakx",
+          "Pontiy Pilat"
+        ],
+        "correct": 3,
+        "explain": "Iso payg'ambarni o'lim jazosiga Falastindagi Rim noibi Pontiy Pilat mahkum etgan."
+      },
+      {
+        "q": "Betonni kimlar ixtiro qilishgan?",
+        "options": [
+          "Rimliklar",
+          "Hindlar",
+          "Misrliklar",
+          "Yunonlar"
+        ],
+        "correct": 0,
+        "explain": "Betonni rimliklar ixtiro qilishgan – bu ularning me'morchiligida keng qo'llanilgan."
+      },
+      {
+        "q": "Iso payg'ambarni shogirdlari qayerga dafn qilishgan?",
+        "options": [
+          "Nazaret tog'iga",
+          "Vezuviy tog'iga",
+          "Golgofa tog'iga",
+          "Vifleyem tog'iga"
+        ],
+        "correct": 2,
+        "explain": "Iso payg'ambarni shogirdlari Golgofa tog'iga dafn qilishgan."
+      }
+    ]
+  },
 ]
-    }
+}
