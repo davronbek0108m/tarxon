@@ -1060,6 +1060,253 @@ SINF_6 = {
     { "q": "Do'mbrachi hamda ud chalayotgan musiqachilar tasvirlari qayerdan topilgan?", "options": ["Ayritom","Dalvarzintepa","Xolchayon","Eski Termiz"], "correct": 0, "explain": "Do'mbrachi va ud chalayotgan musiqachilar tasvirlari Ayritom yodgorligidan topilgan." },
     { "q": "Qachon Kushon davlatiga asos solingan?", "options": ["Milodiy III asrda","Milodiy I asrda","Milodiy IV asrda","Milodiy II asrda"], "correct": 1, "explain": "Kushon davlatiga milodiy I asrda asos solingan." }
   ]
+},  
+{
+  "title": "42-m. BUYUK IPAK YOʻLI",
+  "questions": [
+    {
+      "q": "Elchi Chjan Szyan hunlar qo'liga asir tushgach necha yil hibsda yotgan?",
+      "options": [
+        "Besh yil",
+        "Uch yil",
+        "Yetti yil",
+        "O'n yil"
+      ],
+      "correct": 3,
+      "explain": "Chjan Szyan hunlar qo'liga asir tushgach 10 yil hibsda yotgan."
+    },
+    {
+      "q": "Elchi Chjan Szyan qaysi hudud orqali o'z vataniga qaytgan?",
+      "options": [
+        "Norin vodiysi",
+        "Oloy vodiysi",
+        "Tukiston vohasi",
+        "Tajan vodiysi"
+      ],
+      "correct": 1,
+      "explain": "Chjan Szyan Tyanshanning baland dovonlaridan, Issiqko'ldan o'tib, Oloy vodiysi orqali o'z vataniga qaytgan."
+    },
+    {
+      "q": "Chjan Szyan yurgan yo'l bo'ylab Xitoy mamlakatini qayer bilan bog'lovchi jahon ahamiyatiga ega 'Buyuk ipak yo'li' deb ataluvchi karvon yo'li o'tadigan bo'lgan?",
+      "options": [
+        "Sharqiy va Shimoliy Osiyo bilan",
+        "Markaziy va G'arbiy Osiyo bilan",
+        "Sharqiy va Markaziy Osiyo bilan",
+        "G'arbiy va Janubiy Osiyo bilan"
+      ],
+      "correct": 1,
+      "explain": "Chjan Szyan yurgan yo'l bo'ylab Xitoyni Markaziy va G'arbiy Osiyo bilan bog'lovchi Buyuk ipak yo'li o'tgan."
+    },
+    {
+      "q": "Elchi Chjan Szyan Xitoyga Farg'ona otlaridan birini va ... urug'idan olib kelgan.",
+      "options": [
+        "beda",
+        "bug'doy",
+        "arpa",
+        "sholi"
+      ],
+      "correct": 0,
+      "explain": "Chjan Szyan Farg'onadan otlardan tashqari, ularni parvarish qilishda foydali bo'lgan beda urug'ini ham olib ketgan."
+    },
+    {
+      "q": "Kimning yurgan yo'li Buyuk ipak yo'liga asos bo'lgan?",
+      "options": [
+        "Chjan Syan",
+        "Sim Syan",
+        "Lyu Ban",
+        "Chjan Xe"
+      ],
+      "correct": 0,
+      "explain": "Chjan Syan (Chjan Szyan)ning O'rta Osiyoga yurgan yo'li Buyuk ipak yo'liga asos bo'lgan."
+    },
+    {
+      "q": "Buyuk ipak yo'li qaysi davrlarda mavjud bo'lgan?",
+      "options": [
+        "Mil. avv. IV asrdan – milodiy XIV asrgacha",
+        "Mil. avv. II asrdan – milodiy XVI asrgacha",
+        "Mil. avv. III asrdan – milodiy XV asrgacha",
+        "Mil. avv. I asrdan – milodiy XVII asrgacha"
+      ],
+      "correct": 1,
+      "explain": "Buyuk ipak yo'li miloddan avvalgi II asrdan milodiy XVI asrgacha mavjud bo'lgan."
+    },
+    {
+      "q": "Elchi Chjan Szyan Norin daryosi bo'ylab qayerga kelgan?",
+      "options": [
+        "Toshkent vohasiga",
+        "Farg'ona vodiysiga",
+        "Xorazm vohasiga",
+        "Oloy vodiysiga"
+      ],
+      "correct": 1,
+      "explain": "Chjan Szyan Norin daryosi bo'ylab Farg'ona vodiysiga kelgan."
+    },
+    {
+      "q": "Buyuk ipak yo'lida qayerdan O'rta Osiyo viloyatlariga ip-gazlama va paxta chigiti olib kelingan?",
+      "options": [
+        "Yaponiyadan",
+        "Misrdan",
+        "Hindistondan",
+        "Xitoydan"
+      ],
+      "correct": 2,
+      "explain": "Hindistondan O'rta Osiyo viloyatlariga ip-gazlama va paxta chigiti olib kelingan."
+    },
+    {
+      "q": "Buyuk ipak yo'li orqali O'rta Osiyodan qayerga uzum, yong'oq, anor va boshqa dehqonchilik mahsulotlari yetkazilgan?",
+      "options": [
+        "Misrga",
+        "Yaponiyaga",
+        "Xitoyga",
+        "Hindistonga"
+      ],
+      "correct": 2,
+      "explain": "O'rta Osiyodan Xitoyga uzum, yong'oq, anor va boshqa dehqonchilik mahsulotlari yetkazilgan."
+    },
+    {
+      "q": "'Buyuk meridianal yo'l'ga 'Ipak yo'li' degan nom qaysi nemis geografi tomonidan berilgan?",
+      "options": [
+        "G. Shliman",
+        "F. Rixtgofen",
+        "A. Dyuperron",
+        "F. Shampolyon"
+      ],
+      "correct": 1,
+      "explain": "'Ipak yo'li' nomini nemis geografi Ferdinand fon Rixtgofen bergan."
+    },
+    {
+      "q": "Buyuk ipak yo'li necha ming kilometrcha uzunlikda bo'lgan?",
+      "options": [
+        "11 ming km",
+        "12 ming km",
+        "9 ming km",
+        "10 ming km"
+      ],
+      "correct": 1,
+      "explain": "Buyuk ipak yo'li umumiy uzunligi 12 ming km dan iborat bo'lgan."
+    },
+    {
+      "q": "Buyuk ipak yo'lida Badaxshondan Xitoyga nima olib borilgan?",
+      "options": [
+        "Lojuvard",
+        "Otlar",
+        "Tuyalar",
+        "Guruch"
+      ],
+      "correct": 0,
+      "explain": "Badaxshondan Xitoyga lojuvard (la'l) olib borilgan."
+    },
+    {
+      "q": "Qayerdan Xitoyga jun gazlama, gilam, zeb-ziynat buyumlari olib borilgan?",
+      "options": [
+        "So'g'diyonadan",
+        "Parfiyadan",
+        "Marg'iyonadan",
+        "Baqtriyadan"
+      ],
+      "correct": 0,
+      "explain": "So'g'diyonadan Xitoyga jun gazlama, gilam va zeb-ziynat buyumlari olib borilgan."
+    },
+    {
+      "q": "Buyuk ipak yo'lida Baqtriyadan Xitoyga nima olib borilgan?",
+      "options": [
+        "Tuyalar",
+        "La'l",
+        "Guruch",
+        "Otlar"
+      ],
+      "correct": 0,
+      "explain": "Baqtriyadan Xitoyga tuyalar olib borilgan."
+    },
+    {
+      "q": "Qaysi Xitoy imperatori o'z saroyi yaqinida beda ektirgan?",
+      "options": [
+        "Sin Shixuandi",
+        "Pu I",
+        "U-Di",
+        "Lyu Ban"
+      ],
+      "correct": 2,
+      "explain": "Xitoy imperatori U-Di Farg'onadan keltirilgan beda urug'larini o'z saroyi yaqinida ektirgan."
+    },
+    {
+      "q": "Qaysi Xitoy imperatori elchi Chjan Syanni ko'chmanchi hun qabilalariga qarshi kurashda ittifoqchi va hamkorlar topish uchun jo'natgan?",
+      "options": [
+        "Lyu Ban",
+        "U-Di",
+        "Sin Shixuandi",
+        "Pu I"
+      ],
+      "correct": 1,
+      "explain": "Xan imperatori U-Di hunlarga qarshi ittifoqchi izlab Chjan Syanni elchilikka yuborgan."
+    },
+    {
+      "q": "Buyuk ipak yo'lida Xitoydan nima keltirilgan?",
+      "options": [
+        "La'l",
+        "Otlar",
+        "Guruch",
+        "Tuyalar"
+      ],
+      "correct": 2,
+      "explain": "Xitoydan guruch (sholi) keltirilgan, ipak bilan birga."
+    },
+    {
+      "q": "Qachon Buyuk ipak yo'li vujudga kelgan?",
+      "options": [
+        "Mil. avv. III asrda",
+        "Mil. avv. I asrda",
+        "Mil. avv. II asrda",
+        "Mil. avv. IV asrda"
+      ],
+      "correct": 2,
+      "explain": "Buyuk ipak yo'li miloddan avvalgi II asrda Chjan Syan sayohatidan keyin vujudga kelgan."
+    },
+    {
+      "q": "Qachon 'Buyuk meridianal yo'l'ga 'Ipak yo'li' degan nom nemis geografi F. Rixtgofen tomonidan berilgan?",
+      "options": [
+        "1878-yilda",
+        "1880-yilda",
+        "1877-yilda",
+        "1879-yilda"
+      ],
+      "correct": 2,
+      "explain": "F. Rixtgofen bu nomni 1877-yilda bergan."
+    },
+    {
+      "q": "Imperator U-Di davrida qaysi ekin Xitoyning butun shimoli bo'ylab ekiladigan bo'lgan?",
+      "options": [
+        "Paxta",
+        "Sholi",
+        "Beda",
+        "Kanop"
+      ],
+      "correct": 2,
+      "explain": "Imperator U-Di davrida Farg'onadan keltirilgan beda urug'i Xitoyning butun shimoli bo'ylab ekiladigan bo'lgan."
+    },
+    {
+      "q": "Buyuk ipak yo'li qayerdan qayergacha borgan?",
+      "options": [
+        "Sariq dengiz sohillaridan, Eron, Mesopotamiya, Sharqiy Turkiston, O'rta Osiyo, O'rta Yer dengizi sohillarigacha",
+        "Sariq dengiz sohillaridan, O'rta Osiyo, Sharqiy Turkiston, Mesopotamiya, Eron, O'rta Yer dengizi sohillarigacha",
+        "Sariq dengiz sohillaridan, Mesopotamiya, Eron, O'rta Osiyo, Sharqiy Turkiston, O'rta Yer dengizi sohillarigacha",
+        "Sariq dengiz sohillaridan, Sharqiy Turkiston, O'rta Osiyo, Eron, Mesopotamiya, O'rta Yer dengizi sohillarigacha"
+      ],
+      "correct": 3,
+      "explain": "Buyuk ipak yo'li Xitoydagi Sian shahridan (Sariq dengiz sohillari) boshlanib, Sharqiy Turkiston, O'rta Osiyo, Eron, Mesopotamiya orqali O'rta Yer dengizigacha cho'zilgan."
+    },
+    {
+      "q": "Buyuk ipak yo'lida Farg'onadan Xitoyga nima olib borilgan?",
+      "options": [
+        "Otlar",
+        "Tuyalar",
+        "Guruch",
+        "La'l"
+      ],
+      "correct": 0,
+      "explain": "Farg'onadan Xitoyga zotdor 'samoviy otlar' olib borilgan."
+    }
+  ]
 },
   ]
 }
