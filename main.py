@@ -1,7 +1,7 @@
 import os
 import json
 import asyncio
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode, quote, parse_qs
 import aiohttp
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
@@ -23,6 +23,28 @@ GUIDES_BASE_URL = "https://raw.githubusercontent.com/davronbek0108m/tarxon/main/
 guidePdfs = {
     "6-Qadimgi dunyo tarixi 2022": "6-Qadimgi dunyo tarixi-2022.pdf",
 }
+
+# ===== SERVERDA BET RAQAMINI SAQLASH =====
+LAST_PAGES_FILE = "last_pages.json"
+last_pages = {}
+
+def load_last_pages():
+    global last_pages
+    try:
+        if os.path.exists(LAST_PAGES_FILE):
+            with open(LAST_PAGES_FILE, "r", encoding="utf-8") as f:
+                last_pages = json.load(f)
+    except Exception:
+        last_pages = {}
+
+def save_last_pages():
+    try:
+        with open(LAST_PAGES_FILE, "w", encoding="utf-8") as f:
+            json.dump(last_pages, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+load_last_pages()
 
 HTML_PAGE = r'''
 <!DOCTYPE html>
@@ -260,30 +282,57 @@ function renderFolders(id, data, isTest) {
 var currentPdfUrl = null;
 var currentPdfKey = null;
 var currentZoom = 1;
-
-// ===== OXIRGI BETNI SAQLASH (IntersectionObserver + localStorage) =====
-var pageObserver = null;
 var currentVisiblePage = 0;
+var pageObserver = null;
 
+// ===== SERVER BILAN BET RAQAMINI SAQLASH =====
 function getPdfPageKey(url) {
   return 'tarxon_lastpage_' + url;
 }
 
-function saveLastPage(idx) {
-  if (!currentPdfKey) return;
+function saveLastPageToServer(url, idx) {
   try {
-    localStorage.setItem(currentPdfKey, String(idx));
+    var payload = JSON.stringify({ user_id: ui, url: url, page: idx });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/save-page', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('/save-page', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload
+      }).catch(function(){});
+    }
   } catch(e) {}
 }
 
-function getSavedLastPage() {
-  if (!currentPdfKey) return 0;
-  var val = null;
-  try { val = localStorage.getItem(currentPdfKey); } catch(e) {}
-  if (val === null) return 0;
-  var idx = parseInt(val, 10);
-  if (isNaN(idx) || idx < 0) return 0;
-  return idx;
+function saveLastPageLocal(url, idx) {
+  try {
+    localStorage.setItem('tarxon_lastpage_' + url, String(idx));
+  } catch(e) {}
+}
+
+function saveLastPage(idx) {
+  currentVisiblePage = idx;
+  if (currentPdfUrl) {
+    saveLastPageLocal(currentPdfUrl, idx);
+    saveLastPageToServer(currentPdfUrl, idx);
+  }
+}
+
+function restoreLastPageFromServer(callback) {
+  if (!currentPdfUrl) { callback(0); return; }
+  try {
+    fetch('/get-page?user_id=' + encodeURIComponent(ui) + '&url=' + encodeURIComponent(currentPdfUrl))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && typeof data.page === 'number') {
+          callback(data.page);
+        } else {
+          callback(0);
+        }
+      })
+      .catch(function() { callback(0); });
+  } catch(e) { callback(0); }
 }
 
 function setupPageObserver() {
@@ -317,7 +366,6 @@ function setupPageObserver() {
     if (best) {
       var idx = parseInt(best.getAttribute('data-page-index'), 10);
       if (!isNaN(idx)) {
-        currentVisiblePage = idx;
         saveLastPage(idx);
       }
     }
@@ -329,43 +377,29 @@ function setupPageObserver() {
   }
 }
 
-function restoreLastPage() {
-  if (!currentPdfKey) return;
-  var targetIdx = getSavedLastPage();
+function scrollToPageIndex(pageIdx) {
   var wrap = document.getElementById('pdf-pages-wrap');
   var container = document.getElementById('pdf-container');
   if (!wrap || !container) return;
   var canvases = wrap.querySelectorAll('.pdf-canvas-el');
   if (!canvases.length) return;
-  if (targetIdx >= canvases.length) targetIdx = canvases.length - 1;
-  if (targetIdx < 0) targetIdx = 0;
-  currentVisiblePage = targetIdx;
-  var target = canvases[targetIdx];
+  if (pageIdx >= canvases.length) pageIdx = canvases.length - 1;
+  if (pageIdx < 0) pageIdx = 0;
+  var target = canvases[pageIdx];
   if (!target) return;
 
-  // Usul 1: scrollIntoView (eng ishonchli)
   try {
     target.scrollIntoView({ block: 'start', behavior: 'auto' });
   } catch(e) {}
 
-  // Usul 2: scrollTop to'g'ridan-to'g'ri
   setTimeout(function() {
-    try {
-      container.scrollTop = target.offsetTop;
-    } catch(e) {}
+    try { container.scrollTop = target.offsetTop; } catch(e) {}
   }, 50);
-
-  // Usul 3: yana bir bor (canvas balandliklari joylashgach)
   setTimeout(function() {
-    try {
-      container.scrollTop = target.offsetTop;
-    } catch(e) {}
+    try { container.scrollTop = target.offsetTop; } catch(e) {}
   }, 300);
-
   setTimeout(function() {
-    try {
-      container.scrollTop = target.offsetTop;
-    } catch(e) {}
+    try { container.scrollTop = target.offsetTop; } catch(e) {}
   }, 800);
 }
 
@@ -430,7 +464,12 @@ async function openPdfInApp(title, url) {
     }
     setupZoom();
     setupPageObserver();
-    restoreLastPage();
+    // Serverdan oxirgi betni olamiz va tiklaymiz
+    restoreLastPageFromServer(function(pageIdx) {
+      if (pageIdx > 0) {
+        scrollToPageIndex(pageIdx);
+      }
+    });
   } catch (e) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
@@ -519,7 +558,10 @@ function togglePdfFullscreen() {
 }
 
 function closePdf() {
-  saveLastPage(currentVisiblePage);
+  if (currentPdfUrl) {
+    saveLastPageToServer(currentPdfUrl, currentVisiblePage);
+    saveLastPageLocal(currentPdfUrl, currentVisiblePage);
+  }
   if (pageObserver) {
     try { pageObserver.disconnect(); } catch(e) {}
     pageObserver = null;
@@ -808,11 +850,37 @@ async def handle_pdf(request: web.Request) -> web.Response:
         },
     )
 
+# ===== SERVER ENDPOINTLARI =====
+async def handle_save_page(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        user_id = str(data.get("user_id", "0"))
+        url = data.get("url", "")
+        page = int(data.get("page", 0))
+        key = f"{user_id}::{url}"
+        last_pages[key] = page
+        save_last_pages()
+        return web.json_response({"ok": True})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_get_page(request: web.Request) -> web.Response:
+    try:
+        user_id = request.query.get("user_id", "0")
+        url = request.query.get("url", "")
+        key = f"{user_id}::{url}"
+        page = last_pages.get(key, 0)
+        return web.json_response({"page": page})
+    except Exception as e:
+        return web.json_response({"page": 0}, status=400)
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
     app.router.add_get("/health", handle_health)
     app.router.add_get("/pdf/{filename}", handle_pdf)
+    app.router.add_post("/save-page", handle_save_page)
+    app.router.add_get("/get-page", handle_get_page)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
