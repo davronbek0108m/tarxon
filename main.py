@@ -261,46 +261,74 @@ var currentPdfUrl = null;
 var currentPdfKey = null;
 var currentZoom = 1;
 
-// ===== OXIRGI BETNI SAQLASH =====
+// ===== OXIRGI BETNI SAQLASH (canvas asosida) =====
 function getPdfScrollKey(url) {
-  return 'tarxon_pdf_scroll_' + url;
+  return 'tarxon_pdf_page_' + url;
 }
 var scrollSaveTimer = null;
-function savePdfScroll() {
+
+function getCurrentPageIndex() {
+  var wrap = document.getElementById('pdf-pages-wrap');
+  var container = document.getElementById('pdf-container');
+  if (!wrap || !container) return 0;
+  var canvases = wrap.querySelectorAll('.pdf-canvas-el');
+  if (!canvases.length) return 0;
+  var cTop = container.getBoundingClientRect().top;
+  var best = 0;
+  for (var i = 0; i < canvases.length; i++) {
+    var rect = canvases[i].getBoundingClientRect();
+    if (rect.bottom > cTop + 10) {
+      best = i;
+      break;
+    }
+  }
+  return best;
+}
+
+function savePdfPage() {
   if (!currentPdfKey) return;
-  var c = document.getElementById('pdf-container');
-  if (!c) return;
   if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
   scrollSaveTimer = setTimeout(function() {
     try {
-      localStorage.setItem(currentPdfKey, String(c.scrollTop));
+      var idx = getCurrentPageIndex();
+      localStorage.setItem(currentPdfKey, String(idx));
     } catch(e) {}
-  }, 300);
+  }, 200);
 }
-function savePdfScrollNow() {
+
+function savePdfPageNow() {
   if (!currentPdfKey) return;
-  var c = document.getElementById('pdf-container');
-  if (!c) return;
   try {
-    localStorage.setItem(currentPdfKey, String(c.scrollTop));
+    var idx = getCurrentPageIndex();
+    localStorage.setItem(currentPdfKey, String(idx));
   } catch(e) {}
 }
-function restorePdfScroll() {
+
+function restorePdfPage() {
   if (!currentPdfKey) return;
   var val = null;
   try { val = localStorage.getItem(currentPdfKey); } catch(e) {}
   if (val === null) return;
-  var target = parseInt(val, 10) || 0;
-  var c = document.getElementById('pdf-container');
-  if (!c) return;
-  function tryRestore() {
-    c.scrollTop = target;
+  var pageIdx = parseInt(val, 10) || 0;
+  var wrap = document.getElementById('pdf-pages-wrap');
+  var container = document.getElementById('pdf-container');
+  if (!wrap || !container) return;
+  var canvases = wrap.querySelectorAll('.pdf-canvas-el');
+  if (!canvases.length) return;
+  if (pageIdx < 0) pageIdx = 0;
+  if (pageIdx >= canvases.length) pageIdx = canvases.length - 1;
+  function scrollToPage() {
+    var target = canvases[pageIdx];
+    if (!target) return;
+    var top = target.offsetTop - 10;
+    container.scrollTop = top;
   }
-  tryRestore();
-  requestAnimationFrame(tryRestore);
-  setTimeout(tryRestore, 100);
-  setTimeout(tryRestore, 300);
-  setTimeout(tryRestore, 600);
+  scrollToPage();
+  requestAnimationFrame(scrollToPage);
+  setTimeout(scrollToPage, 100);
+  setTimeout(scrollToPage, 300);
+  setTimeout(scrollToPage, 600);
+  setTimeout(scrollToPage, 1000);
 }
 
 // ===== KUNDUZGI / TUNGI REJIM =====
@@ -362,7 +390,7 @@ async function openPdfInApp(title, url) {
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
     setupZoom();
-    setTimeout(restorePdfScroll, 100);
+    setTimeout(restorePdfPage, 150);
   } catch (e) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
@@ -397,7 +425,7 @@ function setupZoom() {
     }
     zoomInfo.style.display = 'block';
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
-    savePdfScroll();
+    savePdfPage();
   }
 
   container.addEventListener('touchstart', function(e) {
@@ -447,7 +475,7 @@ function setupZoom() {
   }, { passive: true });
 
   container.addEventListener('scroll', function() {
-    savePdfScroll();
+    savePdfPage();
   }, { passive: true });
 }
 
@@ -456,7 +484,7 @@ function togglePdfFullscreen() {
 }
 
 function closePdf() {
-  savePdfScrollNow();
+  savePdfPageNow();
   var wrap = document.getElementById('pdf-pages-wrap');
   if (wrap) wrap.innerHTML = '';
   currentPdfUrl = null;
