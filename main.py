@@ -1,7 +1,7 @@
 import os
 import json
 import asyncio
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
@@ -16,6 +16,18 @@ WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN Environment Variable belgilanmagan.")
+
+# --- PDF GUIDES MAPPING ---
+# GitHub raw havolalari asosi. guides papkangizdagi PDF fayllar shu manzilda bo'ladi.
+GUIDES_BASE_URL = "https://raw.githubusercontent.com/davronbek0108m/tarxon/main/guides"
+
+# guides papkasidagi PDF fayllar ro'yxati (aniq fayl nomi bilan).
+# Agar yangi PDF qo'shsangiz, faylning to'liq nomini shu yerga qo'shing.
+guidePdfs = {
+    "6-Qadimgi dunyo tarixi 2022": "6-Qadimgi dunyo tarixi-2022.pdf",
+    # "7-Jahon tarixi 2022": "7-Jahon tarixi 2022.pdf",
+    # qolgan PDF fayllarni shu tarzda qo'shing
+}
 
 HTML_PAGE = r'''
 <!DOCTYPE html>
@@ -112,6 +124,9 @@ for (var pi = 0; pi < pills.length; pi++) {
 
 var folderNames = ["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
 
+var guidePdfs = ''' + json.dumps(guidePdfs, ensure_ascii=False) + r''';
+var guidesBaseUrl = "''' + GUIDES_BASE_URL + r'''";
+
 function renderFolders(id, data, isTest) {
   var grid = document.getElementById(id);
   if (!grid) return;
@@ -129,8 +144,21 @@ function renderFolders(id, data, isTest) {
       div.appendChild(icon);
       div.appendChild(name);
       div.onclick = function() {
-        if (isTest) openBook(item.name);
-        else alert(item.name + ' qo‘llanmasi uchun PDF hali biriktirilmagan');
+        if (isTest) {
+          openBook(item.name);
+        } else {
+          var pdfFile = guidePdfs[item.name];
+          if (pdfFile) {
+            var fullUrl = guidesBaseUrl + '/' + encodeURIComponent(pdfFile);
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+              window.Telegram.WebApp.openLink(fullUrl);
+            } else {
+              window.open(fullUrl, '_blank');
+            }
+          } else {
+            alert(item.name + ' qo‘llanmasi uchun PDF hali biriktirilmagan');
+          }
+        }
       };
       grid.appendChild(div);
     })(data[i]);
