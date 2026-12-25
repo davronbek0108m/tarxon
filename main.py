@@ -114,7 +114,6 @@ body.pdf-landscape #pdf-container{padding:0 !important;}
   color:#0B0F19;
   border-color:var(--gold);
 }
-/* Tungi rejimda PDF canvas ranglarini o'zgartirish */
 body.pdf-night .pdf-canvas-el{
   filter: invert(1) hue-rotate(180deg) contrast(0.95);
   background:#111;
@@ -266,7 +265,19 @@ var currentZoom = 1;
 function getPdfScrollKey(url) {
   return 'tarxon_pdf_scroll_' + url;
 }
+var scrollSaveTimer = null;
 function savePdfScroll() {
+  if (!currentPdfKey) return;
+  var c = document.getElementById('pdf-container');
+  if (!c) return;
+  if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+  scrollSaveTimer = setTimeout(function() {
+    try {
+      localStorage.setItem(currentPdfKey, String(c.scrollTop));
+    } catch(e) {}
+  }, 300);
+}
+function savePdfScrollNow() {
   if (!currentPdfKey) return;
   var c = document.getElementById('pdf-container');
   if (!c) return;
@@ -276,13 +287,20 @@ function savePdfScroll() {
 }
 function restorePdfScroll() {
   if (!currentPdfKey) return;
-  try {
-    var val = localStorage.getItem(currentPdfKey);
-    if (val !== null) {
-      var c = document.getElementById('pdf-container');
-      if (c) c.scrollTop = parseInt(val, 10) || 0;
-    }
-  } catch(e) {}
+  var val = null;
+  try { val = localStorage.getItem(currentPdfKey); } catch(e) {}
+  if (val === null) return;
+  var target = parseInt(val, 10) || 0;
+  var c = document.getElementById('pdf-container');
+  if (!c) return;
+  function tryRestore() {
+    c.scrollTop = target;
+  }
+  tryRestore();
+  requestAnimationFrame(tryRestore);
+  setTimeout(tryRestore, 100);
+  setTimeout(tryRestore, 300);
+  setTimeout(tryRestore, 600);
 }
 
 // ===== KUNDUZGI / TUNGI REJIM =====
@@ -344,8 +362,7 @@ async function openPdfInApp(title, url) {
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
     setupZoom();
-    // Oxirgi betni tiklash (render tugagach)
-    setTimeout(restorePdfScroll, 50);
+    setTimeout(restorePdfScroll, 100);
   } catch (e) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
@@ -429,7 +446,6 @@ function setupZoom() {
     }
   }, { passive: true });
 
-  // Scroll bo'lganda oxirgi betni saqlash
   container.addEventListener('scroll', function() {
     savePdfScroll();
   }, { passive: true });
@@ -440,7 +456,7 @@ function togglePdfFullscreen() {
 }
 
 function closePdf() {
-  savePdfScroll();
+  savePdfScrollNow();
   var wrap = document.getElementById('pdf-pages-wrap');
   if (wrap) wrap.innerHTML = '';
   currentPdfUrl = null;
