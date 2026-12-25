@@ -261,113 +261,112 @@ var currentPdfUrl = null;
 var currentPdfKey = null;
 var currentZoom = 1;
 
-// ===== OXIRGI BETNI SAQLASH (ishonchli usul) =====
+// ===== OXIRGI BETNI SAQLASH (IntersectionObserver + localStorage) =====
+var pageObserver = null;
+var currentVisiblePage = 0;
+
 function getPdfPageKey(url) {
-  return 'tarxon_pdf_page_' + url;
+  return 'tarxon_lastpage_' + url;
 }
 
-function savePageIndex(idx) {
+function saveLastPage(idx) {
   if (!currentPdfKey) return;
   try {
     localStorage.setItem(currentPdfKey, String(idx));
-    sessionStorage.setItem(currentPdfKey, String(idx));
-  } catch(e) {}
-  // URL hash orqali ham saqlash (Telegram WebApp qayta ochilganda ham ishlaydi)
-  try {
-    var base = window.location.href.split('#')[0];
-    window.history.replaceState(null, '', base + '#pdfpage=' + idx);
   } catch(e) {}
 }
 
-function getSavedPageIndex() {
+function getSavedLastPage() {
   if (!currentPdfKey) return 0;
   var val = null;
-  try {
-    // 1. Avval URL hash dan qidiramiz
-    var hash = window.location.hash || '';
-    if (hash.indexOf('#pdfpage=') === 0) {
-      val = hash.replace('#pdfpage=', '');
-    }
-  } catch(e) {}
-  if (val === null) {
-    try { val = sessionStorage.getItem(currentPdfKey); } catch(e) {}
-  }
-  if (val === null) {
-    try { val = localStorage.getItem(currentPdfKey); } catch(e) {}
-  }
+  try { val = localStorage.getItem(currentPdfKey); } catch(e) {}
   if (val === null) return 0;
   var idx = parseInt(val, 10);
   if (isNaN(idx) || idx < 0) return 0;
   return idx;
 }
 
-function getCurrentPageIndex() {
-  var wrap = document.getElementById('pdf-pages-wrap');
+function setupPageObserver() {
   var container = document.getElementById('pdf-container');
-  if (!wrap || !container) return 0;
+  var wrap = document.getElementById('pdf-pages-wrap');
+  if (!container || !wrap) return;
   var canvases = wrap.querySelectorAll('.pdf-canvas-el');
-  if (!canvases.length) return 0;
-  var scrollTop = container.scrollTop;
-  var best = 0;
-  var bestDiff = Infinity;
-  for (var i = 0; i < canvases.length; i++) {
-    var cTop = canvases[i].offsetTop;
-    var cBottom = cTop + canvases[i].offsetHeight;
-    // Ekranning yuqori qismiga eng yaqin canvas
-    if (cBottom > scrollTop + 10) {
-      var diff = Math.abs(cTop - scrollTop);
-      if (cTop <= scrollTop + 10) {
-        return i;
-      }
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        best = i;
+  if (!canvases.length) return;
+
+  if (pageObserver) {
+    try { pageObserver.disconnect(); } catch(e) {}
+    pageObserver = null;
+  }
+
+  var options = {
+    root: container,
+    rootMargin: '0px',
+    threshold: [0, 0.1, 0.5, 0.9, 1.0]
+  };
+
+  pageObserver = new IntersectionObserver(function(entries) {
+    var best = null;
+    var bestRatio = -1;
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+        bestRatio = entry.intersectionRatio;
+        best = entry.target;
       }
     }
+    if (best) {
+      var idx = parseInt(best.getAttribute('data-page-index'), 10);
+      if (!isNaN(idx)) {
+        currentVisiblePage = idx;
+        saveLastPage(idx);
+      }
+    }
+  }, options);
+
+  for (var i = 0; i < canvases.length; i++) {
+    canvases[i].setAttribute('data-page-index', i);
+    pageObserver.observe(canvases[i]);
   }
-  return best;
 }
 
-var pageSaveTimer = null;
-function saveCurrentPage() {
+function restoreLastPage() {
   if (!currentPdfKey) return;
-  if (pageSaveTimer) clearTimeout(pageSaveTimer);
-  pageSaveTimer = setTimeout(function() {
-    var idx = getCurrentPageIndex();
-    savePageIndex(idx);
-  }, 200);
-}
-
-function saveCurrentPageNow() {
-  if (!currentPdfKey) return;
-  var idx = getCurrentPageIndex();
-  savePageIndex(idx);
-}
-
-function restoreSavedPage() {
-  if (!currentPdfKey) return;
-  var pageIdx = getSavedPageIndex();
+  var targetIdx = getSavedLastPage();
   var wrap = document.getElementById('pdf-pages-wrap');
   var container = document.getElementById('pdf-container');
   if (!wrap || !container) return;
   var canvases = wrap.querySelectorAll('.pdf-canvas-el');
   if (!canvases.length) return;
-  if (pageIdx >= canvases.length) pageIdx = canvases.length - 1;
-  if (pageIdx < 0) pageIdx = 0;
-  function doScroll() {
-    var target = canvases[pageIdx];
-    if (!target) return;
-    var top = target.offsetTop;
-    container.scrollTop = top;
-  }
-  doScroll();
-  requestAnimationFrame(doScroll);
-  setTimeout(doScroll, 50);
-  setTimeout(doScroll, 150);
-  setTimeout(doScroll, 300);
-  setTimeout(doScroll, 500);
-  setTimeout(doScroll, 800);
-  setTimeout(doScroll, 1200);
+  if (targetIdx >= canvases.length) targetIdx = canvases.length - 1;
+  if (targetIdx < 0) targetIdx = 0;
+  currentVisiblePage = targetIdx;
+  var target = canvases[targetIdx];
+  if (!target) return;
+
+  // Usul 1: scrollIntoView (eng ishonchli)
+  try {
+    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+  } catch(e) {}
+
+  // Usul 2: scrollTop to'g'ridan-to'g'ri
+  setTimeout(function() {
+    try {
+      container.scrollTop = target.offsetTop;
+    } catch(e) {}
+  }, 50);
+
+  // Usul 3: yana bir bor (canvas balandliklari joylashgach)
+  setTimeout(function() {
+    try {
+      container.scrollTop = target.offsetTop;
+    } catch(e) {}
+  }, 300);
+
+  setTimeout(function() {
+    try {
+      container.scrollTop = target.offsetTop;
+    } catch(e) {}
+  }, 800);
 }
 
 // ===== KUNDUZGI / TUNGI REJIM =====
@@ -393,6 +392,7 @@ async function openPdfInApp(title, url) {
   currentPdfUrl = url;
   currentPdfKey = getPdfPageKey(url);
   currentZoom = 1;
+  currentVisiblePage = 0;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   loadPdfMode();
@@ -429,7 +429,8 @@ async function openPdfInApp(title, url) {
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
     setupZoom();
-    restoreSavedPage();
+    setupPageObserver();
+    restoreLastPage();
   } catch (e) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
@@ -464,8 +465,6 @@ function setupZoom() {
     }
     zoomInfo.style.display = 'block';
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
-    // Zoomdan keyin joriy betni saqlash
-    saveCurrentPage();
   }
 
   container.addEventListener('touchstart', function(e) {
@@ -513,10 +512,6 @@ function setupZoom() {
       }, 1200);
     }
   }, { passive: true });
-
-  container.addEventListener('scroll', function() {
-    saveCurrentPage();
-  }, { passive: true });
 }
 
 function togglePdfFullscreen() {
@@ -524,7 +519,11 @@ function togglePdfFullscreen() {
 }
 
 function closePdf() {
-  saveCurrentPageNow();
+  saveLastPage(currentVisiblePage);
+  if (pageObserver) {
+    try { pageObserver.disconnect(); } catch(e) {}
+    pageObserver = null;
+  }
   var wrap = document.getElementById('pdf-pages-wrap');
   if (wrap) wrap.innerHTML = '';
   currentPdfUrl = null;
