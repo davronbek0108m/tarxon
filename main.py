@@ -234,7 +234,9 @@ function setupZoom() {
   var initialDistance = 0;
   var initialZoom = 1;
   var isPinching = false;
-  var lastTouchEnd = 0;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var touchMoved = false;
 
   function getDistance(t1, t2) {
     var dx = t1.clientX - t2.clientX;
@@ -255,9 +257,14 @@ function setupZoom() {
   container.addEventListener('touchstart', function(e) {
     if (e.touches.length === 2) {
       isPinching = true;
+      touchMoved = true;
       initialDistance = getDistance(e.touches[0], e.touches[1]);
       initialZoom = currentZoom;
       e.preventDefault();
+    } else if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchMoved = false;
     }
   }, { passive: false });
 
@@ -267,26 +274,31 @@ function setupZoom() {
       var factor = newDist / initialDistance;
       applyZoom(initialZoom * factor);
       e.preventDefault();
+    } else if (e.touches.length === 1) {
+      var dx = e.touches[0].clientX - touchStartX;
+      var dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+        touchMoved = true;
+      }
     }
   }, { passive: false });
 
   container.addEventListener('touchend', function(e) {
-    if (e.touches.length < 2) isPinching = false;
+    if (isPinching) {
+      if (e.touches.length < 2) isPinching = false;
+      return;
+    }
     if (e.touches.length === 0) {
-      lastTouchEnd = Date.now();
+      if (!touchMoved) {
+        if (e.target.closest && e.target.closest('.pdf-canvas-el')) {
+          togglePdfFullscreen();
+        }
+      }
       setTimeout(function() {
         zoomInfo.style.display = 'none';
       }, 1200);
     }
   }, { passive: true });
-
-  // Ekranga 1 marta bosish -> fullscreen toggle
-  container.addEventListener('click', function(e) {
-    if (Date.now() - lastTouchEnd < 300) return;
-    if (e.target.closest && e.target.closest('.pdf-canvas-el')) {
-      togglePdfFullscreen();
-    }
-  });
 }
 
 function togglePdfFullscreen() {
