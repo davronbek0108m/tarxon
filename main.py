@@ -40,8 +40,8 @@ HTML_PAGE = r'''
 </script>
 <style>
 :root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);--green:#22C55E;--red:#EF4444;--purple:#6366F1;}
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
-body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;min-height:100vh;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;}
+body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;min-height:100vh;-webkit-user-select:none;user-select:none;}
 .page{display:none;animation:fadeIn .25s ease-in-out}.page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px}.header-left .brand{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:8px}.header-left h1{font-size:26px;line-height:1.2}.avatar{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#1B2338;display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -61,7 +61,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px}.result-circle svg{transform:rotate(-90deg)}.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12}.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round}.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800}.result-title{font-size:22px;margin-bottom:6px;text-align:center}.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center}.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px}.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center}.res-box .num{font-size:22px;font-weight:800}.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px}.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-weight:700;cursor:pointer}
 .attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-tabs{display:flex;gap:10px;margin-bottom:16px}.review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-weight:600}.review-tab.active{background:var(--purple);color:#fff}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
 
-/* PDF FULLSCREEN + LANDSCAPE + ZOOM + HORIZONTAL SCROLL */
+/* PDF VERTIKAL + ZOOM + GORIZONTAL/VERTIKAL SCROLL */
 #page-pdf.active{padding:0;}
 #pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
 #pdf-container{
@@ -72,20 +72,22 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
   overflow:auto;
   overflow-x:auto;
   overflow-y:auto;
-  white-space:nowrap;
-  text-align:center;
+  background:#131A2A;
+}
+#pdf-pages-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:max-content;
+  min-width:100%;
+  padding:10px 0;
+  margin:0 auto;
 }
 .pdf-canvas-el{
-  display:inline-block;
+  display:block;
   margin:0 auto 12px;
   background:#fff;
   transform-origin:top left;
-  vertical-align:top;
-}
-#pdf-pages-wrap{
-  display:inline-block;
-  min-width:100%;
-  text-align:center;
 }
 body.pdf-fullscreen{padding:0 !important;overflow:hidden;}
 body.pdf-fullscreen .bottom-nav{transform:translateY(120%);opacity:0;pointer-events:none;}
@@ -126,6 +128,15 @@ body.pdf-landscape #pdf-container{padding:0 !important;}
 <div id="page-profile" class="page"><div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p></div><div class="stats-grid"><div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div><div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div><div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div></div><div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div><div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam</h4><p>Savollaringizga javob oling</p></div></div></div>
 <div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
 <script>
+// ===== MATN NUSXALASH VA ULASHISHNI BLOKLASH =====
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
+document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
+document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
+document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+document.addEventListener('dblclick', function(e) { e.preventDefault(); });
+
 function showPage(pg, el) {
   var pages = document.querySelectorAll('.page');
   for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
@@ -269,7 +280,6 @@ function setupZoom() {
 
   function applyZoom(z) {
     currentZoom = Math.max(0.5, Math.min(3, z));
-    // Har bir canvas o'lchamini masshtabga moslab o'zgartiramiz (transform emas!)
     for (var i = 0; i < canvases.length; i++) {
       var c = canvases[i];
       var baseW = parseFloat(c.getAttribute('data-base-width')) || c.width;
@@ -281,7 +291,6 @@ function setupZoom() {
       c.style.width = (baseW * currentZoom) + 'px';
       c.style.height = (baseH * currentZoom) + 'px';
     }
-    // wrap kengligi canvas'lardan katta bo'lsa, gorizontal scroll paydo bo'ladi
     zoomInfo.style.display = 'block';
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
   }
