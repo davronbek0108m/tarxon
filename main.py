@@ -195,6 +195,8 @@ document.addEventListener('dragstart', function(e) { e.preventDefault(); return 
 document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
 document.addEventListener('dblclick', function(e) { e.preventDefault(); });
 
+var pdfIsOpen = false;
+
 function showPage(pg, el) {
   var pages = document.querySelectorAll('.page');
   for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
@@ -204,9 +206,29 @@ function showPage(pg, el) {
   for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
   if (el) el.classList.add('active');
   window.scrollTo(0, 0);
+
   if (pg !== 'pdf') {
     document.body.classList.remove('pdf-fullscreen');
     document.body.classList.remove('pdf-landscape');
+    var pdfPage = document.getElementById('page-pdf');
+    if (pdfPage && pdfPage.classList.contains('active')) {
+      pdfIsOpen = true;
+    }
+  }
+
+  if (pg === 'guides' && pdfIsOpen && currentPdfUrl) {
+    var pdfPage = document.getElementById('page-pdf');
+    if (pdfPage && pdfPage.querySelector('.pdf-canvas-el')) {
+      var pages2 = document.querySelectorAll('.page');
+      for (var i2 = 0; i2 < pages2.length; i2++) pages2[i2].classList.remove('active');
+      pdfPage.classList.add('active');
+      var navs2 = document.querySelectorAll('.nav-item');
+      for (var j2 = 0; j2 < navs2.length; j2++) navs2[j2].classList.remove('active');
+      if (navs2[1]) navs2[1].classList.add('active');
+      window.scrollTo(0, 0);
+    } else {
+      pdfIsOpen = false;
+    }
   }
 }
 try {
@@ -427,11 +449,19 @@ async function openPdfInApp(title, url) {
   currentPdfKey = getPdfPageKey(url);
   currentZoom = 1;
   currentVisiblePage = 0;
+  pdfIsOpen = true;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   loadPdfMode();
   var container = document.getElementById('pdf-container');
   var wrap = document.getElementById('pdf-pages-wrap');
+  if (wrap.querySelector('.pdf-canvas-el') && wrap.getAttribute('data-pdf-url') === url) {
+    restoreLastPageFromServer(function(pageIdx) {
+      if (pageIdx > 0) scrollToPageIndex(pageIdx);
+    });
+    return;
+  }
+  wrap.setAttribute('data-pdf-url', url);
   wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklanmoqda...</div>';
   if (!window.pdfjsLib) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF.js kutubxonasi yuklanmadi</div>';
@@ -464,7 +494,6 @@ async function openPdfInApp(title, url) {
     }
     setupZoom();
     setupPageObserver();
-    // Serverdan oxirgi betni olamiz va tiklaymiz
     restoreLastPageFromServer(function(pageIdx) {
       if (pageIdx > 0) {
         scrollToPageIndex(pageIdx);
@@ -567,10 +596,14 @@ function closePdf() {
     pageObserver = null;
   }
   var wrap = document.getElementById('pdf-pages-wrap');
-  if (wrap) wrap.innerHTML = '';
+  if (wrap) {
+    wrap.innerHTML = '';
+    wrap.removeAttribute('data-pdf-url');
+  }
   currentPdfUrl = null;
   currentPdfKey = null;
   currentZoom = 1;
+  pdfIsOpen = false;
   document.body.classList.remove('pdf-fullscreen');
   document.body.classList.remove('pdf-landscape');
   switchPage('guides');
@@ -850,7 +883,6 @@ async def handle_pdf(request: web.Request) -> web.Response:
         },
     )
 
-# ===== SERVER ENDPOINTLARI =====
 async def handle_save_page(request: web.Request) -> web.Response:
     try:
         data = await request.json()
