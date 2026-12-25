@@ -95,6 +95,39 @@ body.pdf-fullscreen #pdf-topbar{position:absolute;top:0;left:0;right:0;z-index:2
 body.pdf-fullscreen #pdf-container{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh !important;border-radius:0 !important;padding:0 !important;z-index:10;}
 body.pdf-landscape #pdf-container{padding:0 !important;}
 .zoom-info{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(11,15,25,.85);color:var(--gold);padding:6px 14px;border-radius:12px;font-size:13px;z-index:30;display:none;}
+
+/* KUNDUZGI / TUNGI REJIM TUGMALARI */
+#pdf-topbar .topbar-right{display:flex;align-items:center;gap:6px;}
+.mode-btn{
+  background:var(--bg-card-light);
+  color:var(--text-white);
+  border:1px solid #2A3448;
+  width:36px;height:36px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.mode-btn.active{
+  background:var(--gold);
+  color:#0B0F19;
+  border-color:var(--gold);
+}
+/* Tungi rejimda PDF canvas ranglarini o'zgartirish */
+body.pdf-night .pdf-canvas-el{
+  filter: invert(1) hue-rotate(180deg) contrast(0.95);
+  background:#111;
+}
+body.pdf-night #pdf-container{
+  background:#000;
+}
+body.pdf-night #pdf-pages-wrap{
+  background:#000;
+}
+body.pdf-night #pdf-topbar{
+  background:#0B0F19;
+}
 </style>
 </head>
 <body>
@@ -110,7 +143,11 @@ body.pdf-landscape #pdf-container{padding:0 !important;}
 <div id="page-pdf" class="page">
   <div class="test-topbar" id="pdf-topbar">
     <button class="back-btn" onclick="closePdf()">← Orqaga</button>
-    <span id="pdf-title" style="font-size:13px;color:var(--text-gray)"></span>
+    <div class="topbar-right">
+      <span id="pdf-title" style="font-size:12px;color:var(--text-gray);margin-right:4px"></span>
+      <button class="mode-btn" id="btn-day" onclick="setPdfMode('day')" title="Kunduzgi rejim">☀️</button>
+      <button class="mode-btn" id="btn-night" onclick="setPdfMode('night')" title="Tungi rejim">🌙</button>
+    </div>
   </div>
   <div id="pdf-container" style="height:75vh;">
     <div id="pdf-pages-wrap"></div>
@@ -222,13 +259,58 @@ function renderFolders(id, data, isTest) {
 }
 
 var currentPdfUrl = null;
+var currentPdfKey = null;
 var currentZoom = 1;
+
+// ===== OXIRGI BETNI SAQLASH =====
+function getPdfScrollKey(url) {
+  return 'tarxon_pdf_scroll_' + url;
+}
+function savePdfScroll() {
+  if (!currentPdfKey) return;
+  var c = document.getElementById('pdf-container');
+  if (!c) return;
+  try {
+    localStorage.setItem(currentPdfKey, String(c.scrollTop));
+  } catch(e) {}
+}
+function restorePdfScroll() {
+  if (!currentPdfKey) return;
+  try {
+    var val = localStorage.getItem(currentPdfKey);
+    if (val !== null) {
+      var c = document.getElementById('pdf-container');
+      if (c) c.scrollTop = parseInt(val, 10) || 0;
+    }
+  } catch(e) {}
+}
+
+// ===== KUNDUZGI / TUNGI REJIM =====
+function setPdfMode(mode) {
+  if (mode === 'night') {
+    document.body.classList.add('pdf-night');
+  } else {
+    document.body.classList.remove('pdf-night');
+  }
+  var bd = document.getElementById('btn-day');
+  var bn = document.getElementById('btn-night');
+  if (bd) bd.classList.toggle('active', mode !== 'night');
+  if (bn) bn.classList.toggle('active', mode === 'night');
+  try { localStorage.setItem('tarxon_pdf_mode', mode); } catch(e) {}
+}
+function loadPdfMode() {
+  var m = 'day';
+  try { m = localStorage.getItem('tarxon_pdf_mode') || 'day'; } catch(e) {}
+  setPdfMode(m);
+}
 
 async function openPdfInApp(title, url) {
   currentPdfUrl = url;
+  currentPdfKey = getPdfScrollKey(url);
   currentZoom = 1;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
+  loadPdfMode();
   var container = document.getElementById('pdf-container');
   var wrap = document.getElementById('pdf-pages-wrap');
   wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklanmoqda...</div>';
@@ -239,10 +321,9 @@ async function openPdfInApp(title, url) {
   try {
     var pdf = await pdfjsLib.getDocument(url).promise;
     wrap.innerHTML = '';
-    // Ekran kengligiga moslash va yuqori aniqlik (HiDPI) uchun devicePixelRatio hisobga olinadi
     var containerWidth = container.clientWidth || window.innerWidth;
     var dpr = window.devicePixelRatio || 1;
-    if (dpr < 2) dpr = 2; // kamida 2x aniqlik
+    if (dpr < 2) dpr = 2;
     var firstPage = await pdf.getPage(1);
     var baseViewport = firstPage.getViewport({ scale: 1 });
     var cssScale = (containerWidth - 20) / baseViewport.width;
@@ -254,7 +335,6 @@ async function openPdfInApp(title, url) {
       canvas.className = 'pdf-canvas-el';
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      // CSS o'lcham ekranga mos (kichikroq), lekin ichki piksel ko'p — tiniq
       canvas.style.width = (viewport.width / dpr) + 'px';
       canvas.style.height = (viewport.height / dpr) + 'px';
       canvas.setAttribute('data-base-width', viewport.width / dpr);
@@ -264,6 +344,8 @@ async function openPdfInApp(title, url) {
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
     setupZoom();
+    // Oxirgi betni tiklash (render tugagach)
+    setTimeout(restorePdfScroll, 50);
   } catch (e) {
     wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
@@ -298,6 +380,7 @@ function setupZoom() {
     }
     zoomInfo.style.display = 'block';
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
+    savePdfScroll();
   }
 
   container.addEventListener('touchstart', function(e) {
@@ -345,6 +428,11 @@ function setupZoom() {
       }, 1200);
     }
   }, { passive: true });
+
+  // Scroll bo'lganda oxirgi betni saqlash
+  container.addEventListener('scroll', function() {
+    savePdfScroll();
+  }, { passive: true });
 }
 
 function togglePdfFullscreen() {
@@ -352,9 +440,11 @@ function togglePdfFullscreen() {
 }
 
 function closePdf() {
+  savePdfScroll();
   var wrap = document.getElementById('pdf-pages-wrap');
   if (wrap) wrap.innerHTML = '';
   currentPdfUrl = null;
+  currentPdfKey = null;
   currentZoom = 1;
   document.body.classList.remove('pdf-fullscreen');
   document.body.classList.remove('pdf-landscape');
@@ -594,6 +684,7 @@ function showReview(filter) {
 
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
+loadPdfMode();
 
 window.addEventListener('orientationchange', function() {
   if (currentPdfUrl && document.getElementById('page-pdf').classList.contains('active')) {
