@@ -94,6 +94,540 @@ SINF_7_UZBEK = {
     { "q": "Nima sababdan toxarlarni «kidariylar» deb atashgan?", "options": ["Ular Kidar deb nomlangan urug'dan bo'lgani uchun","Ular Kidar degan xudoga sig'ingani uchun","Ularga Kidar ismli hukmdor boshchilik qilganligi uchun","Ular Kidar degan shaharga asos solgani uchun"], "correct": 2, "explain": "Toxarlarni «kidariylar» deb atashgan, chunki ularga Kidar ismli hukmdor boshchilik qilgan." }
   ]
 },
+    {
+  "title": "6-7-m. EFTALIYLAR",
+  "questions": [
+    {
+      "q": "Qaysi yillarda Vizantiya imperatori huzurida bo'lgan turk elchisi imperatorning: «Eftaliylar shaharlarda yashaydilarmi yoki qishloqlardami?» – degan savoliga: «Ular shaharlik sulolalar, oliy hazratlari», – deb javob bergan?",
+      "options": [
+        "578-579-yillarda",
+        "568-569-yillarda",
+        "588-589-yillarda",
+        "558-559-yillarda"
+      ],
+      "correct": 1,
+      "explain": "568-569-yillarda Vizantiya imperatori huzurida bo'lgan turk elchisi Eftaliylar shaharlarda yashovchi sulolalar ekanligini bildirgan."
+    },
+    {
+      "q": "Qaysi yilda eftallar bilan bo'lib o'tgan urush sosoniylar shohi Pero'zning halokati bilan tugagan?",
+      "options": [
+        "492-yilda",
+        "479-yilda",
+        "484-yilda",
+        "481-yilda"
+      ],
+      "correct": 2,
+      "explain": "484-yilda eftallar bilan bo'lgan urushda sosoniylar shohi Pero'z halok bo'lgan."
+    },
+    {
+      "q": "Eftallar davrida qaysi mamlakat hukmdorlari Turon shishalaridan o'z saroylarini bezashda foydalanishgan?",
+      "options": [
+        "Eronda",
+        "Vizantiyada",
+        "Rimda",
+        "Xitoyda"
+      ],
+      "correct": 3,
+      "explain": "Xitoy hukmdorlari Turon shishalaridan o'z saroylarini bezashda foydalanishgan."
+    },
+    {
+      "q": "Poykant shahri ilk o'rta asrlarda qayerda joylashgan edi?",
+      "options": [
+        "Marg'iyonada",
+        "Baqtriyada",
+        "Xorazmda",
+        "Sug'dda"
+      ],
+      "correct": 3,
+      "explain": "Poykant shahri Sug'dda (Buxoro yaqinida) joylashgan edi."
+    },
+    {
+      "q": "Ilk o'rta asrlarda old tomonida hukmdor boshi, orqa tomonida otliq chavandoz tasviri tushirilgan kumush va mis tangalar qayerda zarb etilgan?",
+      "options": [
+        "Xorazmda",
+        "Samarqand Sug'dida",
+        "Buxoro Sug'dida",
+        "Naxshab (Qarshi) vohasida"
+      ],
+      "correct": 0,
+      "explain": "Old tomonida hukmdor boshi, orqa tomonida otliq chavandoz tasviri tushirilgan tangalar Xorazmda zarb etilgan."
+    },
+    {
+      "q": "Eftallarda qizlar qanday ishlarga o'rgatilgan? 1) Qilich chopishga; 2) Otda yurishga; 3) Kamondan o'q otishga; 4) Safda yurishga.",
+      "options": [
+        "2, 3",
+        "1, 3",
+        "1, 2",
+        "3, 4"
+      ],
+      "correct": 0,
+      "explain": "Eftallarda qizlar otda yurishga (2) va kamondan o'q otishga (3) o'rgatilgan."
+    },
+    {
+      "q": "Eftaliylar yozuvi qaysi alifbo asosida shakllangan edi?",
+      "options": [
+        "Baqtriya alifbosi",
+        "Sug'd alifbosi",
+        "Toxar alifbosi",
+        "Eron alifbosi"
+      ],
+      "correct": 0,
+      "explain": "Eftaliylar yozuvi Baqtriya alifbosi asosida shakllangan edi."
+    },
+    {
+      "q": "Ushbu sug'orish tarmoqlarining qaysi biri Samarqand viloyati janubiy tumanlarining asosiy suv manbayi hisoblanadi?",
+      "options": [
+        "Zog'ariq",
+        "Bo'zsuv",
+        "Darg'om",
+        "Zovariq"
+      ],
+      "correct": 2,
+      "explain": "Darg'om kanali Samarqand viloyati janubiy tumanlarining asosiy suv manbayi hisoblanadi."
+    },
+    {
+      "q": "Qachon Panjikentda nisbatan qadimiyroq bo'lgan qishloq o'rniga umumiy maydoni 18 gektar bo'lgan yangi shahar barpo etilgan?",
+      "options": [
+        "V asrda",
+        "VI asrda",
+        "IV asrda",
+        "III asrda"
+      ],
+      "correct": 0,
+      "explain": "V asrda Panjikentda qishloq o'rniga 18 gektar maydonli yangi shahar barpo etilgan."
+    },
+    {
+      "q": "Eftallar nomi «Eftalon» degan … nomidan olingan bo'lib, uni 'Vaxshunvar' deb ham ataganlar.",
+      "options": [
+        "qabila",
+        "xudo",
+        "shoh",
+        "shahar"
+      ],
+      "correct": 2,
+      "explain": "Eftallar nomi «Eftalon» degan shoh nomidan olingan bo'lib, ularni 'Vaxshunvar' deb ham ataganlar."
+    },
+    {
+      "q": "Eftallar davrida Turonda qaysi soha yuksak darajada rivojlangan?",
+      "options": [
+        "Gilam to'qish",
+        "Shishasozlik",
+        "Qurol-yarog' yasash",
+        "Chilangarlik"
+      ],
+      "correct": 1,
+      "explain": "Eftallar davrida Turonda shishasozlik yuksak darajada rivojlangan – Turon shishalari dunyoga mashhur bo'lgan."
+    },
+    {
+      "q": "Qaysi asrda sosoniylar va eftaliylar o'rtasidagi harbiy to'qnashuvlarda eftaliylar qo'shinining ustun kelishi ular harbiy mahoratining yuqori darajada ekanligidan dalolat bergan?",
+      "options": [
+        "VI asrda",
+        "V asrda",
+        "IV asrda",
+        "III asrda"
+      ],
+      "correct": 1,
+      "explain": "V asrda sosoniylar va eftaliylar o'rtasidagi to'qnashuvlarda eftaliylar qo'shini ustun kelgan."
+    },
+    {
+      "q": "Eftallar davlatida hukmdor nima deb atalgan?",
+      "options": [
+        "Ixshid",
+        "Sho (shoh)",
+        "Tudun",
+        "Dehqon"
+      ],
+      "correct": 1,
+      "explain": "Eftallar davlatida hukmdor 'Sho' (shoh) deb atalgan."
+    },
+    {
+      "q": "568-569-yillarda Vizantiya imperatori huzurida bo'lgan turk elchisi imperatorning: «…lar shaharlarda yashaydilarmi yoki qishloqlardami?» – degan savoliga: «Ular shaharlik sulolalar, oliy hazratlari», – deb javob bergan?",
+      "options": [
+        "Kidariylar",
+        "Eftaliylar",
+        "Xiyoniylar",
+        "Kushonlar"
+      ],
+      "correct": 1,
+      "explain": "Turk elchisi Vizantiya imperatoriga Eftaliylar shaharlarda yashovchi sulolalar ekanligini aytgan."
+    },
+    {
+      "q": "Eftallar qaysi dinga sig'inganlar?",
+      "options": [
+        "Sintoizm",
+        "Shomonizm",
+        "Zardushtiylik",
+        "Buddizm"
+      ],
+      "correct": 2,
+      "explain": "Eftallar asosan zardushtiylik dinga sig'inganlar, lekin boshqa dinlar ham mavjud bo'lgan."
+    },
+    {
+      "q": "Eftallar davlati viloyatlarining har biri o'zining qanday tangalarini zarb etgan?",
+      "options": [
+        "Mis yoki bronza",
+        "Kumush yoki oltin",
+        "Kumush yoki mis",
+        "Mis yoki oltin"
+      ],
+      "correct": 2,
+      "explain": "Eftallar davlati viloyatlarining har biri o'zining kumush yoki mis tangalarini zarb etgan."
+    },
+    {
+      "q": "Baqtriya yozuvi asosida shakllangan eftallar alifbosi nechta harfdan iborat bo'lgan?",
+      "options": [
+        "20 harfdan",
+        "30 harfdan",
+        "32 harfdan",
+        "25 harfdan"
+      ],
+      "correct": 3,
+      "explain": "Eftallar alifbosi 25 ta harfdan iborat bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asr shahri bo'lgan Zartepa hozirgi qaysi shahar atrofida joylashgan edi?",
+      "options": [
+        "Samarqand",
+        "Termiz",
+        "Buxoro",
+        "Toshkent"
+      ],
+      "correct": 1,
+      "explain": "Zartepa ilk o'rta asr shahri hozirgi Termiz atrofida joylashgan edi."
+    },
+    {
+      "q": "Eftaliylar davlatining dastlabki poytaxtlari qaysi shaharlar bo'lgan?",
+      "options": [
+        "Samarqand yaqinidagi Poykent va Varaxsha shaharlari",
+        "Buxoro yaqinidagi Afrosiyob va Ayritom shaharlari",
+        "Samarqand yaqinidagi Afrosiyob va Ayritom shaharlari",
+        "Buxoro yaqinidagi Poykent va Varaxsha shaharlari"
+      ],
+      "correct": 3,
+      "explain": "Eftaliylar davlatining dastlabki poytaxtlari Buxoro yaqinidagi Poykent va Varaxsha shaharlari bo'lgan."
+    },
+    {
+      "q": "Eftallar davrida qaysi hududlarda mahalliy hokimlar tomonidan chiqarilgan chaqa tangalar mamlakatning ichki savdosida keng muomalada bo'lgan?",
+      "options": [
+        "Buxoro, Poykand, Vardona, Naxshab, Samarqand va Termiz",
+        "Buxoro, Poykand, Vardona, Naxshab, Samarqand va Xorazm",
+        "Buxoro, Usturshona, Vardona, Naxshab, Samarqand va Sug'diyona",
+        "Chag'oniyon, Poykand, Vardona, Naxshab, Samarqand va Marg'iyona"
+      ],
+      "correct": 1,
+      "explain": "Buxoro, Poykand, Vardona, Naxshab, Samarqand va Xorazmda mahalliy hokimlar chiqargan tangalar keng muomalada bo'lgan."
+    },
+    {
+      "q": "Eftallar davrida Turon aholisining bir qismi … tilida, ikkinchi qismi esa … tilda so'zlashgan.",
+      "options": [
+        "forsiy/sug'd",
+        "toxar/kushon",
+        "turkiy/forsiy",
+        "sug'd/turkiy"
+      ],
+      "correct": 3,
+      "explain": "Eftallar davrida Turon aholisining bir qismi sugʻd tilida, ikkinchi qismi turkiy tilida so'zlashgan."
+    },
+    {
+      "q": "Qadimgi davrda kichik manzilgoh sifatida paydo bo'lgan Zartepa IV–V asrlarga kelib maydoni qancha gektar bo'lgan yirik shaharga aylangan?",
+      "options": [
+        "28 gektar",
+        "18 gektar",
+        "27 gektar",
+        "17 gektar"
+      ],
+      "correct": 3,
+      "explain": "Zartepa IV–V asrlarga kelib maydoni 17 gektar bo'lgan yirik shaharga aylangan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda qaysi davlatda, asosiy dindan tashqari, tangrichilik, buddaviylik, moniylik, mazdakiylik e'tiqodlari va shaharlarda nestorianlar va yahudiylar jamoalari ham bo'lgan?",
+      "options": [
+        "Eftaliylarda",
+        "Kushonlarda",
+        "Kidariylar",
+        "Xiyoniylarda"
+      ],
+      "correct": 0,
+      "explain": "Eftaliylar davlatida asosiy zardushtiylikdan tashqari boshqa ko'plab din va e'tiqodlar ham mavjud bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda o'ng tomonida hukmdor tasviri tushirilgan kumush va mis tangalar qayerda zarb etilgan?",
+      "options": [
+        "Samarqand Sug'dida",
+        "Xorazmda",
+        "Naxshab (Qarshi) vohasida",
+        "Buxoro Sug'dida"
+      ],
+      "correct": 3,
+      "explain": "O'ng tomonida hukmdor tasviri tushirilgan kumush va mis tangalar Buxoro Sug'dida zarb etilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda o'ng tomonida podsho bosh qismi tasviri tushirilgan mahalliy kumush va mis tangalar qayerda muomalada bo'lgan?",
+      "options": [
+        "Samarqand Sug'dida",
+        "Naxshab (Qarshi) vohasida",
+        "Xorazmda",
+        "Buxoro Sug'dida"
+      ],
+      "correct": 1,
+      "explain": "Podsho bosh qismi tasviri tushirilgan tangalar Naxshab (Qarshi) vohasida muomalada bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda qaysi davlatda taxt otadan bolaga qolmay, shu suloladan kim loyiq deb topilsa o'sha taxtga o'tirgan?",
+      "options": [
+        "Kidariylarda",
+        "Eftallarda",
+        "Xiyoniylarda",
+        "Sosoniylarda"
+      ],
+      "correct": 1,
+      "explain": "Eftallar davlatida taxt otadan bolaga qolmay, suloladan loyiq deb topilgan kishi taxtga o'tirgan."
+    },
+    {
+      "q": "Turon shishalari rangdorligi, yarqiroqligi va tiniqligi jihatidan kimlarning shishasidan ustun turgan?",
+      "options": [
+        "Rim",
+        "Vizantiya",
+        "Xitoy",
+        "Hindiston"
+      ],
+      "correct": 1,
+      "explain": "Turon shishalari Vizantiya shishalaridan ham rangdorligi, yarqiroqligi va tiniqligi jihatidan ustun turgan."
+    },
+    {
+      "q": "V asrda Panjikentda nisbatan qadimiyroq bo'lgan qishloq o'rniga umumiy maydoni necha gektar bo'lgan yangi shahar barpo etilgan?",
+      "options": [
+        "28 gektar",
+        "18 gektar",
+        "27 gektar",
+        "17 gektar"
+      ],
+      "correct": 1,
+      "explain": "V asrda Panjikentda 18 gektar maydonli yangi shahar barpo etilgan."
+    },
+    {
+      "q": "Ichki va tashqi savdo munosabatlarida eftaliylar dastavval qanday tangalaridan keng foydalanadilar?",
+      "options": [
+        "Kushon hukmdorlarining oltin tangalaridan",
+        "Sosoniy hukmdorlarining kumush tangalaridan",
+        "Xitoy imperatorlarining oltin tangalaridan",
+        "Mahalliy zodagonlarning mis tangalaridan"
+      ],
+      "correct": 1,
+      "explain": "Eftaliylar savdoda dastavval sosoniy hukmdorlarining kumush tangalaridan keng foydalanganlar."
+    },
+    {
+      "q": "Qadimgi davrda kichik manzilgoh sifatida paydo bo'lgan Zartepa qachon maydoni 17 gektar bo'lgan yirik shaharga aylangan?",
+      "options": [
+        "IV–V asrlarga kelib",
+        "V–VI asrlarga kelib",
+        "III–IV asrlarga kelib",
+        "II–III asrlarga kelib"
+      ],
+      "correct": 0,
+      "explain": "Zartepa IV–V asrlarga kelib maydoni 17 gektar bo'lgan yirik shaharga aylangan."
+    },
+    {
+      "q": "Eftallar davrida qaysi til xalqaro til sifatida Yettisuv va Farg'ona, Sharqiy Turkiston, Xitoy hududlarida foydalanilgan?",
+      "options": [
+        "Eftal tili",
+        "Sug'diy tili",
+        "Turkiy til",
+        "Forsiy til"
+      ],
+      "correct": 1,
+      "explain": "Sug'diy til eftallar davrida xalqaro savdo va muloqot tili sifatida keng hududlarda qo'llangan."
+    },
+    {
+      "q": "Eftallar davrida Ipak yo'li savdosida sosoniy savdogarlari bilan raqobatda asosan kimlar vositachi rolini o'ynardi?",
+      "options": [
+        "Baqtriyaliklar",
+        "Marg'iyonaliklar",
+        "Sug'diylar",
+        "Xorazmliklar"
+      ],
+      "correct": 2,
+      "explain": "Sug'diylar Ipak yo'li savdosida sosoniy savdogarlari bilan raqobatda asosiy vositachilik rolini o'ynagan."
+    },
+    {
+      "q": "IV asrda Buxoroning nechta darvozasi bo'lgan?",
+      "options": [
+        "10 ta",
+        "7 ta",
+        "12 ta",
+        "4 ta"
+      ],
+      "correct": 1,
+      "explain": "IV asrda Buxoroning 7 ta darvozasi bo'lgan."
+    },
+    {
+      "q": "Zog'ariq (Zovariq), Bo'zsuv, Darg'om kanallari qachon barpo etilgan?",
+      "options": [
+        "IV asrda",
+        "V asrda",
+        "III asrda",
+        "VI asrda"
+      ],
+      "correct": 1,
+      "explain": "Zog'ariq, Bo'zsuv, Darg'om kanallari V asrda barpo etilgan."
+    },
+    {
+      "q": "Yozma manbalarda eftallar qaysi nomlar bilan tilga olingan? 1) Eftaliylar; 2) Eftallar; 3) Eftalitlar; 4) Xaytallar.",
+      "options": [
+        "1, 2, 3",
+        "1, 2, 3, 4",
+        "1, 2, 4",
+        "2, 3, 4"
+      ],
+      "correct": 1,
+      "explain": "Yozma manbalarda eftallar: eftaliylar (1), eftallar (2), eftalitlar (3) va xaytallar (4) deb atalgan."
+    },
+    {
+      "q": "Firdavsiyning «Shohnoma» asarida Eftallar haqida qanday ma'lumotlar keltirilgan? 1) Vaxshunvor va Peruz davri voqealari; 2) Eftaliylarning podshosi Katulf nomi; 3) Gatfar ismli podshoh Katulfga o'xshatilgan; 4) Eftaliylar davlatining dastlabki poytaxti Buxoro yaqinidagi Poykent va Varaxsha shaharlari bo'lganligi.",
+      "options": [
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 2, 3",
+        "1, 2, 3, 4"
+      ],
+      "correct": 2,
+      "explain": "«Shohnoma»da Vaxshunvor va Peruz davri voqealari (1), Katulf nomi (2) va Gatfar ismli podshoh (3) haqida ma'lumotlar keltirilgan."
+    },
+    {
+      "q": "Eftallar davlatiga O'rta Osiyodan tashqari qaysi hududlar ham kirgan? 1) Sharqiy Turkiston; 2) Afg'oniston; 3) Shimoliy Hindiston; 4) Hozirgi Pokiston.",
+      "options": [
+        "1, 2, 3, 4",
+        "2, 3, 4",
+        "1, 2, 3",
+        "1, 2, 4"
+      ],
+      "correct": 0,
+      "explain": "Eftallar davlatiga Sharqiy Turkiston, Afg'oniston, Shimoliy Hindiston va hozirgi Pokiston ham kirgan."
+    },
+    {
+      "q": "Ushbu sug'orish tarmoqlarining qaysilar Toshkent vohasi va Janubiy Qozog'iston yerlarining bir qismini suv bilan ta'minlab kelmoqda? 1) Darg'om; 2) Darband; 3) Zog'ariq (Zovariq); 4) Bo'zsuv.",
+      "options": [
+        "1, 2",
+        "1, 4",
+        "2, 3",
+        "3, 4"
+      ],
+      "correct": 3,
+      "explain": "Zog'ariq (3) va Bo'zsuv (4) kanallari Toshkent vohasi va Janubiy Qozog'istonga suv ta'minlaydi."
+    },
+    {
+      "q": "Ilk o'rta asrlar davrining o'ziga xos me'morchilik namunalaridan bo'lgan 1) Zahoki Maron, 2) Shahri Vayron, 3) Fir qal'alari hozirgi qayerlarda joylashgan?",
+      "options": [
+        "1) Naxshab / 2) Xorazm / 3) Buxoro",
+        "1) Xorazm / 2) Buxoro / 3) Naxshab",
+        "1) Naxshab / 2) Buxoro / 3) Xorazm",
+        "1) Buxoro / 2) Naxshab / 3) Xorazm"
+      ],
+      "correct": 2,
+      "explain": "Zahoki Maron – Naxshab (Qarshi), Shahri Vayron – Buxoroda, Fir qal'asi – Xorazmdada joylashgan."
+    },
+    {
+      "q": "Eftallar mamlakatimizga qayerdan kirib kelishgan?",
+      "options": [
+        "Janubdan",
+        "Shimoldan",
+        "Sharqdan",
+        "G'arbdan"
+      ],
+      "correct": 2,
+      "explain": "Eftallar mamlakatimizga sharqdan – Yettisuv tomonda kirib kelishgan."
+    },
+    {
+      "q": "'To'g'ri to'rtburchak shakldagi ushbu shaharning asosi 21 gektar bo'lib, bu yerda mustahkam himoya inshootlari, hukmdor saroyi, mafkuraviy inshootlar, turar joylar qad rostlagan'. Yuqoridagi tarif qaysi shaharga berilgan?",
+      "options": [
+        "Afrosiyob",
+        "Buxoro",
+        "Poykand",
+        "Varaxsha"
+      ],
+      "correct": 1,
+      "explain": "Bu tavsif Buxoro shahriga."
+    },
+    {
+      "q": "V-VI asrlarda orqa tomonida tik turgan kamonchi tasviri tushirilgan kumush tangalar qayerda zarb etilgan?",
+      "options": [
+        "Naxshab (Qarshi) vohasida",
+        "Samarqand Sug'dida",
+        "Xorazmda",
+        "Buxoro Sug'dida"
+      ],
+      "correct": 1,
+      "explain": "Orqa tomonida tik turgan kamonchi tasviri tushirilgan kumush tangalar Samarqand Sug'dida zarb etilgan."
+    },
+    {
+      "q": "«Eftaliylar podshosi rimliklar va boshqa podsholardan qolishmaydigan holda aholiga g'amxo'rlik ko'rsatadi…» Ushbu jumlalar muallifi kim?",
+      "options": [
+        "Vizantiyalik tarixchi Prokopiy Kesariyskiy",
+        "Arab geografi al-Muqaddasiy",
+        "Yunon-rim tarixchisi Arrian",
+        "Buxorolik tarixchi Narshaxiy"
+      ],
+      "correct": 0,
+      "explain": "Bu jumlalar Vizantiyalik tarixchi Prokopiy Kesariyskiyga tegishli."
+    },
+    {
+      "q": "568-569-yillarda Vizantiya imperatori huzurida bo'lgan … elchisi imperatorning: «Eftaliylar shaharlarda yashaydilarmi yoki qishloqlardami?» – degan savoliga javob bergan?",
+      "options": [
+        "turk",
+        "eron",
+        "sug'd",
+        "xitoy"
+      ],
+      "correct": 0,
+      "explain": "568-569-yillarda Vizantiya imperatori huzurida turk elchisi bo'lgan."
+    },
+    {
+      "q": "Arab manbalarida «Madina at-tujjor» – Savdogarlar shahri deb atalgan shahar qaysi?",
+      "options": [
+        "Afrosiyob",
+        "Poykand",
+        "Varaxsha",
+        "Buxoro"
+      ],
+      "correct": 1,
+      "explain": "Arab manbalarida Poykand «Madina at-tujjor» – Savdogarlar shahri deb atalgan."
+    },
+    {
+      "q": "568-569-yillarda qaysi mamlakat hukmdori huzurida bo'lgan turk elchisi «Eftaliylar shaharlarda yashaydilarmi?» degan savolga javob bergan?",
+      "options": [
+        "Guptalar imperatori",
+        "Xitoy imperatori",
+        "Rim imperatori",
+        "Vizantiya imperatori"
+      ],
+      "correct": 3,
+      "explain": "Turk elchisi Vizantiya imperatori huzurida bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda qaysi davrdan boshlab Buxoro Turonning yirik madaniy va iqtisodiy markazlaridan biri bo'lgan?",
+      "options": [
+        "III asrdan",
+        "V asrdan",
+        "VI asrdan",
+        "IV asrdan"
+      ],
+      "correct": 3,
+      "explain": "IV asrdan boshlab Buxoro Turonning yirik madaniy va iqtisodiy markazlaridan biriga aylangan."
+    },
+    {
+      "q": "Tashqi savdo bojidan manfaatdor bo'lgan eftaliylar qanday yo'l tutganlar?",
+      "options": [
+        "Soliqlar va bojlarni kamaytirganlar",
+        "Elchilik aloqalarini kengaytirganlar",
+        "Ipak yo'lini o'z nazoratlari ostida tutib turishga harakat qilganlar",
+        "Keng istilochilik yurishlarini olib borganlar"
+      ],
+      "correct": 2,
+      "explain": "Tashqi savdo bojidan manfaatdor bo'lgan eftaliylar Ipak yo'lini o'z nazoratlari ostida tutib turishga harakat qilganlar."
+    }
+  ]
+},
   ]
 }
+
     
