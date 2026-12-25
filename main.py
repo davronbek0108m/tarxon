@@ -2,6 +2,7 @@ import os
 import json
 import asyncio
 from urllib.parse import urlencode, quote
+import aiohttp
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
@@ -17,16 +18,10 @@ WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN Environment Variable belgilanmagan.")
 
-# --- PDF GUIDES MAPPING ---
-# GitHub raw havolalari asosi. guides papkangizdagi PDF fayllar shu manzilda bo'ladi.
 GUIDES_BASE_URL = "https://raw.githubusercontent.com/davronbek0108m/tarxon/main/guides"
 
-# guides papkasidagi PDF fayllar ro'yxati (aniq fayl nomi bilan).
-# Agar yangi PDF qo'shsangiz, faylning to'liq nomini shu yerga qo'shing.
 guidePdfs = {
     "6-Qadimgi dunyo tarixi 2022": "6-Qadimgi dunyo tarixi-2022.pdf",
-    # "7-Jahon tarixi 2022": "7-Jahon tarixi 2022.pdf",
-    # qolgan PDF fayllarni shu tarzda qo'shing
 }
 
 HTML_PAGE = r'''
@@ -70,6 +65,15 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
  <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div><div class="recommended-scroll"><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">📜</div></div><div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">🏯</div></div></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
+<div id="page-pdf" class="page">
+  <div class="test-topbar">
+    <button class="back-btn" onclick="closePdf()">← Orqaga</button>
+    <span id="pdf-title" style="font-size:13px;color:var(--text-gray)"></span>
+  </div>
+  <div style="height:75vh;border-radius:14px;overflow:hidden;background:#131A2A;border:1px solid #1B2338">
+    <iframe id="pdf-frame" src="" style="width:100%;height:100%;border:none"></iframe>
+  </div>
+</div>
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
 <div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><div class="lock-icon">🔒</div><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta">0 savol · Vaqtsiz</div><div class="info-box">🔓 Bu test barcha foydalanuvchilar uchun ochiq.</div><div class="warn-box" id="intro-warn" style="display:none">Qayta urinishlar mashq uchun.</div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
@@ -125,7 +129,6 @@ for (var pi = 0; pi < pills.length; pi++) {
 var folderNames = ["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
 
 var guidePdfs = ''' + json.dumps(guidePdfs, ensure_ascii=False) + r''';
-var guidesBaseUrl = "''' + GUIDES_BASE_URL + r'''";
 
 function renderFolders(id, data, isTest) {
   var grid = document.getElementById(id);
@@ -148,21 +151,30 @@ function renderFolders(id, data, isTest) {
           openBook(item.name);
         } else {
           var pdfFile = guidePdfs[item.name];
-          if (pdfFile) {
-            var fullUrl = guidesBaseUrl + '/' + encodeURIComponent(pdfFile);
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
-              window.Telegram.WebApp.openLink(fullUrl);
-            } else {
-              window.open(fullUrl, '_blank');
-            }
-          } else {
+          if (!pdfFile) {
             alert(item.name + ' qo‘llanmasi uchun PDF hali biriktirilmagan');
+            return;
           }
+          var fullUrl = window.location.origin + '/pdf/' + encodeURIComponent(pdfFile);
+          openPdfInApp(item.name, fullUrl);
         }
       };
       grid.appendChild(div);
     })(data[i]);
   }
+}
+
+function openPdfInApp(title, url) {
+  document.getElementById('pdf-title').innerText = title;
+  var frame = document.getElementById('pdf-frame');
+  frame.src = url;
+  switchPage('pdf');
+}
+
+function closePdf() {
+  var frame = document.getElementById('pdf-frame');
+  frame.src = '';
+  switchPage('guides');
 }
 
 var guidesData = folderNames.map(function(n) { return { name: n, icon: '📜' }; });
@@ -409,10 +421,28 @@ async def handle_page(request: web.Request) -> web.Response:
 async def handle_health(request: web.Request) -> web.Response:
     return web.Response(text="OK", content_type="text/plain")
 
+async def handle_pdf(request: web.Request) -> web.Response:
+    filename = request.match_info['filename']
+    url = f"{GUIDES_BASE_URL}/{quote(filename)}"
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as resp:
+            if resp.status != 200:
+                return web.Response(status=404, text="PDF topilmadi")
+            data = await resp.read()
+    return web.Response(
+        body=data,
+        content_type="application/pdf",
+        headers={
+            "Content-Disposition": f'inline; filename="{filename}"',
+            "Access-Control-Allow-Origin": "*",
+        },
+    )
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
     app.router.add_get("/health", handle_health)
+    app.router.add_get("/pdf/{filename}", handle_pdf)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
