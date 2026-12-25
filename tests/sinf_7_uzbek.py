@@ -1135,7 +1135,6 @@ SINF_7_UZBEK = {
         "correct": 2,
         "explain": "Tashqi savdo bojidan manfaatdor bo'lgan eftaliylar Ipak yo'lini o'z nazoratlari ostida tutib turishga harakat qilganlar."
       }
-    ]
   },
   {
     "title": "8-9-m. TURK XOQONLIGI",
