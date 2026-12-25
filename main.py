@@ -1,7 +1,7 @@
 import os
 import json
 import asyncio
-from urllib.parse import urlencode, quote, parse_qs
+from urllib.parse import urlencode, quote
 import aiohttp
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
@@ -24,27 +24,42 @@ guidePdfs = {
     "6-Qadimgi dunyo tarixi 2022": "6-Qadimgi dunyo tarixi-2022.pdf",
 }
 
-# ===== SERVERDA BET RAQAMINI SAQLASH =====
 LAST_PAGES_FILE = "last_pages.json"
 last_pages = {}
 
-def load_last_pages():
-    global last_pages
+LAST_BOOKS_FILE = "last_books.json"
+last_books = {}
+
+def load_state():
+    global last_pages, last_books
     try:
         if os.path.exists(LAST_PAGES_FILE):
             with open(LAST_PAGES_FILE, "r", encoding="utf-8") as f:
                 last_pages = json.load(f)
     except Exception:
         last_pages = {}
+    try:
+        if os.path.exists(LAST_BOOKS_FILE):
+            with open(LAST_BOOKS_FILE, "r", encoding="utf-8") as f:
+                last_books = json.load(f)
+    except Exception:
+        last_books = {}
 
-def save_last_pages():
+def save_pages():
     try:
         with open(LAST_PAGES_FILE, "w", encoding="utf-8") as f:
             json.dump(last_pages, f, ensure_ascii=False)
     except Exception:
         pass
 
-load_last_pages()
+def save_books():
+    try:
+        with open(LAST_BOOKS_FILE, "w", encoding="utf-8") as f:
+            json.dump(last_books, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+load_state()
 
 HTML_PAGE = r'''
 <!DOCTYPE html>
@@ -186,7 +201,6 @@ body.pdf-night #pdf-topbar{
 <div id="page-profile" class="page"><div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p></div><div class="stats-grid"><div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div><div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div><div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div></div><div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div><div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam</h4><p>Savollaringizga javob oling</p></div></div></div>
 <div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
 <script>
-// ===== MATN NUSXALASH VA ULASHISHNI BLOKLASH =====
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
 document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
 document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
@@ -196,6 +210,8 @@ document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
 document.addEventListener('dblclick', function(e) { e.preventDefault(); });
 
 var pdfIsOpen = false;
+var testIsOpen = false;
+var activeTestBook = null;
 
 function showPage(pg, el) {
   var pages = document.querySelectorAll('.page');
@@ -211,9 +227,7 @@ function showPage(pg, el) {
     document.body.classList.remove('pdf-fullscreen');
     document.body.classList.remove('pdf-landscape');
     var pdfPage = document.getElementById('page-pdf');
-    if (pdfPage && pdfPage.classList.contains('active')) {
-      pdfIsOpen = true;
-    }
+    if (pdfPage && pdfPage.classList.contains('active')) pdfIsOpen = true;
   }
 
   if (pg === 'guides' && pdfIsOpen && currentPdfUrl) {
@@ -226,8 +240,27 @@ function showPage(pg, el) {
       for (var j2 = 0; j2 < navs2.length; j2++) navs2[j2].classList.remove('active');
       if (navs2[1]) navs2[1].classList.add('active');
       window.scrollTo(0, 0);
+      return;
     } else {
       pdfIsOpen = false;
+    }
+  }
+
+  // TESTLAR BO'LIMI: agar avval papka ochilgan bo'lsa, avtomatik o'sha papkaga qaytamiz
+  if (pg === 'tests') {
+    if (activeTestBook && testIsOpen) {
+      // papka allaqachon tanlangan — to'g'ridan-to'g'ri topics sahifasiga o'tamiz
+      var topicsPage = document.getElementById('page-topics');
+      if (topicsPage) {
+        var pages3 = document.querySelectorAll('.page');
+        for (var i3 = 0; i3 < pages3.length; i3++) pages3[i3].classList.remove('active');
+        topicsPage.classList.add('active');
+        var navs3 = document.querySelectorAll('.nav-item');
+        for (var j3 = 0; j3 < navs3.length; j3++) navs3[j3].classList.remove('active');
+        if (navs3[2]) navs3[2].classList.add('active');
+        window.scrollTo(0, 0);
+        return;
+      }
     }
   }
 }
@@ -307,10 +340,7 @@ var currentZoom = 1;
 var currentVisiblePage = 0;
 var pageObserver = null;
 
-// ===== SERVER BILAN BET RAQAMINI SAQLASH =====
-function getPdfPageKey(url) {
-  return 'tarxon_lastpage_' + url;
-}
+function getPdfPageKey(url) { return 'tarxon_lastpage_' + url; }
 
 function saveLastPageToServer(url, idx) {
   try {
@@ -318,21 +348,13 @@ function saveLastPageToServer(url, idx) {
     if (navigator.sendBeacon) {
       navigator.sendBeacon('/save-page', new Blob([payload], { type: 'application/json' }));
     } else {
-      fetch('/save-page', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload
-      }).catch(function(){});
+      fetch('/save-page', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }).catch(function(){});
     }
   } catch(e) {}
 }
-
 function saveLastPageLocal(url, idx) {
-  try {
-    localStorage.setItem('tarxon_lastpage_' + url, String(idx));
-  } catch(e) {}
+  try { localStorage.setItem('tarxon_lastpage_' + url, String(idx)); } catch(e) {}
 }
-
 function saveLastPage(idx) {
   currentVisiblePage = idx;
   if (currentPdfUrl) {
@@ -340,19 +362,12 @@ function saveLastPage(idx) {
     saveLastPageToServer(currentPdfUrl, idx);
   }
 }
-
 function restoreLastPageFromServer(callback) {
   if (!currentPdfUrl) { callback(0); return; }
   try {
     fetch('/get-page?user_id=' + encodeURIComponent(ui) + '&url=' + encodeURIComponent(currentPdfUrl))
       .then(function(r) { return r.json(); })
-      .then(function(data) {
-        if (data && typeof data.page === 'number') {
-          callback(data.page);
-        } else {
-          callback(0);
-        }
-      })
+      .then(function(data) { callback(data && typeof data.page === 'number' ? data.page : 0); })
       .catch(function() { callback(0); });
   } catch(e) { callback(0); }
 }
@@ -363,36 +378,19 @@ function setupPageObserver() {
   if (!container || !wrap) return;
   var canvases = wrap.querySelectorAll('.pdf-canvas-el');
   if (!canvases.length) return;
-
-  if (pageObserver) {
-    try { pageObserver.disconnect(); } catch(e) {}
-    pageObserver = null;
-  }
-
-  var options = {
-    root: container,
-    rootMargin: '0px',
-    threshold: [0, 0.1, 0.5, 0.9, 1.0]
-  };
-
+  if (pageObserver) { try { pageObserver.disconnect(); } catch(e) {} pageObserver = null; }
   pageObserver = new IntersectionObserver(function(entries) {
-    var best = null;
-    var bestRatio = -1;
+    var best = null, bestRatio = -1;
     for (var i = 0; i < entries.length; i++) {
-      var entry = entries[i];
-      if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-        bestRatio = entry.intersectionRatio;
-        best = entry.target;
+      if (entries[i].isIntersecting && entries[i].intersectionRatio > bestRatio) {
+        bestRatio = entries[i].intersectionRatio; best = entries[i].target;
       }
     }
     if (best) {
       var idx = parseInt(best.getAttribute('data-page-index'), 10);
-      if (!isNaN(idx)) {
-        saveLastPage(idx);
-      }
+      if (!isNaN(idx)) saveLastPage(idx);
     }
-  }, options);
-
+  }, { root: container, rootMargin: '0px', threshold: [0, 0.1, 0.5, 0.9, 1.0] });
   for (var i = 0; i < canvases.length; i++) {
     canvases[i].setAttribute('data-page-index', i);
     pageObserver.observe(canvases[i]);
@@ -409,31 +407,16 @@ function scrollToPageIndex(pageIdx) {
   if (pageIdx < 0) pageIdx = 0;
   var target = canvases[pageIdx];
   if (!target) return;
-
-  try {
-    target.scrollIntoView({ block: 'start', behavior: 'auto' });
-  } catch(e) {}
-
-  setTimeout(function() {
-    try { container.scrollTop = target.offsetTop; } catch(e) {}
-  }, 50);
-  setTimeout(function() {
-    try { container.scrollTop = target.offsetTop; } catch(e) {}
-  }, 300);
-  setTimeout(function() {
-    try { container.scrollTop = target.offsetTop; } catch(e) {}
-  }, 800);
+  try { target.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch(e) {}
+  setTimeout(function() { try { container.scrollTop = target.offsetTop; } catch(e) {} }, 50);
+  setTimeout(function() { try { container.scrollTop = target.offsetTop; } catch(e) {} }, 300);
+  setTimeout(function() { try { container.scrollTop = target.offsetTop; } catch(e) {} }, 800);
 }
 
-// ===== KUNDUZGI / TUNGI REJIM =====
 function setPdfMode(mode) {
-  if (mode === 'night') {
-    document.body.classList.add('pdf-night');
-  } else {
-    document.body.classList.remove('pdf-night');
-  }
-  var bd = document.getElementById('btn-day');
-  var bn = document.getElementById('btn-night');
+  if (mode === 'night') document.body.classList.add('pdf-night');
+  else document.body.classList.remove('pdf-night');
+  var bd = document.getElementById('btn-day'), bn = document.getElementById('btn-night');
   if (bd) bd.classList.toggle('active', mode !== 'night');
   if (bn) bn.classList.toggle('active', mode === 'night');
   try { localStorage.setItem('tarxon_pdf_mode', mode); } catch(e) {}
@@ -445,34 +428,24 @@ function loadPdfMode() {
 }
 
 async function openPdfInApp(title, url) {
-  currentPdfUrl = url;
-  currentPdfKey = getPdfPageKey(url);
-  currentZoom = 1;
-  currentVisiblePage = 0;
-  pdfIsOpen = true;
+  currentPdfUrl = url; currentPdfKey = getPdfPageKey(url); currentZoom = 1; currentVisiblePage = 0; pdfIsOpen = true;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   loadPdfMode();
   var container = document.getElementById('pdf-container');
   var wrap = document.getElementById('pdf-pages-wrap');
   if (wrap.querySelector('.pdf-canvas-el') && wrap.getAttribute('data-pdf-url') === url) {
-    restoreLastPageFromServer(function(pageIdx) {
-      if (pageIdx > 0) scrollToPageIndex(pageIdx);
-    });
+    restoreLastPageFromServer(function(pageIdx) { if (pageIdx > 0) scrollToPageIndex(pageIdx); });
     return;
   }
   wrap.setAttribute('data-pdf-url', url);
   wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklanmoqda...</div>';
-  if (!window.pdfjsLib) {
-    wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF.js kutubxonasi yuklanmadi</div>';
-    return;
-  }
+  if (!window.pdfjsLib) { wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF.js kutubxonasi yuklanmadi</div>'; return; }
   try {
     var pdf = await pdfjsLib.getDocument(url).promise;
     wrap.innerHTML = '';
     var containerWidth = container.clientWidth || window.innerWidth;
-    var dpr = window.devicePixelRatio || 1;
-    if (dpr < 2) dpr = 2;
+    var dpr = window.devicePixelRatio || 1; if (dpr < 2) dpr = 2;
     var firstPage = await pdf.getPage(1);
     var baseViewport = firstPage.getViewport({ scale: 1 });
     var cssScale = (containerWidth - 20) / baseViewport.width;
@@ -482,8 +455,7 @@ async function openPdfInApp(title, url) {
       var viewport = page.getViewport({ scale: renderScale });
       var canvas = document.createElement('canvas');
       canvas.className = 'pdf-canvas-el';
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
+      canvas.width = viewport.width; canvas.height = viewport.height;
       canvas.style.width = (viewport.width / dpr) + 'px';
       canvas.style.height = (viewport.height / dpr) + 'px';
       canvas.setAttribute('data-base-width', viewport.width / dpr);
@@ -492,16 +464,9 @@ async function openPdfInApp(title, url) {
       var context = canvas.getContext('2d');
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
-    setupZoom();
-    setupPageObserver();
-    restoreLastPageFromServer(function(pageIdx) {
-      if (pageIdx > 0) {
-        scrollToPageIndex(pageIdx);
-      }
-    });
-  } catch (e) {
-    wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
-  }
+    setupZoom(); setupPageObserver();
+    restoreLastPageFromServer(function(pageIdx) { if (pageIdx > 0) scrollToPageIndex(pageIdx); });
+  } catch (e) { wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>'; }
 }
 
 function setupZoom() {
@@ -509,19 +474,12 @@ function setupZoom() {
   var wrap = document.getElementById('pdf-pages-wrap');
   var canvases = wrap.querySelectorAll('.pdf-canvas-el');
   var zoomInfo = document.getElementById('zoom-info');
-  var initialDistance = 0;
-  var initialZoom = 1;
-  var isPinching = false;
-  var touchStartX = 0;
-  var touchStartY = 0;
-  var touchMoved = false;
-
+  var initialDistance = 0, initialZoom = 1, isPinching = false;
+  var touchStartX = 0, touchStartY = 0, touchMoved = false;
   function getDistance(t1, t2) {
-    var dx = t1.clientX - t2.clientX;
-    var dy = t1.clientY - t2.clientY;
+    var dx = t1.clientX - t2.clientX, dy = t1.clientY - t2.clientY;
     return Math.sqrt(dx * dx + dy * dy);
   }
-
   function applyZoom(z) {
     currentZoom = Math.max(0.5, Math.min(3, z));
     for (var i = 0; i < canvases.length; i++) {
@@ -534,76 +492,46 @@ function setupZoom() {
     zoomInfo.style.display = 'block';
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
   }
-
   container.addEventListener('touchstart', function(e) {
     if (e.touches.length === 2) {
-      isPinching = true;
-      touchMoved = true;
+      isPinching = true; touchMoved = true;
       initialDistance = getDistance(e.touches[0], e.touches[1]);
-      initialZoom = currentZoom;
-      e.preventDefault();
+      initialZoom = currentZoom; e.preventDefault();
     } else if (e.touches.length === 1) {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchMoved = false;
+      touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; touchMoved = false;
     }
   }, { passive: false });
-
   container.addEventListener('touchmove', function(e) {
     if (e.touches.length === 2 && isPinching) {
       var newDist = getDistance(e.touches[0], e.touches[1]);
-      var factor = newDist / initialDistance;
-      applyZoom(initialZoom * factor);
-      e.preventDefault();
+      applyZoom(initialZoom * (newDist / initialDistance)); e.preventDefault();
     } else if (e.touches.length === 1) {
-      var dx = e.touches[0].clientX - touchStartX;
-      var dy = e.touches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
-        touchMoved = true;
-      }
+      var dx = e.touches[0].clientX - touchStartX, dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) touchMoved = true;
     }
   }, { passive: false });
-
   container.addEventListener('touchend', function(e) {
-    if (isPinching) {
-      if (e.touches.length < 2) isPinching = false;
-      return;
-    }
+    if (isPinching) { if (e.touches.length < 2) isPinching = false; return; }
     if (e.touches.length === 0) {
       if (!touchMoved) {
-        if (e.target.closest && e.target.closest('.pdf-canvas-el')) {
-          togglePdfFullscreen();
-        }
+        if (e.target.closest && e.target.closest('.pdf-canvas-el')) togglePdfFullscreen();
       }
-      setTimeout(function() {
-        zoomInfo.style.display = 'none';
-      }, 1200);
+      setTimeout(function() { zoomInfo.style.display = 'none'; }, 1200);
     }
   }, { passive: true });
 }
 
-function togglePdfFullscreen() {
-  document.body.classList.toggle('pdf-fullscreen');
-}
+function togglePdfFullscreen() { document.body.classList.toggle('pdf-fullscreen'); }
 
 function closePdf() {
   if (currentPdfUrl) {
     saveLastPageToServer(currentPdfUrl, currentVisiblePage);
     saveLastPageLocal(currentPdfUrl, currentVisiblePage);
   }
-  if (pageObserver) {
-    try { pageObserver.disconnect(); } catch(e) {}
-    pageObserver = null;
-  }
+  if (pageObserver) { try { pageObserver.disconnect(); } catch(e) {} pageObserver = null; }
   var wrap = document.getElementById('pdf-pages-wrap');
-  if (wrap) {
-    wrap.innerHTML = '';
-    wrap.removeAttribute('data-pdf-url');
-  }
-  currentPdfUrl = null;
-  currentPdfKey = null;
-  currentZoom = 1;
-  pdfIsOpen = false;
+  if (wrap) { wrap.innerHTML = ''; wrap.removeAttribute('data-pdf-url'); }
+  currentPdfUrl = null; currentPdfKey = null; currentZoom = 1; pdfIsOpen = false;
   document.body.classList.remove('pdf-fullscreen');
   document.body.classList.remove('pdf-landscape');
   switchPage('guides');
@@ -629,8 +557,37 @@ function switchPage(id) {
   window.scrollTo(0, 0);
 }
 
+// ===== TEST PAPKASI HOLATINI SERVERDA SAQLASH =====
+function saveTestBookToServer(bookName) {
+  try {
+    var payload = JSON.stringify({ user_id: ui, book: bookName || '' });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/save-book', new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch('/save-book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }).catch(function(){});
+    }
+  } catch(e) {}
+  try { localStorage.setItem('tarxon_lastbook_' + ui, bookName || ''); } catch(e) {}
+}
+
+function restoreTestBookFromServer(callback) {
+  try {
+    fetch('/get-book?user_id=' + encodeURIComponent(ui))
+      .then(function(r) { return r.json(); })
+      .then(function(data) { callback(data && data.book ? data.book : null); })
+      .catch(function() {
+        try { callback(localStorage.getItem('tarxon_lastbook_' + ui) || null); } catch(e) { callback(null); }
+      });
+  } catch(e) {
+    try { callback(localStorage.getItem('tarxon_lastbook_' + ui) || null); } catch(e) { callback(null); }
+  }
+}
+
 function openBook(bookName) {
   currentBook = bookName;
+  activeTestBook = bookName;
+  testIsOpen = true;
+  saveTestBookToServer(bookName);
   var topics = testBooks[bookName] || [];
   document.getElementById('topics-title').innerText = bookName;
   document.getElementById('topics-count').innerText = topics.length + ' mavzu';
@@ -720,10 +677,7 @@ function nextQuestion() {
   if (currentIndex < qs.length - 1) { currentIndex++; showQuestion(); }
   else finishTest();
 }
-
-function prevQuestion() {
-  if (currentIndex > 0) { currentIndex--; showQuestion(); }
-}
+function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion(); } }
 
 function finishTest() {
   var qs = testBooks[currentBook][currentTopicIndex].questions;
@@ -756,7 +710,7 @@ function finishTest() {
 }
 
 function retryTest() { startTopic(); }
-function goBackToTests() { switchPage('tests'); }
+function goBackToTests() { activeTestBook = null; testIsOpen = false; saveTestBookToServer(''); switchPage('tests'); }
 function goBackToTopics() { switchPage('topics'); }
 function goBackToIntro() { switchPage('test-intro'); }
 function goBackToResult() { switchPage('result'); }
@@ -765,9 +719,7 @@ function openResultsList() {
   var list = attempts[currentBook + '_' + currentTopicIndex] || [];
   var box = document.getElementById('attempts-list');
   box.innerHTML = '';
-  if (!list.length) {
-    box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo‘q</div>';
-  }
+  if (!list.length) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo‘q</div>';
   for (var i = list.length - 1; i >= 0; i--) {
     (function(a, idx) {
       var div = document.createElement('div');
@@ -782,23 +734,15 @@ function openResultsList() {
 }
 
 var reviewAnswers = null;
-
 function openReview() {
   var list = attempts[currentBook + '_' + currentTopicIndex] || [];
   reviewAnswers = list.length ? list[list.length - 1].answers : answers;
-  showReview('wrong');
-  switchPage('review');
+  showReview('wrong'); switchPage('review');
 }
-
-function openReviewAttempt(attempt) {
-  reviewAnswers = attempt.answers;
-  showReview('wrong');
-  switchPage('review');
-}
+function openReviewAttempt(attempt) { reviewAnswers = attempt.answers; showReview('wrong'); switchPage('review'); }
 
 function showReview(filter) {
-  var tw = document.getElementById('tab-wrong');
-  var ta = document.getElementById('tab-all');
+  var tw = document.getElementById('tab-wrong'), ta = document.getElementById('tab-all');
   if (tw) tw.classList.toggle('active', filter === 'wrong');
   if (ta) ta.classList.toggle('active', filter === 'all');
   var qs = testBooks[currentBook][currentTopicIndex].questions;
@@ -819,22 +763,17 @@ function showReview(filter) {
         var row = document.createElement('div');
         row.className = 'review-opt ' + cls;
         var letter = document.createElement('span');
-        letter.className = 'letter';
-        letter.textContent = letters[oi];
+        letter.className = 'letter'; letter.textContent = letters[oi];
         var text = document.createElement('span');
         text.textContent = q.options[oi];
-        row.appendChild(letter);
-        row.appendChild(text);
-        card.appendChild(row);
+        row.appendChild(letter); row.appendChild(text); card.appendChild(row);
       }
       var explain = document.createElement('div');
       explain.className = 'review-explain';
-      var b = document.createElement('b');
-      b.textContent = 'Izoh: ';
+      var b = document.createElement('b'); b.textContent = 'Izoh: ';
       explain.appendChild(b);
       explain.appendChild(document.createTextNode(q.explain || 'Izoh mavjud emas.'));
-      card.appendChild(explain);
-      box.appendChild(card);
+      card.appendChild(explain); box.appendChild(card);
     })(qs[qi], qi);
   }
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
@@ -843,6 +782,14 @@ function showReview(filter) {
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 loadPdfMode();
+
+// Sahifa ochilganda serverdan oxirgi tanlangan test papkasini tekshiramiz
+restoreTestBookFromServer(function(bookName) {
+  if (bookName && testBooks[bookName]) {
+    activeTestBook = bookName;
+    testIsOpen = true;
+  }
+});
 
 window.addEventListener('orientationchange', function() {
   if (currentPdfUrl && document.getElementById('page-pdf').classList.contains('active')) {
@@ -889,9 +836,8 @@ async def handle_save_page(request: web.Request) -> web.Response:
         user_id = str(data.get("user_id", "0"))
         url = data.get("url", "")
         page = int(data.get("page", 0))
-        key = f"{user_id}::{url}"
-        last_pages[key] = page
-        save_last_pages()
+        last_pages[f"{user_id}::{url}"] = page
+        save_pages()
         return web.json_response({"ok": True})
     except Exception as e:
         return web.json_response({"ok": False, "error": str(e)}, status=400)
@@ -900,11 +846,29 @@ async def handle_get_page(request: web.Request) -> web.Response:
     try:
         user_id = request.query.get("user_id", "0")
         url = request.query.get("url", "")
-        key = f"{user_id}::{url}"
-        page = last_pages.get(key, 0)
+        page = last_pages.get(f"{user_id}::{url}", 0)
         return web.json_response({"page": page})
     except Exception as e:
         return web.json_response({"page": 0}, status=400)
+
+async def handle_save_book(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        user_id = str(data.get("user_id", "0"))
+        book = data.get("book", "")
+        last_books[user_id] = book
+        save_books()
+        return web.json_response({"ok": True})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_get_book(request: web.Request) -> web.Response:
+    try:
+        user_id = request.query.get("user_id", "0")
+        book = last_books.get(user_id, "")
+        return web.json_response({"book": book})
+    except Exception as e:
+        return web.json_response({"book": ""}, status=400)
 
 async def start_web_server():
     app = web.Application()
@@ -913,6 +877,8 @@ async def start_web_server():
     app.router.add_get("/pdf/{filename}", handle_pdf)
     app.router.add_post("/save-page", handle_save_page)
     app.router.add_get("/get-page", handle_get_page)
+    app.router.add_post("/save-book", handle_save_book)
+    app.router.add_get("/get-book", handle_get_book)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
