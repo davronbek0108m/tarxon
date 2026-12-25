@@ -60,6 +60,18 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .test-intro{background:var(--bg-card);border-radius:20px;padding:24px;text-align:center}.lock-icon{font-size:26px;margin-bottom:16px}.test-intro h2{font-size:20px;margin-bottom:8px}.meta{color:var(--text-gray);font-size:13px;margin-bottom:16px}.info-box,.warn-box{border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px}.info-box{color:var(--green);background:rgba(34,197,94,.12)}.warn-box{color:var(--gold);background:rgba(229,184,75,.12);margin-bottom:18px}.action-row{display:flex;gap:10px}.btn-outline,.btn-start{flex:1;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}.btn-outline{background:transparent;border:1px solid #2A3448;color:#fff}.btn-start{background:var(--gold);color:#0B0F19;border:none}
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px}.result-circle svg{transform:rotate(-90deg)}.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12}.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round}.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800}.result-title{font-size:22px;margin-bottom:6px;text-align:center}.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center}.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px}.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center}.res-box .num{font-size:22px;font-weight:800}.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px}.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-weight:700;cursor:pointer}
 .attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-tabs{display:flex;gap:10px;margin-bottom:16px}.review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-weight:600}.review-tab.active{background:var(--purple);color:#fff}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
+
+/* PDF FULLSCREEN + LANDSCAPE UCHUN QO'SHIMCHA */
+#page-pdf.active{padding:0;}
+#pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
+#pdf-container{transition:height .25s ease;}
+.bottom-nav{transition:transform .25s ease, opacity .25s ease;}
+body.pdf-fullscreen{padding:0 !important;overflow:hidden;}
+body.pdf-fullscreen .bottom-nav{transform:translateY(120%);opacity:0;pointer-events:none;}
+body.pdf-fullscreen #pdf-topbar{position:absolute;top:0;left:0;right:0;z-index:20;padding:10px 14px;background:rgba(11,15,25,.85);transform:translateY(-120%);opacity:0;pointer-events:none;}
+body.pdf-fullscreen #pdf-container{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh !important;border-radius:0 !important;padding:0 !important;z-index:10;}
+body.pdf-landscape #pdf-container{padding:0 !important;}
+body.pdf-landscape .pdf-canvas-el{max-width:100vw !important;}
 </style>
 </head>
 <body>
@@ -71,15 +83,16 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
  <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div><div class="recommended-scroll"><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">📜</div></div><div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">🏯</div></div></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
+
 <div id="page-pdf" class="page">
-  <div class="test-topbar">
+  <div class="test-topbar" id="pdf-topbar">
     <button class="back-btn" onclick="closePdf()">← Orqaga</button>
     <span id="pdf-title" style="font-size:13px;color:var(--text-gray)"></span>
   </div>
   <div id="pdf-container" style="height:75vh;overflow-y:auto;background:#131A2A;border-radius:14px;padding:10px">
-    <canvas id="pdf-canvas"></canvas>
   </div>
 </div>
+
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
 <div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><div class="lock-icon">🔒</div><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta">0 savol · Vaqtsiz</div><div class="info-box">🔓 Bu test barcha foydalanuvchilar uchun ochiq.</div><div class="warn-box" id="intro-warn" style="display:none">Qayta urinishlar mashq uchun.</div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
@@ -99,6 +112,10 @@ function showPage(pg, el) {
   for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
   if (el) el.classList.add('active');
   window.scrollTo(0, 0);
+  if (pg !== 'pdf') {
+    document.body.classList.remove('pdf-fullscreen');
+    document.body.classList.remove('pdf-landscape');
+  }
 }
 try {
   if (window.Telegram && window.Telegram.WebApp) {
@@ -170,7 +187,10 @@ function renderFolders(id, data, isTest) {
   }
 }
 
+var currentPdfUrl = null;
+
 async function openPdfInApp(title, url) {
+  currentPdfUrl = url;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   var container = document.getElementById('pdf-container');
@@ -182,10 +202,13 @@ async function openPdfInApp(title, url) {
   try {
     var pdf = await pdfjsLib.getDocument(url).promise;
     container.innerHTML = '';
+    var isLandscape = window.innerWidth > window.innerHeight;
+    var scale = isLandscape ? (window.innerWidth / 600) : 1.5;
     for (var pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
       var page = await pdf.getPage(pageNum);
-      var viewport = page.getViewport({ scale: 1.5 });
+      var viewport = page.getViewport({ scale: scale });
       var canvas = document.createElement('canvas');
+      canvas.className = 'pdf-canvas-el';
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       canvas.style.display = 'block';
@@ -196,14 +219,26 @@ async function openPdfInApp(title, url) {
       var context = canvas.getContext('2d');
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
+    // Ekranga bosganda panelni yashirish/ko'rsatish
+    container.onclick = function(e) {
+      e.stopPropagation();
+      togglePdfFullscreen();
+    };
   } catch (e) {
     container.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
 }
 
+function togglePdfFullscreen() {
+  document.body.classList.toggle('pdf-fullscreen');
+}
+
 function closePdf() {
   var container = document.getElementById('pdf-container');
   if (container) container.innerHTML = '';
+  currentPdfUrl = null;
+  document.body.classList.remove('pdf-fullscreen');
+  document.body.classList.remove('pdf-landscape');
   switchPage('guides');
 }
 
@@ -440,6 +475,19 @@ function showReview(filter) {
 
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
+
+// Ekran orientatsiyasi o'zgarganda PDF ni qayta render qilish
+window.addEventListener('orientationchange', function() {
+  if (currentPdfUrl && document.getElementById('page-pdf').classList.contains('active')) {
+    var title = document.getElementById('pdf-title').innerText;
+    openPdfInApp(title, currentPdfUrl);
+  }
+});
+window.addEventListener('resize', function() {
+  var isLandscape = window.innerWidth > window.innerHeight;
+  if (isLandscape) document.body.classList.add('pdf-landscape');
+  else document.body.classList.remove('pdf-landscape');
+});
 </script>
 </body>
 </html>
