@@ -64,7 +64,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 /* PDF FULLSCREEN + LANDSCAPE + ZOOM UCHUN */
 #page-pdf.active{padding:0;}
 #pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
-#pdf-container{transition:height .25s ease; position:relative; touch-action:none; -webkit-user-select:none; user-select:none;}
+#pdf-container{transition:height .25s ease; position:relative; touch-action:pan-y; -webkit-overflow-scrolling:touch; overflow-y:auto;}
 .bottom-nav{transition:transform .25s ease, opacity .25s ease;}
 body.pdf-fullscreen{padding:0 !important;overflow:hidden;}
 body.pdf-fullscreen .bottom-nav{transform:translateY(120%);opacity:0;pointer-events:none;}
@@ -234,7 +234,7 @@ function setupZoom() {
   var initialDistance = 0;
   var initialZoom = 1;
   var isPinching = false;
-  var lastTap = 0;
+  var lastTouchEnd = 0;
 
   function getDistance(t1, t2) {
     var dx = t1.clientX - t2.clientX;
@@ -252,49 +252,41 @@ function setupZoom() {
     zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
   }
 
-  container.ontouchstart = function(e) {
+  container.addEventListener('touchstart', function(e) {
     if (e.touches.length === 2) {
       isPinching = true;
       initialDistance = getDistance(e.touches[0], e.touches[1]);
       initialZoom = currentZoom;
       e.preventDefault();
-    } else if (e.touches.length === 1) {
-      var now = Date.now();
-      if (now - lastTap < 300) {
-        // Ikki marta bosish -> zoomni tiklash / kattalashtirish
-        if (currentZoom > 1) applyZoom(1);
-        else applyZoom(1.8);
-        lastTap = 0;
-      } else {
-        lastTap = now;
-      }
     }
-  };
+  }, { passive: false });
 
-  container.ontouchmove = function(e) {
+  container.addEventListener('touchmove', function(e) {
     if (e.touches.length === 2 && isPinching) {
       var newDist = getDistance(e.touches[0], e.touches[1]);
       var factor = newDist / initialDistance;
       applyZoom(initialZoom * factor);
       e.preventDefault();
     }
-  };
+  }, { passive: false });
 
-  container.ontouchend = function(e) {
+  container.addEventListener('touchend', function(e) {
     if (e.touches.length < 2) isPinching = false;
     if (e.touches.length === 0) {
+      lastTouchEnd = Date.now();
       setTimeout(function() {
         zoomInfo.style.display = 'none';
       }, 1200);
     }
-  };
+  }, { passive: true });
 
-  // Ekranga 1 marta bosish (canvas ustiga) -> fullscreen toggle
-  container.onclick = function(e) {
+  // Ekranga 1 marta bosish -> fullscreen toggle
+  container.addEventListener('click', function(e) {
+    if (Date.now() - lastTouchEnd < 300) return;
     if (e.target.closest && e.target.closest('.pdf-canvas-el')) {
       togglePdfFullscreen();
     }
-  };
+  });
 }
 
 function togglePdfFullscreen() {
