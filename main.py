@@ -22,6 +22,16 @@ GUIDES_BASE_URL = "https://raw.githubusercontent.com/davronbek0108m/tarxon/main/
 
 guidePdfs = {
     "6-Qadimgi dunyo tarixi 2022": "6-Qadimgi dunyo tarixi-2022.pdf",
+    "7-Jahon tarixi 2022": "7-Jahon tarixi-2022.pdf",
+    "7-O'zbekiston tarixi 2022": "7-O'zbekiston tarixi-2022.pdf",
+    "8-Jahon tarixi 2024": "8-Jahon tarixi-2024.pdf",
+    "8-O'zbekiston tarixi 2023": "8-O'zbekiston tarixi-2023.pdf",
+    "9-Jahon tarixi 2024": "9-Jahon tarixi-2024.pdf",
+    "9-O'zbekiston tarixi 2024": "9-O'zbekiston tarixi-2024.pdf",
+    "10-Jahon tarixi 2022": "10-Jahon tarixi-2022.pdf",
+    "10-O'zbekiston tarixi 2022": "10-O'zbekiston tarixi-2022.pdf",
+    "11-Jahon tarixi 2025": "11-Jahon tarixi-2025.pdf",
+    "11-O'zbekiston tarixi 2025": "11-O'zbekiston tarixi-2025.pdf",
 }
 
 LAST_PAGES_FILE = "last_pages.json"
@@ -246,10 +256,8 @@ function showPage(pg, el) {
     }
   }
 
-  // TESTLAR BO'LIMI: agar avval papka ochilgan bo'lsa, avtomatik o'sha papkaga qaytamiz
   if (pg === 'tests') {
     if (activeTestBook && testIsOpen) {
-      // papka allaqachon tanlangan — to'g'ridan-to'g'ri topics sahifasiga o'tamiz
       var topicsPage = document.getElementById('page-topics');
       if (topicsPage) {
         var pages3 = document.querySelectorAll('.page');
@@ -557,7 +565,6 @@ function switchPage(id) {
   window.scrollTo(0, 0);
 }
 
-// ===== TEST PAPKASI HOLATINI SERVERDA SAQLASH =====
 function saveTestBookToServer(bookName) {
   try {
     var payload = JSON.stringify({ user_id: ui, book: bookName || '' });
@@ -783,7 +790,6 @@ renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 loadPdfMode();
 
-// Sahifa ochilganda serverdan oxirgi tanlangan test papkasini tekshiramiz
 restoreTestBookFromServer(function(bookName) {
   if (bookName && testBooks[bookName]) {
     activeTestBook = bookName;
