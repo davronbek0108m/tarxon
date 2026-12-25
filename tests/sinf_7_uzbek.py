@@ -2204,9 +2204,1112 @@ SINF_7_UZBEK = {
     }
   ]
 },
+    {
+  "title": "14–15-m. TURON XALQLARINING HARBIY SAN‘ATI",
+  "questions": [
+    {
+      "q": "«Turon» yoki «Turkiston» deyilganda qaysi hududdagi turkiylar mamlakati tushuniladi?",
+      "options": [
+        "Amudaryo va Sirdaryodan janubda, to Sharqdagi Buyuk Xitoy devorigacha hududlar",
+        "Amudaryo va Zarafshondan shimolda, to Sharqdagi Buyuk Xitoy devorigacha hududlar",
+        "Amudaryo va Sirdaryodan shimolda, to Sharqdagi Buyuk Xitoy devorigacha hududlar",
+        "Amudaryo va Sirdaryodan shimolda, to Sharqdagi Gobi cho'ligacha hududlar"
+      ],
+      "correct": 2,
+      "explain": "«Turon» yoki «Turkiston» – Amudaryo va Sirdaryodan shimolda, Buyuk Xitoy devorigacha bo'lgan hududdagi turkiylar mamlakati."
+    },
+    {
+      "q": "Turon jangchilari dubulg'asi nimadan yasalgan edi?",
+      "options": [
+        "Temirdan",
+        "Misdan",
+        "Qo'rg'oshindan",
+        "Bronzadan"
+      ],
+      "correct": 0,
+      "explain": "Turon jangchilarining dubulg'asi temirdan yasalgan edi."
+    },
+    {
+      "q": "«Bu yer (Movarounnahr) ahlining e’tiqodicha, Jayhun orqasidan Sharqqa qarab cho‘zilgan yerlar Turon, G‘arbga tomon cho‘zilgan yerlar esa Eron deb ataladi. Kaykovus va Afrosiyob bu mamalakatlarni o‘zaro taqsim qilganlarida Turon Afrosiyobga, Eron esa Kaykabod o‘g‘li Kaykovusga tekkan». Ushbu jumlalar muallifi kim?",
+      "options": [
+        "Johiz",
+        "Ibn Arabshoh",
+        "Ibn Xaldun",
+        "Ishtaxriy"
+      ],
+      "correct": 1,
+      "explain": "Bu jumlalar arab geografi Ibn Arabshohga tegishli."
+    },
+    {
+      "q": "Tarixchilar fikricha, turlar (turklar) qaysi xalqlarning tarmog'i hisoblangan?",
+      "options": [
+        "Oriy",
+        "Hind-yevropa",
+        "Axey",
+        "Hindi-xitoy"
+      ],
+      "correct": 0,
+      "explain": "Tarixchilar fikricha, turlar (turklar) oriy xalqlarning bir tarmog'i hisoblangan."
+    },
+    {
+      "q": "Turk xoqonligi qo'shinida har bir tuman o'zining tug'i ya'ni … ga ega bo'lgan.",
+      "options": [
+        "nishoni",
+        "maxsus kiyimi",
+        "shiori",
+        "bayrog'i"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi qo'shinida har bir tuman o'zining tug'i – ya'ni maxsus nishoniga ega bo'lgan."
+    },
+    {
+      "q": "Turk xoqonligi davrida yirik dehqonlarning qaysi hududdan topilgan uy-qo'rg'onlari burjli mudofaa devorlari va kamondan o'q otishga mo'ljallangan shinaklariga ega bo'lgan?",
+      "options": [
+        "Chag'oniyon, Xorazm va Sug'ddan",
+        "Xorazm, Sug'd va Toxaristondan",
+        "Toxariston, Xorazm va Farg'onadan",
+        "Choch, Toxariston, va Xorazmdan"
+      ],
+      "correct": 1,
+      "explain": "Xorazm, Sug'd va Toxaristondan topilgan uy-qo'rg'onlari burjli mudofaa devorlari va shinaklarga ega bo'lgan."
+    },
+    {
+      "q": "Turonliklar nimani uzun nayzaga bo'ri yoki boshqa biror hayvonning tilla suvi yuritilgan boshi va otning yoli bilan birga o'rnatishgan?",
+      "options": [
+        "Bo'linma bayrog'ini",
+        "Hukmdor tamg'asini",
+        "Tuman tug'ini",
+        "Qabila ramzini"
+      ],
+      "correct": 2,
+      "explain": "Turonliklar tuman tug'ini uzun nayzaga bo'ri boshi va ot yoli bilan birga o'rnatishgan."
+    },
+    {
+      "q": "Turkiy jangchilar qanday harbiy taktika usulidan keng foydalanishgan?",
+      "options": [
+        "Aylana usulini qo'llashgan",
+        "Dushmanning asosiy kuchlarini ikki yoki bir necha qismlarga ajratib yakson qilish",
+        "Otliq askar hujumi bilan dushman saflarini yorib o'tish",
+        "Yolg'ondan chekinish"
+      ],
+      "correct": 3,
+      "explain": "Turkiy jangchilar yolg'ondan chekinish taktikasidan keng foydalanishgan – dushmanni o'zi qulay joyga tortilib, so'ng hujum qilishgan."
+    },
+    {
+      "q": "Eftaliylar jangda asosan nimalardan foydalanishgan?",
+      "options": [
+        "Kamon",
+        "Gurzi",
+        "Xanjar",
+        "Bolta"
+      ],
+      "correct": 1,
+      "explain": "Eftaliylar jangda asosan gurzidan foydalanishgan."
+    },
+    {
+      "q": "Turk xoqonligi lashkarining asosini qaysi turdagi qo'shin tashkil qilgan?",
+      "options": [
+        "Otliq qo'shin",
+        "Yengil qurollangan piyoda askarlar qo'shini",
+        "Kamonchilar qo'shini",
+        "Og'ir qurollangan piyoda askarlar qo'shini"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi lashkarining asosini otliq qo'shin tashkil qilgan."
+    },
+    {
+      "q": "Turk xoqonligi davrida qaysi mustaqil hokimliklar o'z harbiy qo'shiniga ega edilar? 1) Ustrushona; 2) Sug'diyona; 3) Marg'iyona; 4) Toxariston; 5) Farg'ona; 6) Xorazm; 7) Choch.",
+      "options": [
+        "1, 2, 3, 5, 7",
+        "2, 3, 4, 5, 6, 7",
+        "1, 2, 3, 5, 6, 7",
+        "2, 4, 5, 6, 7"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligi davrida Sug'diyona, Toxariston, Farg'ona, Xorazm va Choch o'z harbiy qo'shiniga ega bo'lgan."
+    },
+    {
+      "q": "«Turon» atamasi dastlab qaysi manbada tilga olingan?",
+      "options": [
+        "«Avesto» kitobida",
+        "Arab tarixchilari manbalarida",
+        "Bilga xoqon bitigida",
+        "O'rxun-Yenisey manbalarida"
+      ],
+      "correct": 0,
+      "explain": "«Turon» atamasi dastlab zardushtiylik dinining muqaddas kitobida – «Avesto»da tilga olingan."
+    },
+    {
+      "q": "Turkiy suvoriylar tomonidan nimaning kashf etilishi otliq askarlarga ot ustida mustahkam o'tira olish va og'ir aslahalar bilan qurollanish imkonini bergan?",
+      "options": [
+        "Bargustivon",
+        "Uzangi",
+        "Egar",
+        "Bo'yinturuq"
+      ],
+      "correct": 1,
+      "explain": "Uzangining kashf etilishi otliq askarlarga ot ustida mustahkam o'tira olish va og'ir aslahalar bilan qurollanish imkonini bergan."
+    },
+    {
+      "q": "«Sosoniy-forslar barcha xalqlardan davlatni boshqarish sohasida, xitoyliklar – hunarmandchilikda, yunonlar – ilm-fanda, turklar – harbiy ishda ustundirlar». Ushbu fikrlar muallifi kim?",
+      "options": [
+        "Ibn Xaldun",
+        "Ibn Arabshoh",
+        "Narshaxiy",
+        "Johiz"
+      ],
+      "correct": 3,
+      "explain": "Bu fikrlar arab allomasi Johizning «Manoqib al-atrok» asaridan olingan."
+    },
+    {
+      "q": "«Dudama» nima?",
+      "options": [
+        "Chopuvchi qurolning turi",
+        "Ot bilan jang qilish uslubining turi",
+        "Jangovor sovutning turi",
+        "Uzoqqa otuvchi kamonning turi"
+      ],
+      "correct": 0,
+      "explain": "«Dudama» – ikki tomonlama o'tkir tig'li chopuvchi qurolning turi."
+    },
+    {
+      "q": "«Palash» nima?",
+      "options": [
+        "Uzun va og'ir qilich",
+        "Uzun va og'ir nayza",
+        "Uzun va og'ir gurzi",
+        "Uzun va og'ir bolta"
+      ],
+      "correct": 0,
+      "explain": "«Palash» – uzun va og'ir qilich turi, turkiy jangchilar qurollaridan biri."
+    },
+    {
+      "q": "Turk xoqonligi armiyasida qanday bo'linma «tuman» deb atalgan?",
+      "options": [
+        "Yuzlik bo'linma",
+        "O'n minglik bo'linma",
+        "Minglik bo'linma",
+        "O'nlik bo'linma"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligi armiyasida «tuman» – o'n minglik bo'linma deb atalgan."
+    },
+    {
+      "q": "Turk xoqonligi otliq askarlari nima sababdan o'zi bilan kamida ikki yoki uchta otni olib yurgan?",
+      "options": [
+        "Jang vaqtda askarlar soni ko'p bo'lib ko'rinishi uchun",
+        "Uzoq muddatli yurishlar vaqtida go'sht va terisidan foydalanish uchun",
+        "Yuk ko'tarish va jangda ishtirok etish uchun alohida-alohida otlardan foydalanilgan",
+        "Horigan otlarni charchamagan otlarga almashtirish imkoniyatini bergan"
+      ],
+      "correct": 3,
+      "explain": "Otliq askarlar uzoq yurish va janglarda horigan otlarni charchamagan otlarga almashtirish uchun qo'shimcha ot olib yurgan."
+    },
+    {
+      "q": "Turkiy jangchilar himoyalanish chog'ida qanday usulni qo'llashgan?",
+      "options": [
+        "Yolg'ondan chekinish usulini",
+        "Dushmanning asosiy kuchlarini ikki yoki bir necha qismlarga ajratib yakson qilish usulini",
+        "Aylana usulini",
+        "Otliq askar hujumi bilan dushman saflarini yorib o'tish usulini"
+      ],
+      "correct": 2,
+      "explain": "Turkiy jangchilar himoyalanish chog'ida aylana usulini qo'llashgan – dushmanni aylana hosil qilib o'rashgan."
+    },
+    {
+      "q": "Eftaliylar kimlarning siyosatini davom ettirib, O'rta Osiyo, Sharqiy Eron, Shimoliy Hindiston va Sharqiy Turkiston xalqlarini yagona davlatga birlashtirgan?",
+      "options": [
+        "Sosoniylar",
+        "Xioniylar",
+        "Kushonlar",
+        "Kidariylar"
+      ],
+      "correct": 2,
+      "explain": "Eftaliylar kushonlarning siyosatini davom ettirib, O'rta Osiyo xalqlarini yagona davlatga birlashtirgan."
+    },
+    {
+      "q": "Turon hududi qaysi asrda eftaliylar davlati tarkibiga kirgan?",
+      "options": [
+        "V asrda",
+        "VI asrda",
+        "III asrda",
+        "IV asrda"
+      ],
+      "correct": 0,
+      "explain": "Turon hududi V asrda eftaliylar davlati tarkibiga kirgan."
+    },
+    {
+      "q": "«Samarqand hokimining qabilasidan» kimlar yetishib chiqqan?",
+      "options": [
+        "Chag'oniyon",
+        "Farg'ona",
+        "Sug'd",
+        "Toxariston"
+      ],
+      "correct": 2,
+      "explain": "«Samarqand hokimining qabilasidan» Sug'd hududidan yetishib chiqqanlar."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Turon jangchilarining ustunligi nimada edi?",
+      "options": [
+        "Ot ustida kamondan o'q uza olishganligida",
+        "Oyoq va qo'llarini himoyalash maqsadida maxsus metall parchalaridan tayyorlangan sovut kiyganligida",
+        "Ikkiyoqlama o'tkir tig'li qilichlari bo'lganligida",
+        "Yengil va o'tkir jangovor oyboltalar bilan qurollanganligida"
+      ],
+      "correct": 2,
+      "explain": "Turon jangchilarining ustunligi – ikkiyoqlama o'tkir tig'li qilichlari bo'lganligida."
+    },
+    {
+      "q": "Turkiyalik olim Usmon Turonning «Turkiy xalqlar mafkurasi» nomli kitobida keltirilishicha, turkiylar … 1) Birinchi bo'lib otdan jang vositasi sifatida foydalanganlar; 2) Egar-jabduq, uzangi va tizgin kabi anjomlarni kashf etganlar; 3) Chinliklar turklardan otga minishni, uzun qilichdan foydalanishni va jangovar kiyim yasashni o'rganib olganlar; 4) Ayollardan maxsus harbiy qism tuzishgan; 5) Chodir-hammom va kasalxonalar kashf etib, ularni qo'shin bilan birga otda olib yurishgan; 6) Palaxmonda ichiga yonuvchi modda solingan ko'zlarni otishni joriy etishgan; 7) Dovuldek paydo bo'lib, qush kabi bir zumda ko'zdan yo'qolgan.",
+      "options": [
+        "2, 3, 4, 6, 7",
+        "1, 2, 3, 5, 7",
+        "2, 3, 5, 6, 7",
+        "1, 2, 3, 6, 7"
+      ],
+      "correct": 1,
+      "explain": "Usmon Turonning kitobida: turkiylar otdan birinchi foydalanganlar (1), egar-jabduq va uzangi kashf etganlar (2), chinliklar turklardan o'rganganlar (3), chodir-hammom kashf etganlar (5), tezkor harakat qilganlar (7)."
+    },
+    {
+      "q": "«Manoqib al-atrok» asari muallifi kim?",
+      "options": [
+        "Narshaxiy",
+        "Johiz",
+        "Beruniy",
+        "Ibn Arabshoh"
+      ],
+      "correct": 1,
+      "explain": "«Manoqib al-atrok» (Turklar fazilatlari) asarini arab allomasi Johiz yozgan."
+    },
+    {
+      "q": "«Turkiy xalqlar mafkurasi» nomli kitob muallifi olim Usmon Turon qayerlik?",
+      "options": [
+        "Azarbayjonlik",
+        "Gruziyalik",
+        "Turkiyalik",
+        "Boshqirdistonlik"
+      ],
+      "correct": 2,
+      "explain": "«Turkiy xalqlar mafkurasi» kitobining muallifi Usmon Turon Turkiyalik olim."
+    },
+    {
+      "q": "VI asrda O'rta Osiyo hududi Turk xoqonligiga o'tishi bilan «tur» va «oriy» atamalari uyg'unlashib, Turon nomi kimlarga nisbatan beriladigan bo'lgan?",
+      "options": [
+        "Toxarlar",
+        "Xorazmliklar",
+        "Turklar",
+        "Sug'diylar"
+      ],
+      "correct": 2,
+      "explain": "VI asrda Turk xoqonligi hukmronligi bilan Turon nomi turklar va ular boshqaruvidagi hududlarga nisbatan beriladigan bo'lgan."
+    }
+  ]
+    },
+    {
+  "title": "16–17-m. VI–VII ASRLARDA TURON XALQLARI MADANIY ",
+  "questions": [
+    {
+      "q": "Yurtimizda qaysi ta'limot bilan bog'liq an'analarga ko'ra har bir ibodatxonada rohiblar tayyorlaydigan ta'lim muassasalari bo'lganligi aniqlangan?",
+      "options": [
+        "Zardushtiylik",
+        "Buddaviylik",
+        "Nasroniylik",
+        "Tangrichilik"
+      ],
+      "correct": 1,
+      "explain": "Buddaviylik ta'limotiga ko'ra har bir ibodatxonada rohiblar tayyorlaydigan ta'lim muassasalari bo'lgan."
+    },
+    {
+      "q": "Qaysi din haykaltaroshlik rivojiga kuchli ta'sir ko'rsatgan?",
+      "options": [
+        "Qam (shomonlik)",
+        "Buddaviylik",
+        "Moniylik",
+        "Zardushtiylik"
+      ],
+      "correct": 1,
+      "explain": "Buddaviylik din haykaltaroshlik rivojiga kuchli ta'sir ko'rsatgan – budda haykallari ko'plab yodgorliklardan topilgan."
+    },
+    {
+      "q": "Turkiy run yozuvi nimaga o'yib yozishga nihoyatda qulay bo'lgan?",
+      "options": [
+        "Metall va sopolga",
+        "Sopol va paxsaga",
+        "Tosh va yog'ochga",
+        "Ohaktosh va sopolga"
+      ],
+      "correct": 2,
+      "explain": "Turkiy run yozuvi tosh va yog'ochga o'yib yozishga qulay bo'lgan – harflar to'g'ri chiziqlardan iborat."
+    },
+    {
+      "q": "Sug'ddagi katta nestoriyan jamoalarining hujjatlari qaysi tilda yozilgan?",
+      "options": [
+        "Lotin tilida",
+        "Yahudiy tilida",
+        "Yunon tilida",
+        "Sug'd tilida"
+      ],
+      "correct": 3,
+      "explain": "Sug'ddagi nestoriyan jamoalarining hujjatlari sug'd tilida yozilgan."
+    },
+    {
+      "q": "Mug' tog'i va Afrosiyobdan qaysi yozuv namunalari topilgan?",
+      "options": [
+        "Toxar yozuvi",
+        "Sug'd yozuvi",
+        "Xorazm yozuvi",
+        "Baqtriya yozuvi"
+      ],
+      "correct": 1,
+      "explain": "Mug' tog'i va Afrosiyobdan sug'd yozuvi namunalari topilgan."
+    },
+    {
+      "q": " Toʻnyuquq bitiktoshi qaysi davrga oid va qayerdan topilgan?",
+      "options": [
+        "VII asr. Shimoliy Qozog'iston",
+        "VIII asr. Janubiy Qozog'iston",
+        "VII asr. Shimoliy Mo'g'uliston",
+        "VIII asr. Janubiy Mo'g'uliston"
+      ],
+      "correct": 3,
+      "explain": "Toʻnyuquq bitiktoshi VIII asrga mansub bo'lib, Janubiy Mo'g'ulistondan topilgan."
+    },
+    {
+      "q": "Qaysi asrda Samarqand va Buxoroda xristianlik tarqalib, diniy muassasalar tashkil qilingan?",
+      "options": [
+        "IV asrda",
+        "VII asrda",
+        "VI asrda",
+        "V asrda"
+      ],
+      "correct": 3,
+      "explain": "V asrda Samarqand va Buxoroda xristianlik tarqalib, diniy muassasalar tashkil qilingan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Turonga kiruvchi qaysi hududda faqat erkak va ayol xizmatchilar belbog' taqishardi, aslzoda ayollar esa belini bog'lashmagan?",
+      "options": [
+        "Sug'dda",
+        "Baqtriyada",
+        "Toxaristonda",
+        "Xorazmda"
+      ],
+      "correct": 2,
+      "explain": "Toxaristonda faqat xizmatchilar belbog' taqishgan, aslzoda ayollar esa belini bog'lashmagan."
+    },
+    {
+      "q": "Turklarning turkiy run (ko'k-turk) xati biri ikkinchisiga tutashib ketadigan nechta harfdan iborat edi?",
+      "options": [
+        "32-34 ta harfdan",
+        "25-27 ta harfdan",
+        "28-30 ta harfdan",
+        "38-40 ta harfdan"
+      ],
+      "correct": 3,
+      "explain": "Turkiy run (ko'k-turk) xati 38-40 ta harfdan iborat bo'lgan."
+    },
+    {
+      "q": "Zardushtiylik diniga oid Chilpiq qal'a qayerda joylashgan?",
+      "options": [
+        "Karki tumani, Turkmaniston",
+        "Ko'ktepa tumani, Turkmaniston",
+        "Beruniy tumani, Qoraqalpog'iston",
+        "Amudaryo tumani, Qoraqalpog'iston"
+      ],
+      "correct": 3,
+      "explain": "Chilpiq qal'a Qoraqalpog'istonning Amudaryo tumanida joylashgan – bu zardushtiylarning daxmasi (murdaxona)."
+    },
+    {
+      "q": "Quva yodgorligi qayerda joylashgan?",
+      "options": [
+        "Zarafshon vodiysida",
+        "Farg'ona vodiysida",
+        "Toshkent vohasida",
+        "Surxon vohasida"
+      ],
+      "correct": 1,
+      "explain": "Quva yodgorligi Farg'ona vodiysida joylashgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Turon hududidan o'tgan savdo yo'llarida eng qimmatbaho tovarlar qaysilar edi?",
+      "options": [
+        "Qimmatbaho toshlar va zeb ziynatlar",
+        "Xitoy shoyilari va qog'ozlar",
+        "Yozuv materiallari va kitoblar",
+        "Ziravorlar va matolar"
+      ],
+      "correct": 2,
+      "explain": "Turon hududidan o'tgan savdo yo'llarida yozuv materiallari va kitoblar eng qimmatbaho tovarlar hisoblangan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Xorazmda o'g'il bolalarga nimalardan ta'lim berilgan?",
+      "options": [
+        "O'qish, yozish, hisob-kitob, zoologiya, botanika, astronomiya, muhandislik, tibbiyot va me'morchilik",
+        "O'qish, yozish, geografiya, zoologiya, botanika, astronomiya, muhandislik, tibbiyot va me'morchilik",
+        "O'qish, yozish, hisob-kitob, geografiya, zoologiya, botanika, tibbiyot va me'morchilik",
+        "O'qish, yozish, hisob-kitob, geografiya, zoologiya, botanika, astronomiya, muhandislik, tibbiyot va me'morchilik"
+      ],
+      "correct": 3,
+      "explain": "Xorazmda o'g'il bolalarga o'qish, yozish, hisob-kitob, geografiya, zoologiya, botanika, astronomiya, muhandislik, tibbiyot va me'morchilik o'rgatilgan."
+    },
+    {
+      "q": "Panjikent, Varaxsha va Afrosiyob yodgorliklari qayerda joylashgan?",
+      "options": [
+        "Farg'ona vodiysida",
+        "Zarafshon vodiysida",
+        "Surxon vohasida",
+        "Toshkent vohasida"
+      ],
+      "correct": 1,
+      "explain": "Panjikent, Varaxsha va Afrosiyob yodgorliklari Zarafshon vodiysida joylashgan."
+    },
+    {
+      "q": "«Farzandlaringiz Masihiyning tarbiyasini olsin; ular Xudo oldida qanchalik kamtarlik, Xudo oldida kuchli sevgi nimani anglatishini, Xudodan qo‘rqish qanchalik go‘zal va buyuk ekanini va unda sof aql bilan yurganlarni qutqarishni o‘rgansinlar». Ilk o‘rta asrlarda ushbu tamoyilga qaysi din vakillari amal qilganlar?",
+      "options": [
+        "Zardushtiylik",
+        "Buddaviylik",
+        "Xristianlik",
+        "Tangrichilik"
+      ],
+      "correct": 2,
+      "explain": "«Masihiy tarbiyasi» iborasi xristianlikka tegishli."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Turonda kaftan va yopinchiqlarning bezagida kimlarning tunikasimon ko'ylagi bezaklarining ta'siri sezilardi?",
+      "options": [
+        "eftallar",
+        "kidariylar",
+        "turkiylar",
+        "kushonlar"
+      ],
+      "correct": 3,
+      "explain": "Ilk o'rta asrlarda Turon kaftan va yopinchiqlarining bezagida kushonlarning tunikasimon ko'ylagi bezaklarining ta'siri sezilgan."
+    },
+    {
+      "q": "Quyida To‘nyuquq bitigidan parcha keltirilgan. Nuqtalar o‘rnini mos javoblar bilan to‘ldiring. «Men xoqon To‘nyuquq 1) … dunyoga keldim. Turk millati parishon bo‘ldi va birlashgan turk yurtida jamoa holidagi xalq qolmagandi. Dastlab 2) … (Qutlug’) yonida to‘qnashadi. Men ham ular bilan birga edim. Tangri menga sezgi berganligi sababli uning xoqon bo‘lishi uchun harakat qildim va o‘zini ham qistadim. U: «To‘nyuquq men bilan birga bo‘lganda men 3) … (millatni to‘plagan) xoqon bo‘layin», — deydi. Chinliklarning bu toza kuchni yo‘q qilish payiga tushganini bilishim hamon kunduz o‘tirmay, kecha uxlamay xoqonga arz qildim, dushmanlar birlashmasdan ustiga yuraylik, dedim. Tangrining yordami bilan yog‘iyni daf etdik. Xoqon va turk millati 4) … ga joylashishi bilan Janub va Shimol, Sharq va G‘arbdagi barcha urug‘lar kelib, bizga qo‘shildi»",
+      "options": [
+        "1-Chin, 2-Shod, 3-Tudun, 4-O'tukan",
+        "1-Rum, 2-Eloq, 3-Eltarish, 4-O'tukan",
+        "1-Chin, 2-Shod, 3-Eltarish, 4-O'tukan",
+        "1-Mochin, 2-Tuman, 3-Eltarish, 4-O'tukan"
+      ],
+      "correct": 2,
+      "explain": "To'nyuquq bitigi: 1) Chin, 2) Shod, 3) Eltarish (xoqon), 4) O'tukan."
+    },
+    {
+      "q": "Qadimgi ko'kturk bitiklari Oltoy va Sharqiy Turkistondan tashqari, yana qayerlardan topilgan qabrtoshlari, sopol va metall buyumlar, yog'och hamda tanga pullarda saqlanib qolgan?",
+      "options": [
+        "Chag'oniyon, Farg'ona, Zarafshon",
+        "Toxariston, Yettisuv, Farg'ona",
+        "Xorazm, Zarafshon, Choch",
+        "Yettisuv, Farg'ona, Zarafshon"
+      ],
+      "correct": 3,
+      "explain": "Ko'kturk bitiklari Yettisuv, Farg'ona va Zarafshon vodiylaridan ham topilgan."
+    },
+    {
+      "q": "Xorazmdagi qaysi qal'alardan topilgan zardushtiylarning ibodatxonasi diqqatga sazovor inshootlarning o'rtasida qo'sh devorlar bilan qurshalgan va ichkariga aylanma yo'lagi orqali kiriladigan to'g'ri burchakli bino bo'lgan?",
+      "options": [
+        "Fir qal'asi va Ayozqal'adan",
+        "Tuproqqal'a va Qo'yqirilganqal'adan",
+        "Qo'yqirilganqal'a va Jonbosqal'adan",
+        "Jonbosqal'a va Tuproqqal'adan"
+      ],
+      "correct": 3,
+      "explain": "Qo'sh devorlar bilan qurshalgan zardushtiy ibodatxonalari Jonbosqal'a va Tuproqqalʼadan topilgan."
+    },
+    {
+      "q": "«Vihara» nima?",
+      "options": [
+        "Moniy o'quv maskanlari",
+        "Nasroniy o'quv maskanlari",
+        "Zardushtiy o'quv maskanlari",
+        "Buddaviy o'quv maskanlari"
+      ],
+      "correct": 3,
+      "explain": "«Vihara» – buddaviy monastir va o'quv maskanlari."
+    },
+    {
+      "q": "«Daxarma» nima?",
+      "options": [
+        "Tabiat in'omlari va mo'jizalarining mohiyati haqida ta'lim",
+        "Atrof-muhit va undagi jonzotlarning inson taqdiriga ta'siri haqida ta'lim",
+        "Jamiyatda o'zini tutish va odob-ahloq qoidalari haqida ta'lim",
+        "Diniy qonun-qoidalar va Xudoning mohiyati hamda tabiatiga oid ta'lim"
+      ],
+      "correct": 3,
+      "explain": "«Daxarma» (dharma) – buddaviylikda diniy qonun-qoidalar va Xudoning mohiyatiga oid ta'limot."
+    },
+    {
+      "q": "Yahudiylar qaysi davlat quvg'inlaridan so'ng Eronga, Samarqand va Buxoroga ko'chib kelgan edilar?",
+      "options": [
+        "Bobil",
+        "Misr",
+        "Akkad",
+        "Ossuriya"
+      ],
+      "correct": 3,
+      "explain": "Yahudiylar Ossuriya quvg'inlaridan so'ng Eronga va O'rta Osiyoga ko'chib kelgan edilar."
+    },
+    {
+      "q": "Bolaliktepa yodgorligi qayerda joylashgan?",
+      "options": [
+        "Toshkent vohasida",
+        "Farg'ona vodiysida",
+        "Surxon vohasida",
+        "Zarafshon vodiysida"
+      ],
+      "correct": 2,
+      "explain": "Bolaliktepa yodgorligi Surxon vohasida joylashgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Turon gazmol markazlarida «zandanachi» matosi qanday rangli ipakdan ishlangan?",
+      "options": [
+        "Ko'k rangli",
+        "Oq rangli",
+        "Qizil rangli",
+        "Pushti rangli"
+      ],
+      "correct": 0,
+      "explain": "«Zandanachi» matosi koʻk rangli ipakdan ishlangan va dunyoga mashhur bo'lgan."
+    }
+  ]
+},
+   {
+  "title": "18–19-m. VII–VIII ASR BOSHLARIDA TURONDA SIYOSIY ",
+  "questions": [
+    {
+      "q": "Nima sababdan o'lkamizda G'arbiy Turk xoqonligi arablar hujumiga munosib qarshilik qila olmagan?",
+      "options": [
+        "Tan imperiyasining G'arbiy Turk xoqonligiga hujumlari",
+        "G'arbiy Turk xoqonligidagi ichki qabilalararo kurashlar",
+        "Sharqiy va G'arbiy Turk xoqonliklari o'rtasidagi siyosiy kurash",
+        "Janubiy Sibirdan ko'chib kelayotgan boshqa turkiy qabilalar oqimi va harbiy tazyiqining kuchayishi"
+      ],
+      "correct": 0,
+      "explain": "Tan imperiyasining G'arbiy Turk xoqonligiga hujumlari sababli\nG'arbiy Turk xoqonligi arablar hujumiga qarshilik qila olmagan."
+    },
+    {
+      "q": "Xuroson markazi qaysi shahar bo'lgan?",
+      "options": [
+        "Marv",
+        "Balx",
+        "Buxoro",
+        "Poykand"
+      ],
+      "correct": 0,
+      "explain": "Xurosonning markazi Marv shahri bo'lgan."
+    },
+    {
+      "q": "«Ular xotinning bir poy etigini ham paypog'i bilan topib oldilar. Etik va paypoq tilla (ishlatilib tikilgan va) qimmatbaho toshlar bilan bezatilgan edi, baho qilganlarida ikki yuz ming dirham turdi». Ushbu ma'lumotlar kimning qaysi asarida keltirilgan?",
+      "options": [
+        "Muhammad ibn Ja'farning «Movarounnahr yurishi» asarida",
+        "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asarida",
+        "Abu Bakr Narshaxiyning «Buxoro tarixi» asarida",
+        "Sharafiddin Ali Yazdiyning «Zafarnoma» asarida"
+      ],
+      "correct": 2,
+      "explain": "Bu ma'lumotlar Abu Bakr Narshaxiyning «Buxoro tarixi» asarida keltirilgan."
+    },
+    {
+      "q": "Arablar qaysi yilda Amudaryodan kechib o'tib, Buxoro hududiga bostirib kirib, Poykand va Romitanni egallashgan?",
+      "options": [
+        "654-yil kuzida",
+        "673-yil kuzida",
+        "651-yil bahorida",
+        "671-yil bahorida"
+      ],
+      "correct": 1,
+      "explain": "Arablar 673-yil kuzida Amudaryodan kechib o'tib Poykand va Romitanni egallashgan."
+    },
+    {
+      "q": "Arab istilochilari Movarounnahrni necha yil davomida juda katta kuch, mablag' va talafotlar evaziga qo'lga kiritganlar?",
+      "options": [
+        "Deyarli ellik yil davomida",
+        "Deyarli yuz ellik yil davomida",
+        "Deyarli yuz yil davomida",
+        "Deyarli ikki yuz yil davomida"
+      ],
+      "correct": 2,
+      "explain": "Arab istilochilari Movarounnahrni deyarli yuz yil davomida qo'lga kiritganlar (651-yildan VIII asr oxirigacha)."
+    },
+    {
+      "q": "Arablarga qarshi harbiy harakatlar boshlagan G'urak va Divashtichga yordam berish uchun qayerdan turk lashkarlari yetib kelgan?",
+      "options": [
+        "Farg'onadan",
+        "Yettisuvdan",
+        "Chochdan",
+        "Usturshonadan"
+      ],
+      "correct": 1,
+      "explain": "G'urak va Divashtichga yordam berish uchun Yettisuvdan turk lashkarlari yetib kelgan."
+    },
+    {
+      "q": "Qachon Qutayba ibn Muslimni xalifa Abdurahmon ibn Marvon Xurosonga noib etib yuborgan?",
+      "options": [
+        "704-yilda",
+        "703-yilda",
+        "702-yilda",
+        "701-yilda"
+      ],
+      "correct": 0,
+      "explain": "Qutayba ibn Muslim 704-yilda Xurosonga noib etib yuborilgan."
+    },
+    {
+      "q": "Arablar istilosi davrida O'rta Osiyo hududidagi mahalliy hokimliklar qaysi davlat vassali edilar?",
+      "options": [
+        "Sharqiy Turk xoqonligi",
+        "Eftaliylar davlati",
+        "G'arbiy Turk xoqonligi",
+        "Sosoniylar davlati"
+      ],
+      "correct": 2,
+      "explain": "Arab istilosi davrida O'rta Osiyo mahalliy hokimliklari G'arbiy Turk xoqonligining vassallari edilar."
+    },
+    {
+      "q": "O‘rta Osiyoda Islomni qabul qilgan aholining ko‘pchiligi nomigagina musulmon bo‘lib, uzoq vaqtlargacha pinhona o‘z dini va e’tiqodlarida qolavergan. Natijada islom dinini qabul qilishning yangi shartlari belgilab chiqilgan. Unga ko‘ra ... ",
+      "options": [
+        "Masjidlarga kelish va arab tilida so'zlashish shart edi",
+        "Muhammad (s.a.v.) payg'ambarning hayot yo'lini yod olishi shart edi",
+        "Namozni ommaviy o'qishi shart edi",
+        "Qur'on suralarini yod olishlari shart edi"
+      ],
+      "correct": 3,
+      "explain": "Islom dinini qabul qilish uchun yangi shartlarga ko'ra, Qur'on suralarini yod olish talab qilingan."
+    },
+    {
+      "q": "Arablar qaysi hududlarni Xuroson deb ataganlar? 1) Hozirgi Afg'onistonning shimoli; 2) Eronning shimoli-sharqiy qismi; 3) Sharqiy Turkiston va Yettisuv hududlari; 4) Amudaryodan to Sirdaryogacha bo'lgan hududlar; 5) Janubiy Turkmanistondan to Amudaryogacha bo'lgan hududlar.",
+      "options": [
+        "1, 3, 5",
+        "2, 3, 4",
+        "1, 2, 5",
+        "2, 4, 5"
+      ],
+      "correct": 2,
+      "explain": "Arablar Xuroson deb Afg'oniston shimoli (1), Eron shimoli-sharqi (2) va Janubiy Turkmanistondan Amudaryogacha (5) bo'lgan hududlarni ataganlar."
+    },
+    {
+      "q": "Qachon arab qo'mondonlari Amudaryoning o'ng sohiliga bosqinchilik yurishlarini boshlaganlar?",
+      "options": [
+        "651-yilda",
+        "667-yilda",
+        "654-yilda",
+        "704-yilda"
+      ],
+      "correct": 2,
+      "explain": "Arab qo'mondonlari 654-yilda Amudaryoning o'ng sohiliga bosqinchilik yurishlarini boshlaganlar."
+    },
+    {
+      "q": "Turon (Xuroson)da birinchi bo'lib arablar qaysi shaharni egallashgan?",
+      "options": [
+        "Balx",
+        "Marv",
+        "Poykand",
+        "Buxoro"
+      ],
+      "correct": 1,
+      "explain": "Arablar Turonda birinchi bo'lib Marv shahrini egallaganlar (651-yilda)."
+    },
+    {
+      "q": "IX asr muarrixi Muhammad Narshaxiyning yozishicha, Qutayba ibn Muslim …ning Boxila degan joyida tavallud topgan.",
+      "options": [
+        "Shom",
+        "Ajam",
+        "Yaman",
+        "Hijoz"
+      ],
+      "correct": 0,
+      "explain": "Qutayba ibn Muslim Shomdagi (Suriya) Boxila degan joyida tavallud topgan."
+    },
+    {
+      "q": "Arablar bosqini arafasida 1) Sug‘d va Toxariston, 2) Choch va Iloq, 3) Farg‘ona, 4) Ustrushona, Chag‘oniyon, Kabodiyon, Xuttalon, Rasht, Darvoz, Badaxshon kabi o‘lkalar nimalarga bo‘linib ketgan edi?",
+      "options": [
+        "1-viloyatlarga, 2-yarim mustaqil mulklarga, 3-hokimliklarga, 4-yarim mustaqil mulklarga",
+        "1-mulklarga, 2-amirliklarga, 3-hokimliklarga, 4-yarim mustaqil mulklarga",
+        "1-mulklarga, 2-yarim mustaqil mulklarga, 3-hokimliklarga, 4-hokimliklarga",
+        "1-mulklarga, 2-yarim mustaqil mulklarga, 3-hokimliklarga, 4-yarim mustaqil mulklarga"
+      ],
+      "correct": 3,
+      "explain": "Sug'd va Toxariston – mulklarga, Choch va Iloq – yarim mustaqil mulklarga, Farg'ona – hokimliklarga, Ustrushona, Chag‘oniyon, Kabodiyon, Xuttalon, Rasht, Darvoz, Badaxshon kabi o‘lkalar – yarim mustaqil mulklarga bo'lingan edi."
+    },
+    {
+      "q": "Qaysi siyosiy kuchning harbiy ustunligi Turon ahlini arab istilosiga qarshi kurashini uyushtirishi mumkin edi?",
+      "options": [
+        "Sosoniylar davlatining",
+        "Mahalliy yirik mulkorlarning",
+        "G'arbiy va Sharqiy Turk xoqonliklarining",
+        "Tan imperiyasining"
+      ],
+      "correct": 2,
+      "explain": "Turk xoqonliklarining harbiy ustunligi Turon xalqlarini arab istilosiga qarshi kurashini uyushtira olishi mumkin edi, lekin ular ichki kurashlar bilan band edi."
+    },
+    {
+      "q": "Qaysi ayrim hokimliklarning arab qo'shinlarini qo'llab-quvvatlashi arablarga istilo muvaffaqiyatini ta'minlagan?",
+      "options": [
+        "Nasaf, Choch, Kesh",
+        "Sug'd, Toxariston, Farg'ona",
+        "Kesh, Eloq, Choch",
+        "Kesh, Nasaf, Xorazm"
+      ],
+      "correct": 3,
+      "explain": "Kesh, Nasaf va Xorazm hokimliklarining arablarni qo'llashi istilochlarga muvaffaqiyat ta'minlagan."
+    },
+    {
+      "q": "Turklarning qaysi shaharni tashlab chiqishi, arab istilochilarining Movarounnahrga yurish imkoniyatini oshirgan?",
+      "options": [
+        "Poykand",
+        "Marv",
+        "Buxoro",
+        "Balx"
+      ],
+      "correct": 3,
+      "explain": "Turklarning Balx shahrini tashlab chiqishi arab istilochilarining Movarounnahrga yo'lini ochildi."
+    },
+    {
+      "q": "Arablar qaysi yilda Maymurg'ga hujum qilishgan?",
+      "options": [
+        "667-yilda",
+        "704-yilda",
+        "654-yilda",
+        "651-yilda"
+      ],
+      "correct": 2,
+      "explain": "Arablar 654-yilda Maymurg'ga hujum qilishgan."
+    },
+    {
+      "q": "Movarounnahr aholisini tinchlantirish va arablar hokimiyatini mustahkamlash maqsadida qaysi Xuroson noibi islom dinini qabul qilganlardan xiroj va jiz'ya soliqlarini olmaslikka qaror qilgan?",
+      "options": [
+        "Nasr ibn Sayyor",
+        "Abu Muslim",
+        "Ashros",
+        "Qutayba ibn Muslim"
+      ],
+      "correct": 2,
+      "explain": "Xuroson noibi Ashros islom dinini qabul qilganlardan xiroj va jiz'ya soliqlarini olmaslik to'g'risida qaror qilgan."
+    },
+    {
+      "q": "Qutayba ibn Muslim zimmasiga qanday vazifalar yuklangan edi? 1) Xurosonda davlat ishlarini yurgizish; 2) Yangi hududlarni egallash; 3) Masjid va madrasalar barpo ettirish; 4) Mahalliy aholini Islomga da'vat qilish.",
+      "options": [
+        "1, 2, 4",
+        "1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 2, 3"
+      ],
+      "correct": 1,
+      "explain": "Qutayba ibn Muslim zimmasiga barcha to'rt vazifa yuklangan: Xurosonda davlat ishlari (1), masjid va madrasalar qurilishi (3) va aholini Islomga da'vat qilish (4)."
+    },
+    {
+      "q": "Qaysi yili arablar Marv shahrini egallagan?",
+      "options": [
+        "651-yilda",
+        "683-yilda",
+        "667-yilda",
+        "654-yilda"
+      ],
+      "correct": 0,
+      "explain": "Arablar Marv shahrini 651-yilda egallaganlar."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligi vorisi bo'lgan davlatni toping.",
+      "options": [
+        "No'g'ay xoqonligi",
+        "Sibir xoqonligi",
+        "Sharqiy Turk xoqonligi",
+        "Turkash xoqonligi"
+      ],
+      "correct": 3,
+      "explain": "G'arbiy Turk xoqonligi vorisi Turkash xoqonligi bo'lgan."
+    },
+    {
+      "q": "Arablarning piyoda qo'shinlar tarkibini asosini kimlar tashkil etgan?",
+      "options": [
+        "Qullar va yollanma askarlar",
+        "Ajam xalqlari jangchilari",
+        "Arab qabilalari aholisi",
+        "Zabt etilgan xalqlar vakillari"
+      ],
+      "correct": 3,
+      "explain": "Arablarning piyoda qo'shini asosini zabt etilgan xalqlar vakillari tashkil etgan."
+    },
+    {
+      "q": " «Muhammad ibn Ja’farning bayon qilishicha, Ubaydulloh ibn Ziyod xalifa Muoviya I tomonidan Xurosonga yuborilib, u Jayhun (Amudaryo) daryosidan o‘tib Buxoroga kelgan vaqtida Buxoro podshohi, o‘g‘li Tag‘shoda kichik yoshli bo‘lgani tufayli, bir xotin kishi edi». Ushbu ma’lumotlar kimning qaysi asarida keltirilgan?",
+      "options": [
+        "Sharafiddin Ali Yazdiyning «Zafarnoma» asarida",
+        "Muhammad ibn Ja'farning «Movarounnahr yurishi» asarida",
+        "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asarida",
+        "Abu Bakr Narshaxiyning «Buxoro tarixi» asarida"
+      ],
+      "correct": 3,
+      "explain": "Bu ma'lumotlar Abu Bakr Narshaxiyning «Buxoro tarixi» asarida keltirilgan."
+    },
+    {
+      "q": "Arab xalifaligi ma'muriyati Movarounnahrda qaysi dindan tashqari barcha dinlarni soxta dinlar deb e'lon qilgan?",
+      "options": [
+        "Moniylikdan tashqari",
+        "Shomonlikdan tashqari",
+        "Zardushtiylikdan tashqari",
+        "Xristianlikdan tashqari"
+      ],
+      "correct": 3,
+      "explain": "Arab xalifaligi xristianlikdan tashqari barcha dinlarni soxta deb e'lon qilgan – xristianlar «kitob ahli» sifatida ma'lum himoyaga ega bo'lgan."
+    },
+    {
+      "q": "Qaysi tillardagi solnomalarga ko'ra, Qutayba ibn Muslim g'ayratli va uddaburon lashkarboshi sifatida gavdalanadi?",
+      "options": [
+        "Arab va fors tilidagi",
+        "Xitoy va arab tilidagi",
+        "Fors va turkiy tildagi",
+        "Turkiy va arab tilidagi"
+      ],
+      "correct": 1,
+      "explain": "Xitoy va arab tilidagi manbalarda Qutayba ibn Muslim g'ayratli va uddaburon lashkarboshi sifatida tasvirlangan."
+    },
+    {
+      "q": "Arablar Turon hududini bosib olgach, uni necha qismga bo'lishgan?",
+      "options": [
+        "Uch qismga",
+        "To'rt qismga",
+        "Besh qismga",
+        "Ikki qismga"
+      ],
+      "correct": 3,
+      "explain": "Arablar Turon hududini 2 qismga bo'lishgan."
+    },
+    {
+      "q": "Islom dinini qabul qilib, musulmon bo'lgan mahalliy aholi vakillari dastlabki yillarda qaysi soliqlaridan ozod etilgan?",
+      "options": [
+        "Zakot va ushrdan",
+        "Ushr va jizyadan",
+        "Xiroj va zakotdan",
+        "Xiroj va jizyadan"
+      ],
+      "correct": 3,
+      "explain": "Islomni qabul qilgan mahalliy aholi xiroj (yer solig'i) va jiz'ya (jon solig'i)dan ozod etilgan."
+    },
+    {
+      "q": "Ubaydulloh ibn Ziyod Poykand va Romitanni olganda qancha buxorolik asirni shaxsan o'ziga olgan?",
+      "options": [
+        "Yetti ming asirni",
+        "Olti ming asirni",
+        "To'rt ming asirni",
+        "Besh ming asirni"
+      ],
+      "correct": 2,
+      "explain": "Ubaydulloh ibn Ziyod 4 ming buxorolik asirni shaxsan o'ziga olgan."
+    },
+    {
+      "q": "Arablar «Arodi at-turk», ya'ni «Turklar yerlari» deb qaysi hududlarni ataganlar?",
+      "options": [
+        "Arablarga tashlab ketilgan hukmdorlar yerlarini",
+        "Arablardan tortib olingan hukmdorlar yerlarini",
+        "Arablarga bo'ysungan hukmdorlar yerlarini",
+        "Arablarga bo'ysunmagan hukmdorlar yerlarini"
+      ],
+      "correct": 3,
+      "explain": "«Arodi at-turk» – arablarga bo'ysunmagan, qarshilik ko'rsatgan hukmdorlar yerlarini anglatgan."
+    },
+    {
+      "q": "Qaysi yilda Sug'd ixshidi G'urak va Panjikent hokimi Divashtich boshchiligida arablarga qarshi harbiy harakatlar boshlangan?",
+      "options": [
+        "740-yilda",
+        "755-yilda",
+        "720-yilda",
+        "768-yilda"
+      ],
+      "correct": 2,
+      "explain": "G'urak va Divashtich boshchiligida arablarga qarshi harbiy harakatlar 720-yilda boshlangan."
+    },
+    {
+      "q": "Arablar qaysi hududni Movarounnahr, ya'ni «daryoning narigi tomoni» deb ataganlar?",
+      "options": [
+        "Hozirgi Afg'onistonning shimolini",
+        "Amudaryodan shimolda joylashgan viloyatlarni",
+        "Janubiy Turkmanistondan to Amudaryogacha bo'lgan hududlarni",
+        "Eronning shimoli-sharqiy qismini"
+      ],
+      "correct": 1,
+      "explain": "Arablar Amudaryodan shimolda joylashgan viloyatlarni Movarounnahr deb ataganlar."
+    },
+    {
+      "q": "Balx arablardan qaytarib olingach, kimlar turklar bilan birlashish rejasiga qarshi chiqib, arablar bilan kelishishni afzal ko'rgan edilar?",
+      "options": [
+        "Chag'oniylar",
+        "Sosoniylar",
+        "Toxarlar",
+        "Sug'diylar"
+      ],
+      "correct": 1,
+      "explain": "Sosoniylar «azaliy raqib» turklar bilan birlashish o'rniga arablar bilan kelishishni afzal ko'rganlar."
+    },
+    {
+      "q": "Arablarning yengil va og'ir yaroqlar bilan qurollangan kuchli otliq qo'shini asosini kimlar tashkil etgan?",
+      "options": [
+        "Arab qabilalari vakillari",
+        "Ajam xalqlari jangchilari",
+        "Qullar va yollanma askarlar",
+        "Zabt etilgan xalqlar qo'shinlari"
+      ],
+      "correct": 0,
+      "explain": "Arablarning kuchli otliq qo'shini asosini arab qabilalari vakillari tashkil etgan."
+    },
+    {
+      "q": "Arablarga qarshi fors, turk va sug'd qo'shinlari ittifoqi harakat qilib, qaysi shaharni qaytarib olgan edilar?",
+      "options": [
+        "Buxoro",
+        "Marv",
+        "Poykand",
+        "Balx"
+      ],
+      "correct": 3,
+      "explain": "Fors, turk va sug'd qo'shinlari ittifoqi Balxni arablardan qaytarib olgan edi."
+    },
+    {
+      "q": "Arablar istilosi davrida O'rta Osiyodagi qaysi hududlar aholisining katta qismini jangovar turkiylar tashkil etardi? 1) Balx; 2) Xuttalon; 3) Chag'oniyon; 4) Xorazm; 5) Choch; 6) Ustrushona; 7) Darvoz; 8) Sug'd; 9) Badaxshon.",
+      "options": [
+        "1, 2, 3, 5, 6, 8, 9",
+        "3, 4, 5, 6, 7, 8, 9",
+        "2, 3, 4, 5, 6, 7, 8",
+        "1, 2, 3, 4, 5, 6, 7"
+      ],
+      "correct": 0,
+      "explain": "1) Balx; 2) Xuttalon; 3) Chag'oniyon; 5) Choch; 6) Ustrushona; 8) Sug'd; 9) Badaxshonda jangovar turkiylar katta qismni tashkil etgan."
+    },
+    {
+      "q": "Xuroson noibi Qutayba ibn Muslim qaysi yillar davomida Chag'oniyon, Poykand, Buxoro, Naxshab, Kesh, Xorazm, Samarqand, Choch va Farg'onani bosib olgan?",
+      "options": [
+        "705-715-yillarda",
+        "707-717-yillarda",
+        "703-713-yillarda",
+        "701-711-yillarda"
+      ],
+      "correct": 0,
+      "explain": "Qutayba ibn Muslim 705-715-yillarda Movarounnahrning asosiy shaharlarini bosib olgan."
+    },
+    {
+      "q": "Qutayba ibn Muslimni qaysi xalifa Xurosonga noib etib yuborgan?",
+      "options": [
+        "Valid ibn Abdulmalik",
+        "Umar ibn Abdulaziz",
+        "Muoviya ibn Abu Sufyon",
+        "Abdurahmon ibn Marvon"
+      ],
+      "correct": 3,
+      "explain": "Qutayba ibn Muslimni Xurosonga xalifa Abdurahmon ibn Marvon yuborgan."
+    },
+    {
+      "q": "Arablar tomonidan boshqa din vakillaridan yig'ilgan jon solig'i qanday atalgan?",
+      "options": [
+        "Xiroj",
+        "Ushr",
+        "Jiz'ya",
+        "Zakot"
+      ],
+      "correct": 2,
+      "explain": "Jiz'ya – arablar boshqa din vakillari – zimmiylardan yig'igan jon solig'i."
+    },
+    {
+      "q": "Arablar bosqini davrida Eron sosoniylari davlatidagi mahalliy hukmdorlar markaziy hokimiyatga nisbatan qanday yo'l tutgan?",
+      "options": [
+        "Arablar tomoniga o'tib ketgan",
+        "Goh u, goh bu tomonda turib kurashganlar",
+        "Markazga yordam berishdan bosh tortgan",
+        "Markaziy hokimiyatga katta yordam ko'rsatishgan"
+      ],
+      "correct": 2,
+      "explain": "Sosoniylar davlatidagi mahalliy hukmdorlar markazga yordam berishdan bosh tortib, bu arab g'alabasini osonlashtirgan."
+    },
+    {
+      "q": "Qaysi arab qo'mondoni Movarounnahrni uzil-kesil bosib olishga erishgan?",
+      "options": [
+        "Xolid ibn Valid",
+        "Musa ibn Nusayr",
+        "Qutayba ibn Muslim",
+        "Tariq ibn Ziyod"
+      ],
+      "correct": 2,
+      "explain": "Qutayba ibn Muslim Movarounnahrni uzil-kesil bosib olishga erishgan – shu sababli uni «Movarounnahr fotihi» deyishadi."
+    },
+    {
+      "q": "Arab istilochilarining Movarounnahrdagi g'alabasi sabablarini to'g'ri toping. 1) Xalifalikning qudrati; 2) Turon aholisining o'z vaqtida dushmanga qarshi birlasha olmaganligi; 3) Mayda mulklarning o'zini oqlamagan «mustaqil siyosati»; 4) Mahalliy hokimliklarni birlashtiruvchi kuchlarning o'z muammolari bilan band bo'lib qolganligi.",
+      "options": [
+        "1, 3, 4",
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 2, 3"
+      ],
+      "correct": 2,
+      "explain": "Arab g'alabasining asosiy sabablari: xalqning birlasha olmaganligi (2), mayda mulklarning «mustaqil siyosati» (3) va birlashtiruvchi kuchlarning band bo'lganligi (4)."
+    },
+    {
+      "q": "Arablar qaysi yilda Chag'oniyonga hujum qilishgan?",
+      "options": [
+        "704-yilda",
+        "651-yilda",
+        "667-yilda",
+        "654-yilda"
+      ],
+      "correct": 2,
+      "explain": "Arablar Chag'oniyonga 667-yilda hujum qilishgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Eron xalqining tinkasini quritgan tarixiy jarayonlar qaysilar edi? 1) Uzoq yillar davom etgan qurg'oqchilik; 2) Sosoniylarning o'zaro ichki nizolari; 3) Eftaliylar va vizantiyaliklar bilan bo'lgan tinimsiz to'qnashuvlar; 4) Turkiylar bilan bo'lgan tinimsiz to'qnashuvlar.",
+      "options": [
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 2, 3",
+        "1, 3, 4"
+      ],
+      "correct": 1,
+      "explain": "Eronni zaiflashtirishga Sosoniylarning ichki nizolari (2), eftaliylar va vizantiyaliklar bilan to'qnashuvlar (3) va turkiylar bilan urushlar (4) sabab bo'lgan."
+    },
+    {
+      "q": "Qaysi xalifa Ubaydulloh ibn Ziyodni Xurosonga noib qilib tayinlab, Movarounnahrga yurish uchun yuborgan?",
+      "options": [
+        "Abul Abbos Saffoh",
+        "Marvon II",
+        "Horun ar-Rashid",
+        "Muoviya I"
+      ],
+      "correct": 3,
+      "explain": "Xalifa Muoviya I Ubaydulloh ibn Ziyodni Xurosonga noib qilib yuborgan."
+    },
+    {
+      "q": "Qaysi xoqonlik hukmdori Suluxonning turonliklarga yordam berishi arablarga qarshi turk-sug'd ittifoqining kuchayishiga sabab bo'lgan?",
+      "options": [
+        "Turkash xoqonligi",
+        "Sharqiy Turk xoqonligi",
+        "G'arbiy Turk xoqonligi",
+        "No'g'ay xoqonligi"
+      ],
+      "correct": 0,
+      "explain": "Turkash xoqonligi hukmdori Suluxonning turonliklarga yordami arablarga qarshi turk-sug'd ittifoqini kuchaytirgan."
+    },
+    {
+      "q": "Arablar istilosiga qarshi Movarounnahr xalqlarining birlashishiga to'siq bo'lgan sababni toping.",
+      "options": [
+        "Mahalliy urushlarning nihoyatda ko'pligi",
+        "Kuchli boshqaruvchilik qobiliyatiga ega sulolalarning mavjud emasligi",
+        "O'z boshlaridan iqtisodiy inqirozni boshidan kechirayotganligi",
+        "Mulk hukmdorlari ichki mustaqil bo'lgani bois, o'zlarini ko'p ham markazga tobe, deb hisoblamasligi"
+      ],
+      "correct": 3,
+      "explain": "Birlashishga asosiy to'siq – mulk hukmdorlarining o'zlarini markazga tobe deb hisoblamasligi, natijada umumiy kurush uyushtirish imkonsiz bo'lgan."
+    },
+    {
+      "q": "Qaysi davlat zabt etilgach, arablarga Movarounnahr tomon yo'l ochilgan?",
+      "options": [
+        "Eftallar davlati",
+        "Sharqiy Turk xoqonligi",
+        "G'arbiy Turk xoqonligi",
+        "Sosoniylar davlati"
+      ],
+      "correct": 3,
+      "explain": "Sosoniylar davlati zabt etilgach, arablarga Movarounnahr tomon yo'l ochilgan (651-yildan keyin)."
+    }
+  ]
+},
   ]
 }
-    
 
 
     
