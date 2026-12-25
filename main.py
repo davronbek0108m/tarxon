@@ -61,10 +61,10 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px}.result-circle svg{transform:rotate(-90deg)}.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12}.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round}.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800}.result-title{font-size:22px;margin-bottom:6px;text-align:center}.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center}.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px}.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center}.res-box .num{font-size:22px;font-weight:800}.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px}.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-weight:700;cursor:pointer}
 .attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-tabs{display:flex;gap:10px;margin-bottom:16px}.review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-weight:600}.review-tab.active{background:var(--purple);color:#fff}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
 
-/* PDF FULLSCREEN + LANDSCAPE UCHUN QO'SHIMCHA */
+/* PDF FULLSCREEN + LANDSCAPE + ZOOM UCHUN */
 #page-pdf.active{padding:0;}
 #pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
-#pdf-container{transition:height .25s ease;}
+#pdf-container{transition:height .25s ease; position:relative; touch-action:none; -webkit-user-select:none; user-select:none;}
 .bottom-nav{transition:transform .25s ease, opacity .25s ease;}
 body.pdf-fullscreen{padding:0 !important;overflow:hidden;}
 body.pdf-fullscreen .bottom-nav{transform:translateY(120%);opacity:0;pointer-events:none;}
@@ -72,6 +72,8 @@ body.pdf-fullscreen #pdf-topbar{position:absolute;top:0;left:0;right:0;z-index:2
 body.pdf-fullscreen #pdf-container{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh !important;border-radius:0 !important;padding:0 !important;z-index:10;}
 body.pdf-landscape #pdf-container{padding:0 !important;}
 body.pdf-landscape .pdf-canvas-el{max-width:100vw !important;}
+.pdf-canvas-el{display:block;margin:0 auto 12px;background:#fff;transition:transform .1s ease;}
+.zoom-info{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(11,15,25,.85);color:var(--gold);padding:6px 14px;border-radius:12px;font-size:13px;z-index:30;display:none;}
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@ body.pdf-landscape .pdf-canvas-el{max-width:100vw !important;}
   </div>
   <div id="pdf-container" style="height:75vh;overflow-y:auto;background:#131A2A;border-radius:14px;padding:10px">
   </div>
+  <div id="zoom-info" class="zoom-info">100%</div>
 </div>
 
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
@@ -188,9 +191,11 @@ function renderFolders(id, data, isTest) {
 }
 
 var currentPdfUrl = null;
+var currentZoom = 1;
 
 async function openPdfInApp(title, url) {
   currentPdfUrl = url;
+  currentZoom = 1;
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   var container = document.getElementById('pdf-container');
@@ -211,22 +216,85 @@ async function openPdfInApp(title, url) {
       canvas.className = 'pdf-canvas-el';
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      canvas.style.display = 'block';
-      canvas.style.margin = '0 auto 12px';
       canvas.style.maxWidth = '100%';
-      canvas.style.background = '#fff';
       container.appendChild(canvas);
       var context = canvas.getContext('2d');
       await page.render({ canvasContext: context, viewport: viewport }).promise;
     }
-    // Ekranga bosganda panelni yashirish/ko'rsatish
-    container.onclick = function(e) {
-      e.stopPropagation();
-      togglePdfFullscreen();
-    };
+    setupZoom();
   } catch (e) {
     container.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
   }
+}
+
+function setupZoom() {
+  var container = document.getElementById('pdf-container');
+  var canvases = container.querySelectorAll('.pdf-canvas-el');
+  var zoomInfo = document.getElementById('zoom-info');
+  var initialDistance = 0;
+  var initialZoom = 1;
+  var isPinching = false;
+  var lastTap = 0;
+
+  function getDistance(t1, t2) {
+    var dx = t1.clientX - t2.clientX;
+    var dy = t1.clientY - t2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function applyZoom(z) {
+    currentZoom = Math.max(0.5, Math.min(3, z));
+    for (var i = 0; i < canvases.length; i++) {
+      canvases[i].style.transform = 'scale(' + currentZoom + ')';
+      canvases[i].style.transformOrigin = 'top center';
+    }
+    zoomInfo.style.display = 'block';
+    zoomInfo.textContent = Math.round(currentZoom * 100) + '%';
+  }
+
+  container.ontouchstart = function(e) {
+    if (e.touches.length === 2) {
+      isPinching = true;
+      initialDistance = getDistance(e.touches[0], e.touches[1]);
+      initialZoom = currentZoom;
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        // Ikki marta bosish -> zoomni tiklash / kattalashtirish
+        if (currentZoom > 1) applyZoom(1);
+        else applyZoom(1.8);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    }
+  };
+
+  container.ontouchmove = function(e) {
+    if (e.touches.length === 2 && isPinching) {
+      var newDist = getDistance(e.touches[0], e.touches[1]);
+      var factor = newDist / initialDistance;
+      applyZoom(initialZoom * factor);
+      e.preventDefault();
+    }
+  };
+
+  container.ontouchend = function(e) {
+    if (e.touches.length < 2) isPinching = false;
+    if (e.touches.length === 0) {
+      setTimeout(function() {
+        zoomInfo.style.display = 'none';
+      }, 1200);
+    }
+  };
+
+  // Ekranga 1 marta bosish (canvas ustiga) -> fullscreen toggle
+  container.onclick = function(e) {
+    if (e.target.closest && e.target.closest('.pdf-canvas-el')) {
+      togglePdfFullscreen();
+    }
+  };
 }
 
 function togglePdfFullscreen() {
@@ -237,6 +305,7 @@ function closePdf() {
   var container = document.getElementById('pdf-container');
   if (container) container.innerHTML = '';
   currentPdfUrl = null;
+  currentZoom = 1;
   document.body.classList.remove('pdf-fullscreen');
   document.body.classList.remove('pdf-landscape');
   switchPage('guides');
@@ -476,7 +545,6 @@ function showReview(filter) {
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 
-// Ekran orientatsiyasi o'zgarganda PDF ni qayta render qilish
 window.addEventListener('orientationchange', function() {
   if (currentPdfUrl && document.getElementById('page-pdf').classList.contains('active')) {
     var title = document.getElementById('pdf-title').innerText;
