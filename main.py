@@ -239,20 +239,26 @@ async function openPdfInApp(title, url) {
   try {
     var pdf = await pdfjsLib.getDocument(url).promise;
     wrap.innerHTML = '';
-    // Ekran kengligiga moslash: konteyner kengligini hisobga olamiz
+    // Ekran kengligiga moslash va yuqori aniqlik (HiDPI) uchun devicePixelRatio hisobga olinadi
     var containerWidth = container.clientWidth || window.innerWidth;
+    var dpr = window.devicePixelRatio || 1;
+    if (dpr < 2) dpr = 2; // kamida 2x aniqlik
     var firstPage = await pdf.getPage(1);
     var baseViewport = firstPage.getViewport({ scale: 1 });
-    var scale = (containerWidth - 20) / baseViewport.width;
+    var cssScale = (containerWidth - 20) / baseViewport.width;
+    var renderScale = cssScale * dpr;
     for (var pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
       var page = await pdf.getPage(pageNum);
-      var viewport = page.getViewport({ scale: scale });
+      var viewport = page.getViewport({ scale: renderScale });
       var canvas = document.createElement('canvas');
       canvas.className = 'pdf-canvas-el';
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      canvas.style.width = viewport.width + 'px';
-      canvas.style.height = viewport.height + 'px';
+      // CSS o'lcham ekranga mos (kichikroq), lekin ichki piksel ko'p — tiniq
+      canvas.style.width = (viewport.width / dpr) + 'px';
+      canvas.style.height = (viewport.height / dpr) + 'px';
+      canvas.setAttribute('data-base-width', viewport.width / dpr);
+      canvas.setAttribute('data-base-height', viewport.height / dpr);
       wrap.appendChild(canvas);
       var context = canvas.getContext('2d');
       await page.render({ canvasContext: context, viewport: viewport }).promise;
@@ -285,12 +291,8 @@ function setupZoom() {
     currentZoom = Math.max(0.5, Math.min(3, z));
     for (var i = 0; i < canvases.length; i++) {
       var c = canvases[i];
-      var baseW = parseFloat(c.getAttribute('data-base-width')) || c.width;
-      var baseH = parseFloat(c.getAttribute('data-base-height')) || c.height;
-      if (!c.getAttribute('data-base-width')) {
-        c.setAttribute('data-base-width', baseW);
-        c.setAttribute('data-base-height', baseH);
-      }
+      var baseW = parseFloat(c.getAttribute('data-base-width')) || (c.width / (window.devicePixelRatio || 1));
+      var baseH = parseFloat(c.getAttribute('data-base-height')) || (c.height / (window.devicePixelRatio || 1));
       c.style.width = (baseW * currentZoom) + 'px';
       c.style.height = (baseH * currentZoom) + 'px';
     }
