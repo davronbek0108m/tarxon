@@ -32,6 +32,12 @@ HTML_PAGE = r'''
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>TARIXON</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+</script>
 <style>
 :root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);--green:#22C55E;--red:#EF4444;--purple:#6366F1;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;}
@@ -70,8 +76,8 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
     <button class="back-btn" onclick="closePdf()">← Orqaga</button>
     <span id="pdf-title" style="font-size:13px;color:var(--text-gray)"></span>
   </div>
-  <div style="height:75vh;border-radius:14px;overflow:hidden;background:#131A2A;border:1px solid #1B2338">
-    <iframe id="pdf-frame" src="" style="width:100%;height:100%;border:none"></iframe>
+  <div id="pdf-container" style="height:75vh;overflow-y:auto;background:#131A2A;border-radius:14px;padding:10px">
+    <canvas id="pdf-canvas"></canvas>
   </div>
 </div>
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
@@ -164,16 +170,40 @@ function renderFolders(id, data, isTest) {
   }
 }
 
-function openPdfInApp(title, url) {
+async function openPdfInApp(title, url) {
   document.getElementById('pdf-title').innerText = title;
-  var frame = document.getElementById('pdf-frame');
-  frame.src = url;
   switchPage('pdf');
+  var container = document.getElementById('pdf-container');
+  container.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklanmoqda...</div>';
+  if (!window.pdfjsLib) {
+    container.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF.js kutubxonasi yuklanmadi</div>';
+    return;
+  }
+  try {
+    var pdf = await pdfjsLib.getDocument(url).promise;
+    container.innerHTML = '';
+    for (var pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      var page = await pdf.getPage(pageNum);
+      var viewport = page.getViewport({ scale: 1.5 });
+      var canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.display = 'block';
+      canvas.style.margin = '0 auto 12px';
+      canvas.style.maxWidth = '100%';
+      canvas.style.background = '#fff';
+      container.appendChild(canvas);
+      var context = canvas.getContext('2d');
+      await page.render({ canvasContext: context, viewport: viewport }).promise;
+    }
+  } catch (e) {
+    container.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';
+  }
 }
 
 function closePdf() {
-  var frame = document.getElementById('pdf-frame');
-  frame.src = '';
+  var container = document.getElementById('pdf-container');
+  if (container) container.innerHTML = '';
   switchPage('guides');
 }
 
