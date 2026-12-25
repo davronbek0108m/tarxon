@@ -27,7 +27,7 @@ guidePdfs = {
     "8-Jahon tarixi 2024": "8-Jahon tarixi-2024.pdf",
     "8-O'zbekiston tarixi 2023": "8-O'zbekiston tarixi-2023.pdf",
     "9-Jahon tarixi 2024": "9-Jahon tarixi-2024.pdf",
-    "9-O'zbekiston tarixi 2024": "9-O'zbekiston tarixi-2024.pdf",
+    "9-O'zbekiston tarixi 2024": "9-O‘zbekiston tarixi-2024.pdf",
     "10-Jahon tarixi 2022": "10-Jahon tarixi-2022.pdf",
     "10-O'zbekiston tarixi 2022": "10-O'zbekiston tarixi-2022.pdf",
     "11-Jahon tarixi 2025": "11-Jahon tarixi-2025.pdf",
