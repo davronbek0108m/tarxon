@@ -627,7 +627,1586 @@ SINF_7_UZBEK = {
     }
   ]
 },
+    {
+  "title": "8-9-m. TURK XOQONLIGI",
+  "questions": [
+    {
+      "q": "Turk xoqonligi o'z mafkurasiga ko'ra, 'el' deb atalib, qadimgi tarixda u bilan bog'liq qanday iboralar shakllangan? 1) «Mangu el»; 2) «Tangri (ilohiy) el»; 3) «Buyuk el»; 4) «Turk eli».",
+      "options": [
+        "1, 2, 4",
+        "1, 3, 4",
+        "1, 2, 3",
+        "2, 3, 4"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi mafkurasida «Mangu el» (abadiy el), «Tangri el» va «Turk eli» iboralari shakllangan."
+    },
+    {
+      "q": "«Qovunchi madaniyati» qayerdan topilgan?",
+      "options": [
+        "Samarqand viloyati Yangiyer shahri hududidan",
+        "Farg'ona viloyati Yangiyo'l shahri hududidan",
+        "Toshkent viloyati Yangikent shahri hududidan",
+        "Toshkent viloyati Yangiyo'l shahri hududidan"
+      ],
+      "correct": 3,
+      "explain": "«Qovunchi madaniyati» Toshkent viloyati Yangiyo'l shahri hududidan topilgan."
+    },
+    {
+      "q": "«Qovunchi davri qabristonlari, asosan, tuproq qo'rg'onlar va ustiga tosh uyilgan yer ostidagi maxsus qabr (katakomba) lardan iborat…» Ushbu ma'lumotlar manbasini toping.",
+      "options": [
+        "Ahmadali Asqarov «O'zbek xalqining kelib chiqish tarixi»",
+        "Karimov Tursun «O'zbek davlatchiligi tarixi»",
+        "Habibulla Sulaymonov «O'zbekistonda feodalizm munosabatlarining rivojlanishi»",
+        "Yahyo G'ulomov «O'zbekistonda irrigatsiya tarixi»"
+      ],
+      "correct": 0,
+      "explain": "Bu ma'lumot Ahmadali Asqarovning «O'zbek xalqining kelib chiqish tarixi» asaridan olingan."
+    },
+    {
+      "q": "«Turk» so'zi qanday ma'nolarni anglatadi?",
+      "options": [
+        "Kuch, qudrat, davlat",
+        "Adolat, kuch, haqiqat",
+        "Baquvvat, barkamol, odillik",
+        "Sof, toza, bejirim"
+      ],
+      "correct": 2,
+      "explain": "«Turk» so'zi baquvvat, barkamol, odillik ma'nolarini anglatadi."
+    },
+    {
+      "q": "Turk xoqonligida qaysi tilda so'zlashuvchi qabilalar ittifoqi xoqonlik asosini tashkil etar edi?",
+      "options": [
+        "Turkiy",
+        "Oromiy",
+        "Kidariy",
+        "Sug'diy"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligining asosini turkiy tilda so'zlashuvchi qabilalar ittifoqi tashkil etgan."
+    },
+    {
+      "q": "Turk xoqonligi qachon tashkil topgan?",
+      "options": [
+        "VI asr o'rtalarida",
+        "VI asr boshlarida",
+        "VI asr oxirlarida",
+        "V asr oxirlarida"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi VI asr o'rtalarida (552-yilda) tashkil topgan."
+    },
+    {
+      "q": "Turk xoqonligida o'n ming suvoriyga ega bo'lgan tuman boshi nima deb yuritilgan?",
+      "options": [
+        "«Shod»",
+        "«Tuman»",
+        "«Tudun»",
+        "«Budun»"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligida o'n ming suvoriyga ega bo'lgan tuman boshi «shod» deb yuritilgan."
+    },
+    {
+      "q": "Qaysi dinda olamning ibtidosi ikki qarama-qarshi yaratuvchi – yorug'lik va ezgulik hamda zulmat va yovuzlikdan iborat, deb hisoblangan, hamda ibodat, ro'za, sadaqa dinning arkoni hisoblangan?",
+      "options": [
+        "Shomonlik",
+        "Moniylik",
+        "Zardushtiylik",
+        "Buddaviylik"
+      ],
+      "correct": 1,
+      "explain": "Moniylik dinida dunyo ikki qarama-qarshi kuch – yorug'lik va zulmat o'rtasidagi kurash sifatida talqin etilgan."
+    },
+    {
+      "q": "Turk xoqonligi ikkiga bo'linganidan keyin qaysi hududlar Sharqiy turk xoqonligi tarkibiga o'tgan? 1) Janubiy Sibir; 2) Yettisuv; 3) Urxun havzasi (Mo'g'uliston); 4) Sharqiy Turkiston; 5) Shimoliy Xitoy; 6) Sirdaryo va Amudaryo havzalari hamda ularga tutashgan hududlar.",
+      "options": [
+        "2, 4, 6",
+        "1, 3, 5",
+        "1, 2, 3",
+        "2, 3, 4"
+      ],
+      "correct": 1,
+      "explain": "Sharqiy turk xoqonligi tarkibiga Janubiy Sibir (1), Urxun havzasi (3) va Shimoliy Xitoy (5) o'tgan."
+    },
+    {
+      "q": "Turk xoqonligi davriga oid qaysi manbada Tangri yagona, azaliy, abadiy, hayot beruvchi, yaratuvchi… kabi sifatlar bilan maqtalgan?",
+      "options": [
+        "Urxun-Yenisey yodgorliklarida",
+        "Bilga xoqon bitiklarida",
+        "Kultegin bitiklarida",
+        "Mug' qal'asi yozuvlarida"
+      ],
+      "correct": 0,
+      "explain": "Tangriga bunday sifatlar Urxun-Yenisey yodgorliklarida berilgan."
+    },
+    {
+      "q": "Tangrichilik ta'limotiga ko'ra qaysi rang ilohiy buyuklik ramzi hisoblangan?",
+      "options": [
+        "Sariq rang",
+        "Qizil rang",
+        "Ko'k rang",
+        "Qora rang"
+      ],
+      "correct": 2,
+      "explain": "Tangrichilik ta'limotida ko'k rang ilohiy buyuklik ramzi hisoblangan – «Tangri» so'zi ham «Ko'k osmon» ma'nosini anglatadi."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligi poytaxtini toping.",
+      "options": [
+        "Yettisuv",
+        "Sharqiy Turkiston",
+        "O'tukan vodiysi",
+        "Oltoy"
+      ],
+      "correct": 0,
+      "explain": "G'arbiy Turk xoqonligining poytaxti Yettisuvda joylashgan."
+    },
+    {
+      "q": "Turk xoqonligida o'n o'q budun yoki elning hokimi qanday nom bilan atalgan?",
+      "options": [
+        "«Tudun» yoki «budun»",
+        "«Qora budun» yoki «tudun»",
+        "«Sho» yoki «shoh»",
+        "«Yabg'u» yoki «jabg'u»"
+      ],
+      "correct": 3,
+      "explain": "O'n o'q elning hokimi «yabg'u» yoki «jabg'u» nomi bilan atalgan."
+    },
+    {
+      "q": "Turk xoqonligida … darajasiga faqat xoqon urug'iga mansub kishi tayinlanishi mumkin bo'lgan.",
+      "options": [
+        "tudun",
+        "budun",
+        "qora budun",
+        "yabg'u"
+      ],
+      "correct": 3,
+      "explain": "«Yabg'u» darajasiga faqat xoqon urug'iga mansub kishi tayinlanishi mumkin bo'lgan."
+    },
+    {
+      "q": "Turk xoqonligida Ashina xonadoniga siyosiy hokimiyat bergan iloh qanday atalgan?",
+      "options": [
+        "Tangri",
+        "Samo",
+        "Alloh",
+        "Xubbi"
+      ],
+      "correct": 0,
+      "explain": "Tangri Ashina xonadoniga siyosiy hokimiyat bergan iloh hisoblangan."
+    },
+    {
+      "q": "Qaysi din jon va ruhlarga, ota-bobolar ruhiga sig'inish e'tiqodini tarbiyalagan, hamda qadimgi turklarda «qam» deb yuritilgan?",
+      "options": [
+        "Zardushtiylik",
+        "Moniylik",
+        "Shomonlik",
+        "Buddaviylik"
+      ],
+      "correct": 2,
+      "explain": "Shomonlik – jon va ruhlarga sig'inish e'tiqodi bo'lib, qadimgi turklarda bu dinning vakillari «qam» deb atalgan."
+    },
+    {
+      "q": "Turk xoqonligida «budun» yoki «qora budun» nomlari bilan kimlar atalgan?",
+      "options": [
+        "Og'ir qurollangan otliq suvoriylar",
+        "Yengil qurollangan piyoda askarlar",
+        "O'troq mahalliy aholi",
+        "Ko'chmanchi chorvador aholi"
+      ],
+      "correct": 3,
+      "explain": "«Budun» yoki «qora budun» – ko'chmanchi chorvador aholini bildirgan."
+    },
+    {
+      "q": "Turk xoqonligida qanday sabablarga ko'ra hukmdor hokimiyatdan uzoqlashtirilgan?",
+      "options": [
+        "O'zidan nasl qoldira olmasa, ya'ni sulolani davom qildira olmasa",
+        "Tangri bergan siyosiy hokimiyat ishonchni oqlamasa, ya'ni o'z iqtidorini ko'rsata olmasa",
+        "Aholini o'z diniga o'tkaza olmasa",
+        "Yangi hududlarni bosib ololmasa"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligida Tangri bergan hokimiyat ishonchni oqlamasa – ya'ni hukmdor o'z iqtidorini ko'rsata olmasa, hokimiyatdan uzoqlashtirilgan."
+    },
+    {
+      "q": "Turk xoqonligida o'n o'q el sardori qancha suvoriyga ega bo'lgan?",
+      "options": [
+        "Shod (yuz ming)",
+        "Budun (besh ming)",
+        "Tuman (o'n ming)",
+        "Tudun (ellik ming)"
+      ],
+      "correct": 2,
+      "explain": "O'n o'q el sardori – «tuman» o'n ming suvoriyga ega bo'lgan."
+    },
+    {
+      "q": "Qadimgi turk jamiyati xoqon Bumin mansub bo'lgan qaysi xonadon vakillariga hukmdor sifatida qaraganlar?",
+      "options": [
+        "Ashina",
+        "Daxyu",
+        "Sagaris",
+        "Akinak"
+      ],
+      "correct": 0,
+      "explain": "Qadimgi turk jamiyati Ashina xonadoni vakillariga hukmdor sifatida qaragan."
+    },
+    {
+      "q": "Turk xoqonligi eng kuchaygan davrda qayerlargacha bo'lgan hududni egallagan?",
+      "options": [
+        "Chukotka dengizidan Qrim yarimoroligacha, Sibirdan Hindistongacha",
+        "Oxota dengizidan Qrim yarimoroligacha, Sibirdan Hindistongacha",
+        "Bering bo'g'ozidan Kichik Osiyo yarimoroligacha, Sibirdan Hindistongacha",
+        "Kamchatka yarimorolidan Qrim yarimoroligacha, Oltoydan Hindistongacha"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligi eng kuchaygan davrda Oxota dengizidan Qrim yarimoroligacha, Sibirdan Hindistongacha bo'lgan hududni egallagan."
+    },
+    {
+      "q": "Qayerdan topilgan budda haykalining bo'yi 12 metrga boradi?",
+      "options": [
+        "Ajinatepa",
+        "Avliyotepa",
+        "Oychixon qal'a",
+        "Varaxsha"
+      ],
+      "correct": 0,
+      "explain": "12 metr bo'yidagi budda haykali Ajinatepa (Tojikiston)dan topilgan."
+    },
+    {
+      "q": "Eftaliylar davlati parchalanishiga nima sabab bo'lgan?",
+      "options": [
+        "Toj-u taxt uchun kurashlar",
+        "Janubdan Eron sosoniylaridan, shimoldan esa Turk xoqonligidan zarbaga uchrashi",
+        "Iqtisodiy qoloqlik va diniy mojarolar",
+        "Ichki ziddiyatlar va mamlakatda ketma-ket ro'y bergan qurg'oqchilik"
+      ],
+      "correct": 1,
+      "explain": "Eftaliylar davlati janubdan Eron sosoniylarining va shimoldan Turk xoqonligining qo'shma zarbasidan parchalanib ketgan."
+    },
+    {
+      "q": "Eftallar davlati parchalanib ketgach qaysi hududlar Turk xoqonligi tasarrufiga o'tgan?",
+      "options": [
+        "Amudaryoning janubiy qirg'oqlarigacha bo'lgan yerlar",
+        "Amudaryoning o'ng sohillari bo'ylab Kaspiy dengizigacha cho'zilgan yerlar",
+        "Sirdaryoning janubiy qirg'oqlarigacha bo'lgan yerlar",
+        "Sirdaryoning o'ng sohillari bo'ylab Kaspiy dengizigacha cho'zilgan yerlar"
+      ],
+      "correct": 1,
+      "explain": "Eftallar davlati parchalanganidan keyin Amudaryoning o'ng sohillari bo'ylab Kaspiy dengizigacha bo'lgan yerlar Turk xoqonligi tasarrufiga o'tgan."
+    },
+    {
+      "q": "Turk xoqonligida kimlarga «yabg'u xoqon» unvoni berilgan?",
+      "options": [
+        "Bumin va Istamiga",
+        "Kultegin va Buminga",
+        "Qoracho'rin va Kulteginga",
+        "Istami va Qoracho'ringa"
+      ],
+      "correct": 0,
+      "explain": "«Yabg'u xoqon» unvoni Bumin va Istamiga berilgan."
+    },
+    {
+      "q": "Turk xoqonligi tashkil topgach, dastlab qaysi hududda yashovchi turkiy qabilalar bo'y sundirilgan?",
+      "options": [
+        "Sirdaryoning yuqori oqimida yashovchi qabilalar",
+        "Amudaryoning quyi qismida yashovchi qabilalar",
+        "Yettisuv va Sharqiy Turkistonga tutashgan yurtlarda yashovchi qabilalar",
+        "Farg'ona vodiysi va Xitoy oralig'idagi yerlarda yashovchi qabilalar"
+      ],
+      "correct": 2,
+      "explain": "Turk xoqonligi tashkil topgach, dastlab Yettisuv va Sharqiy Turkistonga tutashgan hududlardagi qabilalar bo'y sundirgan."
+    },
+    {
+      "q": "Qaysi dinda ajdodlarga, Osmonga (Tangri) va yer-suvga sig'inishgan?",
+      "options": [
+        "Moniylik",
+        "Shomonlik",
+        "Zardushtiylik",
+        "Buddaviylik"
+      ],
+      "correct": 1,
+      "explain": "Shomonlikda ajdodlarga, Tangriga (osmonga) va yer-suvga sig'inilgan."
+    },
+    {
+      "q": "VI asr o'rtalarida Turk xoqonligining hududlari qayerlargacha cho'zilgan edi?",
+      "options": [
+        "Amudaryo va Kaspiy dengizi bo'ylarigacha",
+        "Sirdaryo va Kaspiy dengizi bo'ylarigacha",
+        "Sirdaryo va Orol dengizi bo'ylarigacha",
+        "Amudaryo va Orol dengizi bo'ylarigacha"
+      ],
+      "correct": 2,
+      "explain": "VI asr o'rtalarida Turk xoqonligining hududlari Sirdaryo va Orol dengizi bo'ylarigacha cho'zilgan edi."
+    },
+    {
+      "q": "Turk xoqonligi davrida qonuniy hujjat «Turk qonunnomasi» qayerda amalda bo'lib, u ibodatxonada saqlangan?",
+      "options": [
+        "Ustrushonada",
+        "Buxoroda",
+        "Samarqandda",
+        "Marvda"
+      ],
+      "correct": 2,
+      "explain": "«Turk qonunnomasi» Samarqandda amalda bo'lib, u ibodatxonada saqlangan."
+    },
+    {
+      "q": "Qaysi omillar Turk xoqonligining ahvolini yanada og'irlashtirgan?",
+      "options": [
+        "Vizantiya, Xitoy va Eron bilan doimiy raqobat",
+        "Turk xoqonligi tasarrufida bo'lgan hududlardagi hokimlarning mustaqil siyosat yuritishi",
+        "Qabilalarning markaziy hokimiyatga bo'ysunmaslikka intilgani",
+        "Bo'ysundirilgan hududlarni mahalliy hokimlar orqali boshqarish"
+      ],
+      "correct": 0,
+      "explain": "Vizantiya, Xitoy va Eron bilan doimiy raqobat Turk xoqonligining ahvolini yanada og'irlashtirgan."
+    },
+    {
+      "q": "Nima sababdan turkiylar o'z dinini «shomonlik» ni «qam» deb atashgan?",
+      "options": [
+        "Ushbu dinning oliy xudosi «qam» deb atalgani sababli",
+        "«Qam» so'zi «shomon» so'ziga qaraganda chuqurroq ma'noga ega bo'lganligi sababli",
+        "Turklarda «shomon» so'zi muqaddas hisoblanib, aytish taqiqlangani sababli",
+        "Turklarda «shomon» so'zi bo'lmagani sababli"
+      ],
+      "correct": 3,
+      "explain": "Turkiylarda «shomon» so'zi bo'lmagani sababli ular bu dinning vakillari va dinning o'zini «qam» deb atashgan."
+    },
+    {
+      "q": "Turk xoqonligi davriga oid budda haykallari Farg'ona vodiysidagi …dan hamda Qo'rg'ontepa yaqinidagi …dan topilib, o'rganilgan.",
+      "options": [
+        "Quva/Oychixon qal'a",
+        "Qamchiq/Avliyotepa",
+        "Quva/Ajinatepa",
+        "Sangirtepa/Ajinatepa"
+      ],
+      "correct": 2,
+      "explain": "Budda haykallari Farg'ona vodiysidagi Quvadan va Qo'rg'ontepa yaqinidagi Ajinatepa (Tojikiston)dan topilgan."
+    },
+    {
+      "q": "Turk xoqonligi qaysi davlat bilan eftaliylarga qarshi o'zaro harbiy ittifoq tuzgan va bu ittifoq qarindoshlik bilan mustahkamlangan?",
+      "options": [
+        "Eron sosoniylari",
+        "Gupta imperatorlari",
+        "Sug'd ixshidlari",
+        "Choch malikshohlari"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi Eron sosoniylari bilan eftaliylarga qarshi ittifoq tuzgan va bu ittifoq qarindoshlik bilan mustahkamlangan."
+    },
+    {
+      "q": "Turk xoqonligida el va xoqon hokimiyatining Tangri tomonidan qaysi xonadonga «Turk budun (xalqi)» ga in'om qilinganiga ishonilgan?",
+      "options": [
+        "Daxyu",
+        "Akinak",
+        "Sagaris",
+        "Ashina"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligida Tangri hokimiyatni Ashina xonadoniga in'om qilgan deb hisoblangan."
+    },
+    {
+      "q": "Turk xoqonligining mafkuraviy asosi qaysi din bo'lgan?",
+      "options": [
+        "Moniylik",
+        "Buddaviylik",
+        "Shomonlik",
+        "Zardushtiylik"
+      ],
+      "correct": 2,
+      "explain": "Turk xoqonligining mafkuraviy asosi shomonlik bo'lgan."
+    },
+    {
+      "q": "Turk xoqonligining asoschisi kim?",
+      "options": [
+        "Qoracho'rin",
+        "Bumin",
+        "Istami",
+        "Kultegin"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligining asoschisi Bumin xoqon (Tumen) bo'lgan."
+    },
+    {
+      "q": "Qaysi davlat janubdan Eron sosoniylaridan, shimoldan esa Turk xoqonligidan zarbaga uchrab parchalanib ketgan?",
+      "options": [
+        "Kushonlar",
+        "Eftaliylar",
+        "Xiyoniylar",
+        "Kidariylar"
+      ],
+      "correct": 1,
+      "explain": "Eftaliylar davlati janubdan sosoniylar va shimoldan Turk xoqonligining qo'shma zarbasidan parchalanib ketgan."
+    },
+    {
+      "q": "Turklarning g'arbga tomon yurishlariga kim boshchilik qilgan?",
+      "options": [
+        "Kultegin",
+        "Bumin",
+        "Istami",
+        "Qoracho'rin"
+      ],
+      "correct": 2,
+      "explain": "Turklarning g'arbga tomon yurishlariga Istami (Bumining ukasi) boshchilik qilgan."
+    },
+    {
+      "q": "Eftallar davlati parchalanib ketgach qaysi hududlar Eron sosoniylari tasarrufiga o'tgan?",
+      "options": [
+        "Amudaryoning o'ng sohillari bo'ylab Kaspiy dengizigacha bo'lgan viloyatlar",
+        "Amudaryoning janubiy qirg'oqlarigacha bo'lgan viloyatlar",
+        "Sirdaryoning janubiy qirg'oqlarigacha bo'lgan viloyatlar",
+        "Sirdaryoning o'ng sohillari bo'ylab Kaspiy dengizigacha bo'lgan viloyatlar"
+      ],
+      "correct": 1,
+      "explain": "Eftallar davlati parchalanganidan keyin Amudaryoning janubiy qirg'oqlarigacha bo'lgan viloyatlar Eron sosoniylari tasarrufiga o'tgan."
+    },
+    {
+      "q": "Qachon Turk xoqonligi Sharqiy turk xoqonligi va G'arbiy turk xoqonligiga bo'linib ketgan?",
+      "options": [
+        "VI asrning 60-yillari oxirlarida",
+        "VI asrning 70-yillari oxirlarida",
+        "VI asrning 80-yillari oxirlarida",
+        "VI asrning 90-yillari oxirlarida"
+      ],
+      "correct": 2,
+      "explain": "Turk xoqonligi VI asrning 80-yillari oxirlarida (583-yilda) ikkiga bo'linib ketgan."
+    },
+    {
+      "q": "Sharqiy Turk xoqonligi poytaxtini toping.",
+      "options": [
+        "Oltoy",
+        "Sharqiy Turkiston",
+        "O'tukan vodiysi",
+        "Yettisuv"
+      ],
+      "correct": 2,
+      "explain": "Sharqiy Turk xoqonligining poytaxti O'tukan vodiysi (Mo'g'uliston)da joylashgan."
+    },
+    {
+      "q": "Turk xoqonligi ikkiga bo'linganidan keyin qaysi hududlar G'arbiy turk xoqonligi tarkibiga o'tgan? 1) Janubiy Sibir; 2) Yettisuv; 3) Urxun havzasi (Mo'g'uliston); 4) Sharqiy Turkiston; 5) Shimoliy Xitoy; 6) Sirdaryo va Amudaryo havzalari hamda ularga tutashgan hududlar.",
+      "options": [
+        "1, 3, 5",
+        "1, 2, 3",
+        "2, 4, 6",
+        "2, 3, 4"
+      ],
+      "correct": 2,
+      "explain": "G'arbiy turk xoqonligi tarkibiga Yettisuv (2), Sharqiy Turkiston (4) va Sirdaryo-Amudaryo havzalari (6) kirgan."
+    },
+    {
+      "q": "Turkiylarda qadimda qaysi hayvon ilohiylashtirilgan va ko'plab nishonlarida uning tasviri mavjud bo'lgan?",
+      "options": [
+        "Kiyik",
+        "Qoplon",
+        "Ot",
+        "Bo'ri"
+      ],
+      "correct": 3,
+      "explain": "Turkiylarda bo'ri ilohiylashtirilgan – Ashina urug'ining afsonasiga ko'ra ular bo'ridan kelib chiqqan."
+    },
+    {
+      "q": "Turk xoqonligi davrida «Ezgu amal, ezgu fikr, ezgu so'z» shiori qaysi dinga tegishli?",
+      "options": [
+        "Shomonlik",
+        "Zardushtiylik",
+        "Moniylik",
+        "Buddaviylik"
+      ],
+      "correct": 1,
+      "explain": "«Ezgu amal, ezgu fikr, ezgu so'z» shiori zardushtiylik diniga tegishli."
+    },
+    {
+      "q": "Qaysi omil Turk xoqonligini tobora zaiflashtirgan?",
+      "options": [
+        "Turk xoqonligi tasarrufida bo'lgan hududlardagi hokimlarning mustaqil siyosat yuritishi",
+        "Bo'ysundirilgan hududlarni mahalliy hokimlar orqali boshqarish",
+        "O'zaro ichki ziddiyatlar va urushlar",
+        "Qabilalarning markaziy hokimiyatga bo'ysunmaslikka intilgani"
+      ],
+      "correct": 1,
+      "explain": "Bo'ysundirilgan hududlarni mahalliy hokimlar orqali boshqarish Turk xoqonligini tobora zaiflashtirgan."
+    },
+    {
+      "q": "Eftaliylar o'z davlatining shimoliy hududlarini Turk xoqonligidan mudofaa qilish bilan band bo'lgan bir paytda sosoniylar janubiy o'lkalar bo'lmish qaysi viloyatlarni ulardan tortib olganlar?",
+      "options": [
+        "Baqtriya va Toxaristonni",
+        "Marg'iyona va Sug'diyonani",
+        "Sug'diyona va Baqtriyani",
+        "Toxariston va Chag'oniyonni"
+      ],
+      "correct": 3,
+      "explain": "Sosoniylar eftaliylardan Toxariston va Chag'oniyonni tortib olganlar."
+    },
+    {
+      "q": "Ajinatepadan topilgan budda haykali hozirda qaysi shahardagi Milliy arxeologiya muzeyida saqlanadi?",
+      "options": [
+        "Toshkent shahrida",
+        "Bishkek shahrida",
+        "Ostona shahrida",
+        "Dushanbe shahrida"
+      ],
+      "correct": 3,
+      "explain": "Ajinatepadan topilgan budda haykali Dushanbe (Tojikiston)dagi Milliy arxeologiya muzeyida saqlanadi."
+    },
+    {
+      "q": "«Katakomba» nima?",
+      "options": [
+        "Oilaviy dafn qilinadigan maxsus qabr",
+        "Oltindan yasalgan daxma ichidagi maxsus qabr",
+        "Ustiga tosh uyilgan yer ostidagi maxsus qabr",
+        "Podshohlar uchun maxsus qabr"
+      ],
+      "correct": 2,
+      "explain": "«Katakomba» – ustiga tosh uyilgan yer ostidagi maxsus qabr xonasi."
+    }
+  ]
+},
+    {
+  "title": "10–11-m. GʻARBIY TURK XOQONLIGI",
+  "questions": [
+    {
+      "q": "Abruy qo'zg'olonini bostirish uchun qaysi turk xoqoni o'g'li Sheri Kishvar (El Arslon) boshliq qo'shin yuborgan?",
+      "options": [
+        "Kultegin",
+        "To'n yabg'u",
+        "Qoracho'rin",
+        "Istami"
+      ],
+      "correct": 2,
+      "explain": "Abruy qo'zg'olonini bostirish uchun turk xoqoni Qoracho'rin o'g'li Sheri Kishvar boshliq qo'shin yuborgan."
+    },
+    {
+      "q": "VII asrning birinchi yarmida G'arbiy Turk xoqonligidan Xitoyga necha marta elchi yuborilgan?",
+      "options": [
+        "Sakkiz marotaba",
+        "To'qqiz marotaba",
+        "Yetti marotaba",
+        "Olti marotaba"
+      ],
+      "correct": 1,
+      "explain": "VII asrning birinchi yarmida G'arbiy Turk xoqonligidan Xitoyga to'qqiz marotaba elchi yuborilgan."
+    },
+    {
+      "q": "Turk xoqonligi davrida hunarmandchilik mahsulotlarini yasash uchun tosh va tuz qayerdan qazib olingan?",
+      "options": [
+        "Shahrisabzda",
+        "Farg'ona va Sug'dda",
+        "Iloqda",
+        "Ustrushonada"
+      ],
+      "correct": 0,
+      "explain": "Tosh va tuz Shahrisabzda qazib olingan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Sug'd yozuvi qanday tartibda yozilgan?",
+      "options": [
+        "Pastdan tepaga qarab",
+        "O'ngdan chapga qarab",
+        "Chapdan o'nga qarab",
+        "Tepadan pastga qarab"
+      ],
+      "correct": 2,
+      "explain": "Ilk o'rta asrlarda Sug'd yozuvi chapdan o'nga qarab qarab yozilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda quyidagi qaysi hudud mahalliy hokimlari ayrim vaqtlarda Choch va Xorazmning ham hokimi bo'lganlar?",
+      "options": [
+        "Toxariston",
+        "Buxoro",
+        "Sug'd",
+        "Ustrushona"
+      ],
+      "correct": 2,
+      "explain": "Sug'd hokimlari ayrim vaqtlarda Choch va Xorazmning ham hokimi bo'lganlar."
+    },
+    {
+      "q": "Ilk o'rta asrlarda O'rta Osiyoda bola necha yoshga to'lishi bilan uni bilim olishga yo'llab, dastavval, xat-savod va hisob-kitobni o'rganishga jalb etganlar?",
+      "options": [
+        "5 yoshga",
+        "7 yoshga",
+        "6 yoshga",
+        "4 yoshga"
+      ],
+      "correct": 0,
+      "explain": "Ilk o'rta asrlarda O'rta Osiyoda bolalar 5 yoshga to'lgach xat-savod va hisob-kitobni o'rganishga jalb etilgan."
+    },
+    {
+      "q": "Turk xoqonligi davrida qaysi hududga hozirgi Panjikentdan Karmanagacha bo'lgan yerlar kirgan?",
+      "options": [
+        "Sug'd hududlariga",
+        "Choch hududlariga",
+        "Toxariston hududlariga",
+        "Ustrushona hududlariga"
+      ],
+      "correct": 0,
+      "explain": "Panjikentdan Karmanagacha bo'lgan yerlar Sug'd hududlariga kirgan."
+    },
+    {
+      "q": "Abruy boshchiligidagi qo'zg'olondan vahimaga tushgan mulkdor dehqonlar va boy savdogarlar Buxoro viloyatini tark etib, qayerga borib o'rnashganlar?",
+      "options": [
+        "Xorazm vohasiga",
+        "Sharqiy Turkiston va Yettisuvga",
+        "Turkiston va Taroz atrofiga",
+        "Farg'ona vodiysiga"
+      ],
+      "correct": 2,
+      "explain": "Buxoro viloyatini tark etgan mulkdor dehqonlar va savdogarlar Turkiston va Taroz atrofiga borib o'rnashganlar."
+    },
+    {
+      "q": "Turk xoqonligida ishlab chiqilgan jinoyatchilikka qarshi qonun hujjatlariga ko'ra, sodir etilgan jinoyat uchun jazoning asosiy qanday turlari berilgan? 1) Qatl etish; 2) Tana a'zolarini kesib tashlash; 3) Zararni to'lash; 4) Mol-mulk tarzida tovon to'lash.",
+      "options": [
+        "1, 2, 4",
+        "1, 2, 3",
+        "2, 3, 4",
+        "1, 2, 3, 4"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligi qonunlariga ko'ra asosiy jazo turlari: qatl etish (1), tana a'zolarini kesib tashlash (2), zararni poqlash (3) va mol-mulk tarzida tovon to'lash (4)."
+    },
+    {
+      "q": "Turk xoqonligi davrida Turon zaminida turkiy yozuv bilan bir qatorda yana qaysi yozuvlar ham keng qo'llanilgan edi?",
+      "options": [
+        "Sug'd va Xorazm yozuvlari",
+        "Sug'd va Baqtriya yozuvlari",
+        "Baqtriya va Kushon yozuvlari",
+        "Baqtriya va Xorazm yozuvlari"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi davrida Turon zaminida turkiy yozuv bilan bir qatorda Sug'd va Xorazm yozuvlari ham keng qo'llanilgan."
+    },
+    {
+      "q": "VII asrning birinchi yarmida G'arbiy Turk xoqonligidan qaysi davlatga to'qqiz marotaba elchi yuborilgan?",
+      "options": [
+        "Rimga",
+        "Vizantiyaga",
+        "Hindistonga",
+        "Xitoyga"
+      ],
+      "correct": 3,
+      "explain": "G'arbiy Turk xoqonligidan Xitoyga to'qqiz marta elchi yuborilgan."
+    },
+    {
+      "q": "Turk xoqonligida birovga jarohat yetkazgani yoxud mayib qilgani uchun qanday jazo turi qo'llanilgan?",
+      "options": [
+        "Mol-mulki bilan tovon to'lashga majbur etilgan",
+        "Qo'li yoki oyog'i kesilgan",
+        "Qullikka sotilgan",
+        "Qatl qilingan"
+      ],
+      "correct": 0,
+      "explain": "Birovga jarohat yetkazgani yoki mayib qilgani uchun mol-mulki bilan tovon to'lash jazosi qo'llanilgan."
+    },
+    {
+      "q": "VII asrdan boshlab quyidagi qaysi hudud mustaqil mulklar ittifoqidan iborat bo'lgan?",
+      "options": [
+        "Choch",
+        "Buxoro",
+        "Toxariston",
+        "Ustrushona"
+      ],
+      "correct": 1,
+      "explain": "VII asrdan boshlab Buxoro mustaqil mulklar ittifoqidan iborat bo'lgan."
+    },
+    {
+      "q": "Qaysi manbada garchi turklar doimiy yashash joylariga ega bo'lmasa ham, lekin ularning har birida ajratib berilgan yer borligi haqida ma'lumot berilgan?",
+      "options": [
+        "Xitoy manbalarida",
+        "Vizantiya manbalarida",
+        "Turkiy manbalarda",
+        "Arab manbalarida"
+      ],
+      "correct": 0,
+      "explain": "Turklar yer egaligining mavjudligi haqida Xitoy manbalarida ma'lumot berilgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligida kimning davrida boshqaruv tartiblari isloh qilinib, viloyat hokimlarini xoqonlik ma'muriyati bilan bevosita bog'lash amalga oshirilgan?",
+      "options": [
+        "Istemi",
+        "Qoracho'rin",
+        "Bumin",
+        "To'n yabg'u"
+      ],
+      "correct": 3,
+      "explain": "To'n yabg'u davrida G'arbiy Turk xoqonligida boshqaruv tartiblari isloh qilingan."
+    },
+    {
+      "q": "Turk xoqonligida o'g'rilik yoki buzuqlik qilgan shaxsga qanday jazo qo'llanilgan?",
+      "options": [
+        "Qo'li yoki oyog'i kesilgan",
+        "Qullikka sotilgan",
+        "Qatl qilingan",
+        "Mol-mulki bilan tovon to'lashga majbur etilgan"
+      ],
+      "correct": 0,
+      "explain": "O'g'rilik yoki buzuqlik qilgan shaxs qo'li yoki oyog'i kesilgan."
+    },
+    {
+      "q": "«Tempera» nima?",
+      "options": [
+        "Tuxum sarig'iga rangdor mineral upasi aralashtirib tayyorlanadigan bo'yoq",
+        "Tuxum oqiga rangsiz mineral upasi aralashtirib tayyorlanadigan taom",
+        "Tuxum sarig'iga rangdor mineral toshlar aralashtirib tayyorlanadigan yonuvchi modda",
+        "Tuxum sarig'iga rangdor mineral upasi aralashtirib tayyorlanadigan malham"
+      ],
+      "correct": 0,
+      "explain": "«Tempera» – tuxum sarig'iga rangdor mineral upasi aralashtirib tayyorlanadigan bo'yoq turi."
+    },
+    {
+      "q": "Turk xoqoniga qarshi ko'tarilgan qo'zg'olon bostirilgach, uning yo'lboshchisi Abruy … .",
+      "options": [
+        "o'ldirilgan",
+        "boshqa yurtga qochib ketgan",
+        "bir umrlik zindonga tashlangan",
+        "jangda halok bo'lgan"
+      ],
+      "correct": 0,
+      "explain": "Qo'zg'olon bostirilgach, Abruy o'ldirilgan."
+    },
+    {
+      "q": "Turk xoqonligida shaxsga qarshi qaratilgan boshqa jinoyatlar uchun yetkazilgan zararni necha barobar qilib to'lash sharti qo'yilgan edi?",
+      "options": [
+        "O'n barobar",
+        "Besh barobar",
+        "O'n besh barobar",
+        "Yigirma barobar"
+      ],
+      "correct": 0,
+      "explain": "Turk xoqonligi qonunlariga ko'ra shaxsga yetkazilgan zarar o'n barobar qilib to'langan."
+    },
+    {
+      "q": "Turk xoqonligi davrida hunarmandchilik mahsulotlarini yasash uchun qo'rg'oshin, kumush va oltin qayerdan qazib olingan?",
+      "options": [
+        "Farg'ona va Sug'dda",
+        "Shahrisabzda",
+        "Ustrushonada",
+        "Iloqda"
+      ],
+      "correct": 3,
+      "explain": "Qo'rg'oshin, kumush va oltin Iloqda qazib olingan."
+    },
+    {
+      "q": "«Bu ko'hna shahar dunyo ahamiyatiga ega bo'lgani» bois Panjikent qachon UNESCO ro'yxatiga kiritilgan?",
+      "options": [
+        "2014-yilda",
+        "2015-yilda",
+        "2017-yilda",
+        "2016-yilda"
+      ],
+      "correct": 3,
+      "explain": "Panjikent 2016-yilda UNESCO jahon merosi ro'yxatiga kiritilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda O'rta Osiyoda bolalar balog'at yoshiga yetgach … .",
+      "options": [
+        "xat-savod va hisob-kitobni o'rganishga jalb etganlar",
+        "dunyo tanish, savdo-tijorat ishlarini o'rganish uchun dunyo safariga chiqarilgan",
+        "uzoq muddatli harbiy hizmatga jalb qilganlar",
+        "oila qurib, yangi avlod o'stirishga undaganlar"
+      ],
+      "correct": 1,
+      "explain": "Ilk o'rta asrlarda O'rta Osiyoda bolalar balog'at yoshiga yetgach savdo-tijorat ishlarini o'rganish uchun dunyo safariga chiqarilgan."
+    },
+    {
+      "q": "«Devoriy tasvirlarning ichida, ayniqsa, bir xonadan topilgani ancha yaxshi saqlanib qolgan. Devorlar, supa xom g‘isht va paxsadan bunyod etilgan. Xona to‘rida taxtga o‘xshash o‘rindiq joylashgan bo‘lsa kerak, supaning o‘sha qismi bo‘rtib turganligi aniqlangan. Xona devorlaridagi rasmlarda shoh a’yonlari, Chag‘oniyon, Toxariston, Sharqiy Turkiston, Choch, Chinu Mochin, Hindiston va boshqa mamlakatlardan kelgan elchilar, olib kelingan ot-ulov, sovg‘alar va ov sahnasi ifodalangan. Suratlar nihoyatda nafis ishlanib, yuqori did bilan bo‘yalgan». Yuqoridagi jumlalar qaysi shahar xarobalariga tegishli?",
+      "options": [
+        "Afrosiyob",
+        "Varaxsha",
+        "Tuproqqal'a",
+        "Ajinatepa"
+      ],
+      "correct": 0,
+      "explain": "Bu tavsif Afrosiyob (Samarqand) xarobalariga tegishli – u yerdan topilgan mashhur 'elchilar zali'dagi devoriy tasvirlar haqida aytilgan."
+    },
+    {
+      "q": "Turk xoqonligi davrida hunarmandchilik mahsulotlarini yasash uchun oltin, temir, mis qayerdan qazib olingan?",
+      "options": [
+        "Shahrisabzda",
+        "Ustrushonada",
+        "Farg'ona va Sug'dda",
+        "Iloqda"
+      ],
+      "correct": 2,
+      "explain": "Oltin, temir va mis Farg'ona va Sug'dda qazib olingan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda «Hamuket» so'zi Buxoro tilida qanday ma'noni anglatgan?",
+      "options": [
+        "«Hamuk – ulug'larning shahari»",
+        "«Hamuk – buyuklarning shahari»",
+        "«Hamuk – gavharning shahari»",
+        "«Hamuk – oltinning shahari»"
+      ],
+      "correct": 2,
+      "explain": "«Hamuket» – «Hamuk» (gavhar) va «ket» (shahar) so'zlaridan iborat bo'lib, «Gavharning shahri» ma'nosini anglatadi."
+    },
+    {
+      "q": "Ilk o'rta asrlarda quyidagi qaysi hududda bolalar kaftiga tanga qo'yib, tiliga asal surtish odati bo'lgan?",
+      "options": [
+        "Sug'dda",
+        "Chochda",
+        "Xorazmda",
+        "Buxoroda"
+      ],
+      "correct": 0,
+      "explain": "Sug'dda bolalar kaftiga tanga qo'yib, tiliga asal surtish odati bo'lgan."
+    },
+    {
+      "q": "VII asrning birinchi yarmida G'arbiy Turk xoqonligidan qaysi davlatga bir yilning o'zida Buxoro, Samarqand, Ishtixon va Ustrushonadan birlashgan juda katta savdo karvoni yuborilgan?",
+      "options": [
+        "Hindistonga",
+        "Vizantiyaga",
+        "Rimga",
+        "Xitoyga"
+      ],
+      "correct": 3,
+      "explain": "Buxoro, Samarqand, Ishtixon va Ustrushonadan birlashgan katta savdo karvoni Xitoyga yuborilgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligida hukmdor qarorgohi vazifasini bajargan shaharlar nomlari to'g'ri moslashtirilgan javobni toping.",
+      "options": [
+        "Suyab (Sharqiy Turkiston), Beshbaliq (Turfan), Ek-tog' (Oq Bishim)",
+        "Suyab (Oq Bishim), Beshbaliq (Sharqiy Turkiston), Ek-tog' (Turfan)",
+        "Suyab (Oq Bishim), Beshbaliq (Turfan), Ek-tog' (Sharqiy Turkiston)",
+        "Suyab (Turfan), Beshbaliq (Oq Bishim), Ek-tog' (Sharqiy Turkiston)"
+      ],
+      "correct": 2,
+      "explain": "G'arbiy Turk xoqonligida: Suyab – Oq Bishim (Qirg'iziston), Beshbaliq – Turfan (Sharqiy Turkiston), Ek-tog' – Sharqiy Turkistonda joylashgan."
+    },
+    {
+      "q": "Abruy qo'zg'oloni va uning bostirilishi haqida qaysi manbada keltirilgan?",
+      "options": [
+        "Muhammad ibn Jarir at-Tabariyning «Tarix ar-rusul val-muluk» asarida",
+        "Abu Rayhon Beruniyning «Qadimgi xalqlardan qolgan yodgorliklar» asarida",
+        "Abu Bakr Narshaxiyning «Buxoro tarixi» asarida",
+        "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asarida"
+      ],
+      "correct": 2,
+      "explain": "Abruy qo'zg'oloni haqida Abu Bakr Narshaxiyning «Buxoro tarixi» asarida keltirilgan."
+    },
+    {
+      "q": "Qayerda Sheri Kishvardan keyin podshohlik qilganlar Iskajkat, Sharg', Romtin, Faraxshiy (Varaxsha) qishlog'iga asos solishgan?",
+      "options": [
+        "Naxshabda",
+        "Sug'dda",
+        "Buxoroda",
+        "Chochda"
+      ],
+      "correct": 2,
+      "explain": "Buxoroda Sheri Kishvardan keyin podshohlik qilganlar Iskajkat, Sharg', Romtin va Varaxsha qishlog'iga asos solishgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligi o'z ehtiyoji va hayotiy zaruratidan kelib chiqib, qaysi islohotlarni amalga oshirgan? 1) «O'nlik» tizimni yaratish; 2) Vazirliklarni tashkil etish; 3) Vassal hokimliklar hududida o'z qarorgohlarini barpo etish; 4) Davlat boshqaruvini takomillashtirish.",
+      "options": [
+        "1, 2, 4",
+        "1, 3, 4",
+        "2, 3, 4",
+        "1, 2, 3"
+      ],
+      "correct": 1,
+      "explain": "G'arbiy Turk xoqonligi: «o'nlik» tizimni (1), vassal hokimliklar hududida qarorgohlar barpo etish (3) va davlat boshqaruvini takomillashtirish (4) islohotlarini amalga oshirgan."
+    },
+    {
+      "q": "Quyidagi qaysi asarda ulug' ajdodlarimizning qadimiy tarixi, boy madaniyati bilan birga Navro'z bayramiga oid ma'lumotlar ham aks etgan?",
+      "options": [
+        "Abu Rayhon Beruniyning «Qadimgi xalqlardan qolgan yodgorliklar» asarida",
+        "Alisher Navoiyning «Majolis un-nafois» asarida",
+        "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asarida",
+        "Abu Bakr Narshaxiyning «Buxoro tarixi» asarida"
+      ],
+      "correct": 2,
+      "explain": "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asarida Navro'z bayramiga oid ma'lumotlar ham aks etgan."
+    },
+    {
+      "q": "Turk xoqonligiga qarshi qo'zg'olon ko'targan Abruyning kelib chiqishi to'g'ri ko'rsatilgan javobni toping.",
+      "options": [
+        "Harbiy qatlamga mansub shaxs bo'lgan",
+        "Xoqon xonadoniga mansub shaxs bo'lgan",
+        "Buxorxudotlar sulolasiga mansub shaxs bo'lgan",
+        "Kambag'al kadivar qatlamiga mansub shaxs bo'lgan"
+      ],
+      "correct": 1,
+      "explain": "Abruy xoqon xonadoniga mansub shaxs bo'lgan."
+    },
+    {
+      "q": "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asari qachon yaratilgan?",
+      "options": [
+        "XI asrda",
+        "XII asrda",
+        "IX asrda",
+        "X asrda"
+      ],
+      "correct": 0,
+      "explain": "Mahmud Qoshg'ariyning «Devonu lug'otit-turk» asari XI asrda (1072-74-yillarda) yaratilgan."
+    },
+    {
+      "q": "Manbalarda Sheri Kishvar Buxoro shahristonini qurib, necha yil podshohlik qilgani aytiladi?",
+      "options": [
+        "15 yil",
+        "30 yil",
+        "20 yil",
+        "10 yil"
+      ],
+      "correct": 2,
+      "explain": "Manbalarda Sheri Kishvar Buxoroda 20 yil podshohlik qilgani aytiladi."
+    },
+    {
+      "q": "Qachon G'arbiy Turk xoqonligi bilan Xitoy o'rtasida, ayniqsa, iqtisodiy aloqalar faollashgan?",
+      "options": [
+        "VII asrning birinchi yarmida",
+        "VI asrning ikkinchi yarmida",
+        "VII asrning ikkinchi yarmida",
+        "VI asrning birinchi yarmida"
+      ],
+      "correct": 0,
+      "explain": "G'arbiy Turk xoqonligi bilan Xitoy o'rtasidagi iqtisodiy aloqalar VII asrning birinchi yarmida faollashgan."
+    },
+    {
+      "q": "Qaysi Turk xoqoniga ulug'ligi sababli «Biyog'u» laqabi berilgan?",
+      "options": [
+        "Sheri Kishvar",
+        "To'n yabg'u",
+        "Qarojurin",
+        "Istami"
+      ],
+      "correct": 2,
+      "explain": "Qarojuringa ulug'ligi sababli «Biyog'u» laqabi berilgan."
+    },
+    {
+      "q": "Turk xoqonligida isyon ko'tarish va sotqinlik jinoyati uchun qanday jazo berilgan?",
+      "options": [
+        "Qullikka sotilgan",
+        "Mol-mulki bilan tovon to'lashga majbur etilgan",
+        "Qo'li yoki oyog'i kesilgan",
+        "Qatl qilingan"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligida isyon ko'tarish va sotqinlik uchun qatl jazosi qo'llanilgan."
+    },
+    {
+      "q": "Buxoroda kimdan keyin podshohlik qilganlar Iskajkat, Sharg', Romtin, Faraxshiy (Varaxsha) qishlog'iga asos solishgan?",
+      "options": [
+        "To'n yabg'u",
+        "Qarojurin",
+        "Bumin",
+        "Sheri Kishvar"
+      ],
+      "correct": 3,
+      "explain": "Buxoroda Sheri Kishvardan keyin kelgan podshohlar Iskajkat, Sharg', Romtin va Varaxshaga asos solishgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqonligi hukmdorlari qaysi davlatlar bilan bo'lgan munosabatlarda uzoq yillar o'z ta'sirini o'tkazganlar?",
+      "options": [
+        "Rim, Eron va Vizantiya",
+        "Xitoy, Eron va Vizantiya",
+        "Xitoy, Sharqiy Turk xoqonligi va Vizantiya",
+        "Xitoy, Parfiya va Vizantiya"
+      ],
+      "correct": 1,
+      "explain": "G'arbiy Turk xoqonligi Xitoy, Eron va Vizantiya bilan munosabatlarda uzoq yillar o'z ta'sirini o'tkazgan."
+    },
+    {
+      "q": "Qaysi asrga kelib G'arbiy Turk xoqonligi taraqqiy etgan?",
+      "options": [
+        "VII asrning birinchi choragida",
+        "VII asrning ikkinchi choragida",
+        "VI asrning birinchi choragida",
+        "VI asrning ikkinchi choragida"
+      ],
+      "correct": 0,
+      "explain": "G'arbiy Turk xoqonligi VII asrning birinchi choragida eng yuksak taraqqiyotiga yetgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqoni kimlar yordamida mustaqil hokimliklar ustidan nazoratni kuchaytirgan?",
+      "options": [
+        "O'z amaldorlari – budunlar yordamida",
+        "O'z qarindoshlari – jabg'ular yordamida",
+        "O'z lashkarboshilari – shodlar yordamida",
+        "O'z noiblari – tudunlar yordamida"
+      ],
+      "correct": 3,
+      "explain": "G'arbiy Turk xoqoni o'z noiblari – tudunlar yordamida mustaqil hokimliklar ustidan nazoratni kuchaytirgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda «hamuk» so'zi Buxoro tilida qanday ma'noni anglatgan?",
+      "options": [
+        "«Buyuk»",
+        "«Gavhar»",
+        "«Katta»",
+        "«Oltin»"
+      ],
+      "correct": 1,
+      "explain": "«Hamuk» so'zi Buxoro tilida «gavhar» ma'nosini anglatgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda O'rta Osiyo shaharlarida sug'd-turk ikki tilliligi rasmiy odat bo'lganligi haqida kim, qaysi asarida yozib qoldirgan?",
+      "options": [
+        "Abu Rayhon Beruniy «Qadimgi xalqlardan qolgan yodgorliklar» asarida",
+        "Mahmud Qoshg'ariy «Devonu lug'otit-turk» asarida",
+        "Abu Bakr Narshaxiy «Buxoro tarixi» asarida",
+        "Alisher Navoiy «Majolis un-nafois» asarida"
+      ],
+      "correct": 1,
+      "explain": "Mahmud Qoshg'ariy «Devonu lug'otit-turk» asarida sug'd-turk ikki tilliligi rasmiy odat bo'lganligi haqida yozib qoldirgan."
+    },
+    {
+      "q": "Turk xoqonligiga qarshi Abruy qo'zg'oloni qayerda boshlangan?",
+      "options": [
+        "Sug'dda",
+        "Chochda",
+        "Xorazmda",
+        "Buxoroda"
+      ],
+      "correct": 3,
+      "explain": "Abruy qo'zg'oloni Buxoroda boshlangan."
+    },
+    {
+      "q": "Quyidagi qaysi davlatda davlat boshqaruvidagi barcha bog'inlarida lavozim egalari harbiy unvonga ega bo'lishi shart hisoblangan?",
+      "options": [
+        "Eftallar davlatida",
+        "G'arbiy Turk xoqonligida",
+        "Kidariylar davlatida",
+        "Sharqiy Turk xoqonligida"
+      ],
+      "correct": 1,
+      "explain": "G'arbiy Turk xoqonligida davlat boshqaruvining barcha bosqichlarida lavozim egalari harbiy unvonga ega bo'lishi shart hisoblangan."
+    }
+  ]
+},
+    {
+  "title": "12–13-m. MAHALLIY HOKIMLIKLARNING TASHKIL ",
+  "questions": [
+    {
+      "q": "Teginlar sulolasi davrida Chochda shahzoda, taxt vorisi qanday atalgan?",
+      "options": [
+        "Budun",
+        "Tudun",
+        "Tegin",
+        "Ixrid"
+      ],
+      "correct": 2,
+      "explain": "Teginlar sulolasi davrida Chochda shahzoda, taxt vorisi «tegin» deb atalgan."
+    },
+    {
+      "q": "To'n yabg'u boshqaruvda islohotlar o'tkazib, qaram o‘lkalarga yuborgan o‘z vakillari nima deb atalgan.",
+      "options": [
+        "«tegin»",
+        "«eltabar»",
+        "«tudun»",
+        "«budun»"
+      ],
+      "correct": 1,
+      "explain": "To'n yabg'uning qaram o‘lkalarga yuborgan o‘z vakillari «eltabar» deb atalgan."
+    },
+    {
+      "q": "Turk xoqonligi ikkiga bo'lingach Choch … .",
+      "options": [
+        "Mustaqillikni qo'lga kiritgan",
+        "Eron sosoniylari tasarrufiga o'tgan",
+        "G'arbiy Turk xoqonligi tarkibida bo'lgan",
+        "Sharqiy Turk xoqonligi tarkibida bo'lgan"
+      ],
+      "correct": 2,
+      "explain": "Turk xoqonligi ikkiga bo'lingach Choch G'arbiy Turk xoqonligi tarkibida bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda O'rta Osiyo qishloqlarida qanday nomlar bilan shuhrat topgan istehkomli turar joylar qad ko'targan? 1) «Ko'shk»; 2) «Qasr»; 3) «Qo'rg'on»; 4) «Qo'rg'oncha».",
+      "options": [
+        "1, 2, 3",
+        "1, 2, 3, 4",
+        "1, 2, 4",
+        "2, 3, 4"
+      ],
+      "correct": 1,
+      "explain": "Ilk o'rta asrlar O'rta Osiyo qishloqlarida ko'shk (1), qasr (2), qo'rg'on (3) va qo'rg'oncha (4) deb atalgan istehkomli turar joylar bo'lgan."
+    },
+    {
+      "q": "O'rta Osiyoda VI–VII asrlarda davlatlar birlashmasi qaysi hududda ko'proq kuzatildi?",
+      "options": [
+        "Choch tudunlari",
+        "Buxoro xudoylari",
+        "Sug'd ixshidlari",
+        "Toxariston malikshohlari"
+      ],
+      "correct": 2,
+      "explain": "VI–VII asrlarda Sug'd ixshidlari boshchiligida davlatlar birlashmasi kuzatilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Qurama va Qoramozor tog'lari yonbag'irlarida qadimdan qaysi soha bilan shug'ullanilgan?",
+      "options": [
+        "Dehqonchilik",
+        "Uzumchilik",
+        "Yilqichilik",
+        "Sholichilik"
+      ],
+      "correct": 2,
+      "explain": "Qurama va Qoramozor tog'lari yonbag'irlarida qadimdan yilqichilik bilan shug'ullanilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Teginlar sulolasi quyidagi qaysi hududni boshqargan?",
+      "options": [
+        "Farg'ona",
+        "Chag'oniyon",
+        "Toxariston",
+        "Choch"
+      ],
+      "correct": 3,
+      "explain": "Teginlar sulolasi ilk o'rta asrlarda Chochni (Toshkent vohasi) boshqargan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Farg'ona hukmdorlari nima deb atalgan?",
+      "options": [
+        "Malikshoh",
+        "Ixshid",
+        "Tudun",
+        "Afshin"
+      ],
+      "correct": 1,
+      "explain": "Ilk o'rta asrlarda Farg'ona hukmdorlari «ixshid» deb atalgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda quyidagi qaysi hududning Koson, Axsikat (Xushkat) va Quva (Qubo) kabi yirik markaziy shaharlari bo'lgan?",
+      "options": [
+        "Marg'iyona",
+        "Toxariston",
+        "Farg'ona",
+        "Sug'd"
+      ],
+      "correct": 2,
+      "explain": "Farg'ona hududida Koson, Axsikat va Quva kabi yirik shaharlar bo'lgan."
+    },
+    {
+      "q": "«Buyuk ipak yo‘li Qang‘ davlati davrida savdo karvonlari orqali ulkan hududdagi mulklar va shaharlarni, jumladan, Sug‘d va Chochni o‘zaro bog‘lagan bo‘lsa, Eftaliylar davrida Chochning Ipak yo‘lidagi muhim strategik ahamiyati kamaymadi. Shu bois, Sosoniylar podshosi Xusrav I ning eftaliylarga qarshi kurashi bayon etilgan manbada Choch Farg‘ona kabi eftaliylarning chegara hududi sifatida keltirilgan. Bu davrda Choch Sug‘d va boshqa mulkliklar kabi o‘z mustaqil ichki va tashqi siyosatini davom ettirgan». Ushbu ma’lumotlar kimning, qaysi asarida keltirilgan?",
+      "options": [
+        "Y.F. Buryakov «Ilk o'rta asrlardagi Choch tarixidan»",
+        "N.I. Veselovskiy «O'rta Osiyo tarixidan ocherklar»",
+        "V.V. Bartold «Yettisuv tarixi bo'yicha ocherklar»",
+        "K. Trever «Qadimgi sharq sivilizatsiyasi»"
+      ],
+      "correct": 0,
+      "explain": "Bu ma'lumot Y.F. Buryakovning «Ilk o'rta asrlardagi Choch tarixidan» asarida keltirilgan."
+    },
+    {
+      "q": "Turk xoqoni Tegin Tyanchjini qayerga hokim etib tayinlagan?",
+      "options": [
+        "Farg'onaga",
+        "Chochga",
+        "Chag'oniyonga",
+        "Toxaristonga"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqoni Tegin Tyanchjini Chochga hokim etib tayinlagan."
+    },
+    {
+      "q": "Chochda sug'diy til va yozuv qatorida turkiy til va yozuvning amal qilishi qaysi shahar xarobasidan topilgan sopol idishdagi bitiklarda o'z aksini topgan?",
+      "options": [
+        "Ershi",
+        "Afrosiyob",
+        "Qanha",
+        "Bityan"
+      ],
+      "correct": 2,
+      "explain": "Sug'diy va turkiy tillar birgalikda amal qilishi Qanha (Qang'a) shahar xarobasidan topilgan sopol idishdagi bitiklarda aks etgan."
+    },
+    {
+      "q": "X asrda yashagan arab mualliflari (Ibn Xavqal va Ishtaxriy) ning qayd etishicha, birgina qaysi shaharning yigirma ikkita darvozasi bo'lgan?",
+      "options": [
+        "Ershi",
+        "Afrosiyob",
+        "Binkat",
+        "Qanha"
+      ],
+      "correct": 2,
+      "explain": "Arab mualliflari Binkat (Toshkent)ning 22 ta darvozasi bo'lganligini qayd etishgan."
+    },
+    {
+      "q": "Qaysi asrlarda Turonda, bir tomondan, yerga egalik qilish munosabatlari o‘rnatilgan va mustahkamlanib borgan, ikkinchi tomondan, ko‘chmanchi chorvadorlarning beto‘xtov shiddat bilan kirib kelishi hamda ularning o‘troqlashuvi kuzatilgan?",
+      "options": [
+        "VI–VIII asrlarda",
+        "III–V asrlarda",
+        "V–VII asrlarda",
+        "IV–VI asrlarda"
+      ],
+      "correct": 2,
+      "explain": "V–VII asrlarda Turonda yerga egalik munosabatlari mustahkamlangan va ko'chmanchi chorvadorlarning o'troqlashuvi kuzatilgan."
+    },
+    {
+      "q": "G'arbiy Turk xoqoni To'n yabg'u o'z qarorgohini … yaqinidagi Mingbuloq mavzesiga ko'chirgan.",
+      "options": [
+        "Choch",
+        "Ershi",
+        "Afrosiyob",
+        "Qanha"
+      ],
+      "correct": 0,
+      "explain": "G'arbiy Turk xoqoni To'n yabg'u o'z qarorgohini Choch yaqinidagi Mingbuloq mavzesiga ko'chirgan."
+    },
+    {
+      "q": "Kimlar o'z alifbosida «ch» harfi bo'lmaganligi sababli Chochni «Shosh» deb atashgan?",
+      "options": [
+        "Xitoyliklar",
+        "Arablar",
+        "Turkiylar",
+        "Eroniylar"
+      ],
+      "correct": 1,
+      "explain": "Arablar o'z alifbosida «ch» harfi bo'lmaganligi sababli Chochni «Shosh» deb atashgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda quyidagi qaysi hududning hisori qo'ylari va tulporlari juda mashhur bo'lgan?",
+      "options": [
+        "Toxariston",
+        "Marg'iyona",
+        "Farg'ona",
+        "Sug'd"
+      ],
+      "correct": 3,
+      "explain": "Sug'dning hisori qo'ylari va tulporlari mashhur bo'lgan."
+    },
+    {
+      "q": "Qaysi hududda G'arbiy Turk xoqoni Tardu xoqon nomi chekilgan tangalar, keyinchalik To'n yabg'u xoqonning «yabg'u-xoqon puli» deb nomlanuvchi tangalar muomalada bo'lgan?",
+      "options": [
+        "Chag'oniyon",
+        "Farg'ona",
+        "Toxariston",
+        "Choch"
+      ],
+      "correct": 3,
+      "explain": "Chochda Tardu xoqon va To'n yabg'u xoqon tangalari muomalada bo'lgan."
+    },
+    {
+      "q": "Toxaristonda hunarmandchilikning qaysi sohalari ayniqsa yuksalgan edi?",
+      "options": [
+        "Qurolsozlik, shishasozlik, to'qimachilik",
+        "Qurolsozlik, kulochilik, to'qimachilik",
+        "Qo'g'oz tayyorlash, shishasozlik, to'qimachilik",
+        "Qurolsozlik, shishasozlik, duradgorlik"
+      ],
+      "correct": 0,
+      "explain": "Toxaristonda qurolsozlik, shishasozlik va to'qimachilik ayniqsa yuksalgan."
+    },
+    {
+      "q": "Toxariston haqidagi to‘g‘ri mulohazani toping. 1) 27 ta tog‘ va tog‘oldi viloyatlaridan iborat mustaqil hokimliklari bo‘lgan; 2) Poytaxti Balx shahri edi; 3) Hozirgi Janubiy O‘zbekiston, Janubiy Tojikiston va G‘arbiy Afg‘onistonni o‘z ichiga olgan edi; 4) Shimolda Hindikush tog‘lari bilan chegaradosh bo‘lgan; 5) Janubda Hisor bilan chegaradosh bo‘lgan; 6) G‘arbda Murg‘ob va Xerirud vodiysi bilan chegaradosh bo‘lgan; 7) Sharqda Pomir bilan chegaralangan.",
+      "options": [
+        "1, 2, 4, 7",
+        "1, 2, 5, 7",
+        "1, 2, 3, 7",
+        "1, 2, 6, 7"
+      ],
+      "correct": 3,
+      "explain": "Toxariston: 27 ta mustaqil hokimlikdan iborat (1), poytaxti Balx (2), G‘arbda Murg‘ob va Xerirud vodiysi bilan chegaradosh bo‘lgan (6), sharqda Pomir bilan chegaralangan (7)."
+    },
+    {
+      "q": "V–VII asrlarda mavjud bo'lgan va rivojlangan davlatlarning muhrlarida asosan nimalarning tasviri tushirilgan?",
+      "options": [
+        "Oldida diniy kalomlar, orqasida hukmdorning tasviri",
+        "Oldida hukmdor va orqasida malika yoki shahzodaning tasviri",
+        "Oldida o'z davri uchun muhim buyum yoki jonzotlar va orqasida diniy kalomlar, muhim yozuvlar tasviri",
+        "Oldida hukmdor va orqasida muhim buyum yoki jonzotlarning tasviri"
+      ],
+      "correct": 3,
+      "explain": "V–VII asrlar muhrlarida old tomonda hukmdor, orqa tomonda o'sha davr uchun muhim buyum yoki jonzotlar tasviri tushirilgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Varxuman ismli shaxs qaysi hududning hukmdori bo'lgan?",
+      "options": [
+        "Sug'd",
+        "Marg'iyona",
+        "Toxariston",
+        "Farg'ona"
+      ],
+      "correct": 0,
+      "explain": "Varxuman ilk o'rta asrlarda Sug'dning hukmdori bo'lgan."
+    },
+    {
+      "q": "Samarqandni poytaxt qilgan Sug'd qaysi davlat tanazzulidan keyin mustaqilligini tiklagan?",
+      "options": [
+        "Sharqiy Turk xoqonligi",
+        "G'arbiy Turk xoqonligi",
+        "Qang' davlati",
+        "Kushon podsholigi"
+      ],
+      "correct": 2,
+      "explain": "Sug'd Qang' davlatining tanazzulidan keyin Samarqandni poytaxt qilib, mustaqilligini tiklagan."
+    },
+    {
+      "q": "Qachon Chochda o'troq mahalliy aholining manzilgohlari soni nihoyatda oshgan?",
+      "options": [
+        "V–VII asr oxirlarida",
+        "V–VII asr boshlarida",
+        "VI–VIII asr boshlarida",
+        "VI–VIII asr oxirlarida"
+      ],
+      "correct": 2,
+      "explain": "Chochda VI–VIII asr boshlarida o'troq mahalliy aholining manzilgohlari soni nihoyatda oshgan."
+    },
+    {
+      "q": "Toxariston aholisining asosiy qismi nima bilan shug'ullangan?",
+      "options": [
+        "O'troq dehqonchilik bilan",
+        "Hunarmandchilik bilan",
+        "Savdo–sotiq bilan",
+        "Chorvachilik bilan"
+      ],
+      "correct": 0,
+      "explain": "Toxariston aholisining asosiy qismi o'troq dehqonchilik bilan shug'ullangan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda quyidagi qaysi hududda ko'paytirilgan tulpor otlarning dong'i jahonga ketgan va «samoviy otlar» deb nom olgan edi?",
+      "options": [
+        "Marg'iyona",
+        "Sug'd",
+        "Toxariston",
+        "Farg'ona"
+      ],
+      "correct": 3,
+      "explain": "Farg'onada yetishtiriladigan zotdor otlar «samoviy otlar» deb mashhur bo'lgan."
+    },
+    {
+      "q": "Choch haqida bildirilgan to‘g‘ri mulohazalarni toping. 1) Choch (Toshkent vohasi) Chirchiq va Ohangaron havzalaridagi joylashgan; 2) Choch Ipak yo‘lining shimoli-sharqiy yo‘nalishida strategik ahamiyatga ega bo‘lgan hudud hisoblangan; 3) Vohaning turkiy hukmdorlari davlat ishlarini olib borishda sug‘diy til va yozuvidan deyarli foydalanishmagan; 4) VII–VIII asrlarga mansub tangalari sug‘diy yozuv va tilda zarb ettirishgan; 5) Chochda sug‘diy til va yozuv qatorida turkiy til va yozuvning amal qilishi Ershi shahri xarobasidan topilgan sopol idishdagi bitiklarda o‘z aksini topgan.",
+      "options": [
+        "1, 2, 3",
+        "2, 3, 5",
+        "1, 2, 4",
+        "1, 3, 4"
+      ],
+      "correct": 2,
+      "explain": "To'g'ri: Choch Chirchiq va Ohangaron havzasida (1), Ipak yo'lida strategik ahamiyatga ega (2), tangalari sug'diy yozuvda zarb etilgan (4)."
+    },
+    {
+      "q": "VI–VII asrlarda Zarafshon vodiylarida joylashgan Samarqand, Buxoro va Kesh viloyatining nechta yirik mulki birlashgan bo'lib, ularning har biri o'z hokimi va pul birligiga ega edi?",
+      "options": [
+        "o'n beshta",
+        "o'n bitta",
+        "o'n yettita",
+        "o'n uchta"
+      ],
+      "correct": 1,
+      "explain": "Samarqand, Buxoro va Kesh viloyatining o'n bitta yirik mulki birlashgan bo'lgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda Toxaristonning poytaxti qaysi shahar bo'lgan?",
+      "options": [
+        "Afrosiyob",
+        "Varaxsha",
+        "Balx",
+        "Marv"
+      ],
+      "correct": 2,
+      "explain": "Ilk o'rta asrlarda Toxaristonning poytaxti Balx shahri bo'lgan."
+    },
+    {
+      "q": "Chjou xonadoni va «o'n o'q» sulolasi vakillari Sug'dda davlatni kim orqali boshqargan?",
+      "options": [
+        "O'z vakillari «yabg'u»lar orqali",
+        "Turkiy ko'chmanchi chorvador urug' oqsoqollari orqali",
+        "Podsho orqali",
+        "Oqsoqollar Kengashi oliy organi orqali"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligi vakillari – Oqsoqollar Kengashi oliy organi orqali Sug'dda davlatni boshqargan."
+    },
+    {
+      "q": "Turkiylarda qaysi so'z «davlat» ma'nosini bildirgan?",
+      "options": [
+        "«Budun»",
+        "«Ulus»",
+        "«El»",
+        "«Ayl»"
+      ],
+      "correct": 2,
+      "explain": "Turkiylarda «el» so'zi «davlat» ma'nosini bildirgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda qaysi hududning 27 ta tog' va tog'oldi viloyatlaridan iborat mustaqil hokimliklari bo'lgan?",
+      "options": [
+        "Marg'iyonada",
+        "Xorazmda",
+        "Toxaristonda",
+        "Sug'dda"
+      ],
+      "correct": 2,
+      "explain": "Toxariston 27 ta tog' va tog'oldi viloyatlaridan iborat mustaqil hokimliklarga bo'lingan."
+    },
+    {
+      "q": "Turk xoqonligi tashqi savdoda chetga nimalarni chiqargan?",
+      "options": [
+        "Choch kumshlari, oltin va kumush, yashil feruzalarini",
+        "Lashkarak kumushlarini, Tunkat va To'qkat metallini, moviy feruzalarini",
+        "Sholi va mevalar, Tunkat va To'qkat metallini, moviy feruzalarini",
+        "Eloq kumushlarini, Tunkat va To'qkat metallini, kulolchilik buyumlari"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligi tashqi savdoda Lashkarak kumushlarini, Tunkat va To'qkat metallini va moviy feruzalarini chetga chiqargan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda qaysi hudud ko'plab diniy konfessiyalar kesishgan mintaqa bo'lganligi uchun u 'mintaqalar chorrahasidagi o'lka' deb atalgan?",
+      "options": [
+        "Chochda",
+        "Farg'onada",
+        "Sug'dda",
+        "Toxaristonda"
+      ],
+      "correct": 0,
+      "explain": "Choch ko'plab diniy konfessiyalar kesishgan mintaqa sifatida 'mintaqalar chorrahasidagi o'lka' deb atalgan."
+    },
+    {
+      "q": "Chochda qaysi turk xoqonining «yabg'u-xoqon puli» deb nomlanuvchi tangalari muomalada bo'lgan?",
+      "options": [
+        "To'n yabg'u",
+        "Tardu xoqon",
+        "Istami yabg'u",
+        "Qorajurin Biyog'u"
+      ],
+      "correct": 0,
+      "explain": "Chochda To'n yabg'uning «yabg'u-xoqon puli» deb nomlanuvchi tangalari muomalada bo'lgan."
+    },
+    {
+      "q": "Choch vassal mulk sifatida qaysi xoqon tasarrufida bo'lgan?",
+      "options": [
+        "Bilga xoqon",
+        "Istami yabg'u",
+        "Qorajurin Biyog'u",
+        "Bumin yabg'u"
+      ],
+      "correct": 1,
+      "explain": "Choch vassal mulk sifatida Istami yabg'u tasarrufida bo'lgan."
+    },
+    {
+      "q": "Xoqon To'n yabg'u qaysi yillarda hukmronlik qilgan?",
+      "options": [
+        "622–635-yillarda",
+        "619–638-yillarda",
+        "618–630-yillarda",
+        "614–634-yillarda"
+      ],
+      "correct": 2,
+      "explain": "To'n yabg'u xoqon 618–630-yillarda hukmronlik qilgan."
+    },
+    {
+      "q": "Teginlar sulolasi davrida Chochda soliq yig'imlari nozirlari qanday atalgan?",
+      "options": [
+        "Ixrid",
+        "Tudun",
+        "Tegin",
+        "Budun"
+      ],
+      "correct": 1,
+      "explain": "Teginlar sulolasi davrida Chochda soliq yig'imlari nozirlari «tudun» deb atalgan."
+    },
+    {
+      "q": "Chochga kimlarning kirib kelishi mahalliy a'yonlarning o'troqlashib, zardushtiylikni qabul qilishiga sabab bo'lgan?",
+      "options": [
+        "Xorazmliklarning",
+        "Turkiylarning",
+        "Toxaristonliklarning",
+        "Sug'diylarning"
+      ],
+      "correct": 3,
+      "explain": "Sug'diylarning Chochga kirib kelishi mahalliy a'yonlarning zardushtiylikni qabul qilishiga sabab bo'lgan."
+    },
+    {
+      "q": "Turk xoqonligi davridagi Choch tangalarining o'ziga xos tomoni nimada edi?",
+      "options": [
+        "Yuqori sifatli oltindan zarb etilgani",
+        "Sug'diy yozuvda bitilgani",
+        "O'rtasida teshikchasi borligi",
+        "Shakli to'rtburchak bo'lgani"
+      ],
+      "correct": 1,
+      "explain": "Turk xoqonligi davridagi Choch tangalarining o'ziga xos tomoni – Sug'diy yozuvda bitilganligi."
+    },
+    {
+      "q": "Turk xoqonligining mahalliy sulolalar boshqaruvini saqlab qolishdan maqsadi nima edi? 1) O'troq o'lkalarda siyosiy barqarorlikni ta'minlash; 2) Iqtisodiy taraqqiyot rivojini to'xtatmaslik; 3) Harbiy jihatdan ularga ko'maklashish; 4) Mahalliy aholi va ko'chmanchilar o'rtasida ishonchli vositachilarga ega bo'lish.",
+      "options": [
+        "1, 3, 4",
+        "1, 2, 4",
+        "2, 3, 4",
+        "1, 2, 3"
+      ],
+      "correct": 3,
+      "explain": "Turk xoqonligi mahalliy sulolalarni saqlab qolish orqali: siyosiy barqarorlikni (1), iqtisodiy taraqqiyotni (2) va harbiy jihatdan ularga ko'maklashish (3) ga intilgan."
+    },
+    {
+      "q": "V–VII asrlarda Turk xoqonligi bir qancha hokimliklarga bo'linib, qanchadan ortiq mustaqil hokimliklar tashkil topgan?",
+      "options": [
+        "15 dan ortiq",
+        "20 dan ortiq",
+        "10 dan ortiq",
+        "25 dan ortiq"
+      ],
+      "correct": 0,
+      "explain": "V–VII asrlarda Turk xoqonligi 15 dan ortiq mustaqil hokimliklarga bo'lingan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda «tujjor» deb kimlarga aytilgan?",
+      "options": [
+        "Harbiylarga",
+        "Dehqonlarga",
+        "Hukmdorlarga",
+        "Savdogarlarga"
+      ],
+      "correct": 3,
+      "explain": "«Tujjor» arabcha so'z bo'lib, savdogarlar ma'nosini anglatgan."
+    },
+    {
+      "q": "Turk-sug'd namunasidagi tangalar deb qanday tangalarga aytiladi?",
+      "options": [
+        "Sharqiy Turk xoqonligi davrida, VII–VIII asrlarda orqa tomoni sug'diy, old tomoni turkiy yozuv va tilda zarb etilgan tangalarga",
+        "G'arbiy Turk xoqonligi davrida, VII–VIII asrlarda old tomoni sug'diy, orqa tomoni turkiy yozuv va tilda zarb etilgan tangalarga",
+        "Sug'd ixshidlari davrida, VII–VIII asrlarda turkiy yozuv va tilda zarb etilgan tangalarga",
+        "Turk xoqonligi davrida, VII–VIII asrlarda sug'diy yozuv va tilda zarb etilgan tangalarga"
+      ],
+      "correct": 3,
+      "explain": "Turk-sug'd namunasidagi tangalar – Turk xoqonligi davrida, VII–VIII asrlarda sug'diy yozuv va tilda zarb etilgan tangalar."
+    },
+    {
+      "q": "Qachondan Chochda Turk xoqonligi hukmronligi o'rnatilib, voha aholisi etnik tarkibida turkiylar salmog'i keskin oshgan?",
+      "options": [
+        "VI asr ikkinchi yarmidan",
+        "VII asr birinchi yarmidan",
+        "VI asr birinchi yarmidan",
+        "VII asr ikkinchi yarmidan"
+      ],
+      "correct": 0,
+      "explain": "VI asr ikkinchi yarmidan Chochda Turk xoqonligi hukmronligi o'rnatilib, turkiylar salmog'i keskin oshgan."
+    },
+    {
+      "q": "Qaysi G'arbiy Turk xoqoni o'z qarorgohini Choch yaqinidagi Mingbuloq mavzesiga ko'chirgan?",
+      "options": [
+        "Qorajurin Biyog'u",
+        "Istami yabg'u",
+        "To'n yabg'u",
+        "Bumin yabg'u"
+      ],
+      "correct": 2,
+      "explain": "G'arbiy Turk xoqoni To'n yabg'u o'z qarorgohini Choch yaqinidagi Mingbuloq mavzesiga ko'chirgan."
+    },
+    {
+      "q": "Ilk o'rta asrlarda O'rta Osiyoda shaharlar qanday nomlangan uch qismdan iborat bo'lgan? 1) «Ko'shk»; 2) «Qasr»; 3) «Ko'handiz»; 4) «Shahriston»; 5) «Rabod».",
+      "options": [
+        "3, 4, 5",
+        "2, 4, 5",
+        "1, 2, 3",
+        "1, 3, 4"
+      ],
+      "correct": 0,
+      "explain": "Ilk o'rta asrlarda O'rta Osiyo shaharlari uch qismdan iborat bo'lgan: ko'handiz (3) – qal'a, shahriston (4) – asosiy shahar va rabod (5) – tashqi qism."
+    },
+    {
+      "q": "X asrda yurtimizdagi qaysi shahar Binkat deb atalgan?",
+      "options": [
+        "Toshkent",
+        "Termiz",
+        "Buxoro",
+        "Xiva"
+      ],
+      "correct": 0,
+      "explain": "X asrda Toshkent shahri Binkat deb atalgan."
+    }
+  ]
+},
   ]
 }
+    
+
 
     
