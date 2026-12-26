@@ -14,6 +14,8 @@ SINF_9_JAHON = {
       ],
       "correct": 2,
       "explain": "Oltin O‘rda xoni Baroqxonning o‘g‘illari Girayxon va Jonibekxonlar Abulxayrxon tazyiqidan qochib, Mo‘g‘uliston xoni huzuriga borishgan."
-    },
+    }
+  ]
+},
   ]
 }
