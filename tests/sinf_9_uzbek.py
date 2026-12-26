@@ -10743,7 +10743,7 @@ SINF_9_UZBEK = {
       "explain": "Ushbu ma’lumotlar Mulla Olim Maxdum Hojining “Turkiston tarixi” asaridan olingan. "
     }
   ]
-},
+}
   ]
 }
 
