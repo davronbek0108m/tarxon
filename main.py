@@ -111,6 +111,44 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px}.result-circle svg{transform:rotate(-90deg)}.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12}.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round}.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800}.result-title{font-size:22px;margin-bottom:6px;text-align:center}.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center}.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px}.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center}.res-box .num{font-size:22px;font-weight:800}.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px}.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-weight:700;cursor:pointer}
 .attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-tabs{display:flex;gap:10px;margin-bottom:16px}.review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-weight:600}.review-tab.active{background:var(--purple);color:#fff}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
 
+/* O'RTACHA NATIJA BLOKI */
+.average-box{
+  background:var(--bg-card);
+  border:1px solid #1F2A3D;
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:16px;
+}
+.average-left{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.average-label{
+  font-size:13px;
+  color:var(--text-gray);
+  font-weight:600;
+}
+.average-value{
+  font-size:20px;
+  font-weight:800;
+  color:var(--gold);
+}
+.average-bar{
+  height:8px;
+  background:#1B2338;
+  border-radius:999px;
+  overflow:hidden;
+}
+.average-bar-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  border-radius:999px;
+  transition:width .4s ease, background .3s ease;
+}
+
 /* PDF VERTIKAL + ZOOM + SCROLL */
 #page-pdf.active{padding:0;}
 #pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
@@ -186,30 +224,22 @@ body.pdf-night #pdf-topbar{
  <div class="active-course-card">
    <div class="history-visual">
      <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-       <!-- Osmon fon doirasi -->
        <circle cx="110" cy="70" r="62" stroke="#E5B84B" stroke-opacity=".18" stroke-width="2"/>
-       <!-- Bino asosi -->
        <rect x="40" y="118" width="140" height="12" rx="4" fill="#0E1320"/>
-       <!-- Markaziy gumbaz -->
        <path d="M86 96 Q110 42 134 96 Z" fill="#E5B84B"/>
        <path d="M98 96 Q110 62 122 96 Z" fill="#C99B2E"/>
        <rect x="92" y="96" width="36" height="22" fill="#E5B84B"/>
-       <!-- Katta eshik / peshtoq -->
        <path d="M102 118 L102 100 Q110 90 118 100 L118 118 Z" fill="#0B0F19" stroke="#E5B84B" stroke-width="1.5"/>
-       <!-- Chap minora -->
        <rect x="58" y="62" width="12" height="56" rx="2" fill="#E5B84B"/>
        <path d="M58 62 Q64 46 70 62 Z" fill="#F5D061"/>
        <rect x="60" y="74" width="8" height="6" rx="1" fill="#0B0F19"/>
        <rect x="60" y="88" width="8" height="6" rx="1" fill="#0B0F19"/>
-       <!-- O'ng minora -->
        <rect x="150" y="62" width="12" height="56" rx="2" fill="#E5B84B"/>
        <path d="M150 62 Q156 46 162 62 Z" fill="#F5D061"/>
        <rect x="152" y="74" width="8" height="6" rx="1" fill="#0B0F19"/>
        <rect x="152" y="88" width="8" height="6" rx="1" fill="#0B0F19"/>
-       <!-- Yon kichik gumbazlar -->
        <path d="M72 100 Q82 80 92 100 Z" fill="#C99B2E"/>
        <path d="M128 100 Q138 80 148 100 Z" fill="#C99B2E"/>
-       <!-- Yulduzcha / tilla nuqta -->
        <circle cx="110" cy="30" r="4" fill="#F5D061"/>
      </svg>
    </div>
@@ -222,6 +252,13 @@ body.pdf-night #pdf-topbar{
    <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
  </div>
  <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
+ <div id="home-average-box" class="average-box">
+   <div class="average-left">
+     <div class="average-label">Barcha testlar o‘rtacha natijasi</div>
+     <div class="average-value" id="home-average-pct">0%</div>
+   </div>
+   <div class="average-bar"><div class="average-bar-fill" id="home-average-bar"></div></div>
+ </div>
  <div class="recommended-scroll" id="home-recommended"></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
@@ -309,6 +346,9 @@ function showPage(pg, el) {
         window.scrollTo(0, 0);
         return;
       }
+    } else {
+      // Testlar bo'limi ochilganda har bir papka foizini yangilash
+      renderTestFolderStats();
     }
   }
 
@@ -373,6 +413,53 @@ function renderFolders(id, data, isTest) {
       grid.appendChild(div);
     })(data[i]);
   }
+}
+
+// Testlar bo'limidagi har bir papka uchun oxirgi natija foizini ko'rsatish
+function renderTestFolderStats() {
+  var grid = document.getElementById('tests-grid');
+  if (!grid) return;
+  // Har bir folder-card ni qayta chizamiz — lekin foiz ring qo'shilgan holda
+  var cards = grid.querySelectorAll('.folder-card');
+  if (!cards.length) return;
+  for (var i = 0; i < cards.length; i++) {
+    (function(card) {
+      var nameEl = card.querySelector('.f-name');
+      if (!nameEl) return;
+      var bookName = nameEl.textContent;
+      // oxirgi natijani olish (eng pastki pct)
+      var pct = getLastBookPct(bookName);
+      var circ = 2 * Math.PI * 13;
+      var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
+      var existing = card.querySelector('.f-ring');
+      if (existing) existing.remove();
+      var ring = document.createElement('div');
+      ring.className = 'f-ring';
+      ring.innerHTML = '<svg width="34" height="34"><circle cx="17" cy="17" r="13" fill="none" stroke="#1B2338" stroke-width="4"/>' +
+        '<circle cx="17" cy="17" r="13" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '" transform="rotate(-90 17 17)"/></svg>' +
+        '<div class="f-ring-txt">' + pct + '%</div>';
+      card.insertBefore(ring, card.firstChild);
+    })(cards[i]);
+  }
+}
+
+function getLastBookPct(bookName) {
+  var topics = testBooks[bookName] || [];
+  var best = 0;
+  var hasAny = false;
+  for (var i = 0; i < topics.length; i++) {
+    var key = bookName + '_' + i;
+    var list = attempts[key] || [];
+    if (list.length) {
+      var last = list[list.length - 1];
+      if (last && typeof last.pct === 'number') {
+        hasAny = true;
+        if (last.pct > best) best = last.pct;
+      }
+    }
+  }
+  // Agar hech qanday test ishlanmagan bo'lsa 0
+  return hasAny ? Math.round(best) : 0;
 }
 
 var currentPdfUrl = null;
@@ -860,6 +947,7 @@ function showReview(filter) {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
 }
 
+// ===== BOSH SAHIFA =====
 function updateHomePage() {
   var lastPdfName = null;
   try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
@@ -872,6 +960,29 @@ function updateHomePage() {
     }
   }
 
+  // O'rtacha foiz
+  var sum = 0, count = 0;
+  for (var key in attempts) {
+    if (!attempts.hasOwnProperty(key)) continue;
+    var list = attempts[key];
+    if (list && list.length) {
+      var last = list[list.length - 1];
+      if (last && typeof last.pct === 'number') {
+        sum += last.pct;
+        count++;
+      }
+    }
+  }
+  var avg = count > 0 ? Math.round(sum / count) : 0;
+  var avgPctEl = document.getElementById('home-average-pct');
+  var avgBarEl = document.getElementById('home-average-bar');
+  if (avgPctEl) avgPctEl.innerText = count > 0 ? (avg + '%') : '0%';
+  if (avgBarEl) {
+    avgBarEl.style.width = avg + '%';
+    avgBarEl.style.background = avg >= 70 ? '#22C55E' : avg >= 40 ? '#E5B84B' : '#EF4444';
+  }
+
+  // Tavsiya etilgan mavzular (3 ta eng kam natija, foiz bilan)
   var recBox = document.getElementById('home-recommended');
   if (!recBox) return;
   recBox.innerHTML = '';
@@ -880,23 +991,19 @@ function updateHomePage() {
     if (!testBooks.hasOwnProperty(bk)) continue;
     var topics = testBooks[bk] || [];
     for (var ti = 0; ti < topics.length; ti++) {
-      var key = bk + '_' + ti;
-      var list = attempts[key] || [];
-      var pct = list.length ? list[list.length - 1].pct : null;
+      var key2 = bk + '_' + ti;
+      var list2 = attempts[key2] || [];
+      var pct = list2.length ? list2[list2.length - 1].pct : 0;
       items.push({ book: bk, idx: ti, title: topics[ti].title, pct: pct });
     }
   }
-  items.sort(function(a, b) {
-    var pa = a.pct === null ? -1 : a.pct;
-    var pb = b.pct === null ? -1 : b.pct;
-    return pa - pb;
-  });
+  items.sort(function(a, b) { return a.pct - b.pct; });
   var selected = items.slice(0, 3);
   if (!selected.length) {
     var firstBook = "6-Qadimgi dunyo tarixi 2022";
     var firstTopics = testBooks[firstBook] || [];
     for (var fi = 0; fi < Math.min(3, firstTopics.length); fi++) {
-      selected.push({ book: firstBook, idx: fi, title: firstTopics[fi].title, pct: null });
+      selected.push({ book: firstBook, idx: fi, title: firstTopics[fi].title, pct: 0 });
     }
   }
   for (var i = 0; i < selected.length; i++) {
@@ -905,7 +1012,7 @@ function updateHomePage() {
       card.className = 'rec-card';
       var badge = document.createElement('div');
       badge.className = 'badge-open';
-      badge.textContent = it.pct === null ? 'Yangi' : (it.pct + '%');
+      badge.textContent = it.pct + '%';
       var title = document.createElement('div');
       title.className = 'rec-title';
       title.textContent = it.title;
@@ -941,6 +1048,7 @@ renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 loadPdfMode();
 updateHomePage();
+renderTestFolderStats();
 
 restoreTestBookFromServer(function(bookName) {
   if (bookName && testBooks[bookName]) {
