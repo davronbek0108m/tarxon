@@ -149,6 +149,56 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
   transition:width .4s ease, background .3s ease;
 }
 
+/* TEST PAPKALARIDAGI KICHIK RING */
+.f-ring{
+  position:relative;
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.f-ring svg{
+  display:block;
+}
+.f-ring-txt{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:10px;
+  font-weight:800;
+  color:#fff;
+}
+
+/* MAVZULAR RO'YXATIDAGI CHIZIQLI PROGRESS */
+.topic-progress{
+  min-width:90px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+}
+.topic-progress-pct{
+  font-size:11px;
+  font-weight:800;
+  color:var(--gold);
+}
+.topic-progress-bar{
+  width:90px;
+  height:6px;
+  background:#1B2338;
+  border-radius:999px;
+  overflow:hidden;
+}
+.topic-progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  border-radius:999px;
+}
+
 /* PDF VERTIKAL + ZOOM + SCROLL */
 #page-pdf.active{padding:0;}
 #pdf-topbar{transition:transform .25s ease, opacity .25s ease;}
@@ -251,7 +301,7 @@ body.pdf-night #pdf-topbar{
    </div>
    <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
  </div>
- <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
+
  <div id="home-average-box" class="average-box">
    <div class="average-left">
      <div class="average-label">Barcha testlar o‘rtacha natijasi</div>
@@ -259,6 +309,8 @@ body.pdf-night #pdf-topbar{
    </div>
    <div class="average-bar"><div class="average-bar-fill" id="home-average-bar"></div></div>
  </div>
+
+ <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
  <div class="recommended-scroll" id="home-recommended"></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
@@ -347,7 +399,6 @@ function showPage(pg, el) {
         return;
       }
     } else {
-      // Testlar bo'limi ochilganda har bir papka foizini yangilash
       renderTestFolderStats();
     }
   }
@@ -415,11 +466,9 @@ function renderFolders(id, data, isTest) {
   }
 }
 
-// Testlar bo'limidagi har bir papka uchun oxirgi natija foizini ko'rsatish
 function renderTestFolderStats() {
   var grid = document.getElementById('tests-grid');
   if (!grid) return;
-  // Har bir folder-card ni qayta chizamiz — lekin foiz ring qo'shilgan holda
   var cards = grid.querySelectorAll('.folder-card');
   if (!cards.length) return;
   for (var i = 0; i < cards.length; i++) {
@@ -427,16 +476,16 @@ function renderTestFolderStats() {
       var nameEl = card.querySelector('.f-name');
       if (!nameEl) return;
       var bookName = nameEl.textContent;
-      // oxirgi natijani olish (eng pastki pct)
       var pct = getLastBookPct(bookName);
-      var circ = 2 * Math.PI * 13;
+      var circ = 2 * Math.PI * 16;
       var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
       var existing = card.querySelector('.f-ring');
       if (existing) existing.remove();
       var ring = document.createElement('div');
       ring.className = 'f-ring';
-      ring.innerHTML = '<svg width="34" height="34"><circle cx="17" cy="17" r="13" fill="none" stroke="#1B2338" stroke-width="4"/>' +
-        '<circle cx="17" cy="17" r="13" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '" transform="rotate(-90 17 17)"/></svg>' +
+      ring.innerHTML = '<svg width="44" height="44" viewBox="0 0 44 44">' +
+        '<circle cx="22" cy="22" r="16" fill="none" stroke="#1B2338" stroke-width="5"/>' +
+        '<circle cx="22" cy="22" r="16" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '" transform="rotate(-90 22 22)"/></svg>' +
         '<div class="f-ring-txt">' + pct + '%</div>';
       card.insertBefore(ring, card.firstChild);
     })(cards[i]);
@@ -458,7 +507,6 @@ function getLastBookPct(bookName) {
       }
     }
   }
-  // Agar hech qanday test ishlanmagan bo'lsa 0
   return hasAny ? Math.round(best) : 0;
 }
 
@@ -739,12 +787,18 @@ function openBook(bookName) {
   }
   for (var i = 0; i < topics.length; i++) {
     (function(topic, idx) {
+      var key = bookName + '_' + idx;
+      var list2 = attempts[key] || [];
+      var pct = list2.length ? list2[list2.length - 1].pct : 0;
+      var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
       var div = document.createElement('div');
       div.className = 'topic-item';
       var icon = document.createElement('span');
       icon.className = 'topic-icon';
       icon.textContent = '📝';
       var content = document.createElement('div');
+      content.style.flex = '1';
+      content.style.minWidth = '0';
       var title = document.createElement('div');
       title.className = 'topic-name';
       title.textContent = topic.title;
@@ -755,6 +809,23 @@ function openBook(bookName) {
       content.appendChild(count);
       div.appendChild(icon);
       div.appendChild(content);
+      // Chiziqli progress (Bosh sahifadagidek)
+      var progWrap = document.createElement('div');
+      progWrap.className = 'topic-progress';
+      var progPct = document.createElement('div');
+      progPct.className = 'topic-progress-pct';
+      progPct.style.color = color;
+      progPct.textContent = pct + '%';
+      var progBar = document.createElement('div');
+      progBar.className = 'topic-progress-bar';
+      var progFill = document.createElement('div');
+      progFill.className = 'topic-progress-fill';
+      progFill.style.width = pct + '%';
+      progFill.style.background = color;
+      progBar.appendChild(progFill);
+      progWrap.appendChild(progPct);
+      progWrap.appendChild(progBar);
+      div.appendChild(progWrap);
       div.onclick = function() { openIntro(idx); };
       list.appendChild(div);
     })(topics[i], i);
@@ -947,7 +1018,6 @@ function showReview(filter) {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
 }
 
-// ===== BOSH SAHIFA =====
 function updateHomePage() {
   var lastPdfName = null;
   try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
@@ -960,7 +1030,6 @@ function updateHomePage() {
     }
   }
 
-  // O'rtacha foiz
   var sum = 0, count = 0;
   for (var key in attempts) {
     if (!attempts.hasOwnProperty(key)) continue;
@@ -982,7 +1051,6 @@ function updateHomePage() {
     avgBarEl.style.background = avg >= 70 ? '#22C55E' : avg >= 40 ? '#E5B84B' : '#EF4444';
   }
 
-  // Tavsiya etilgan mavzular (3 ta eng kam natija, foiz bilan)
   var recBox = document.getElementById('home-recommended');
   if (!recBox) return;
   recBox.innerHTML = '';
