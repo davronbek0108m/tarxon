@@ -104,7 +104,9 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}.avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}.profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}.stat-box{background:var(--bg-card);border-radius:16px;padding:14px 10px;text-align:center}.stat-box .num{color:var(--gold);font-size:20px;font-weight:800}.stat-box .lbl{color:var(--text-gray);font-size:11px;margin-top:4px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0E1320;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid #1B2338;z-index:100}.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-gray);font-size:10px;cursor:pointer;padding:6px 12px;border-radius:12px;flex:1}.nav-item.active{color:var(--gold);background:#1B2338}.nav-icon{font-size:20px}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer}.f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
-.topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338}.topic-icon{font-size:20px}.topic-name{font-size:14px;font-weight:600}.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px}
+.topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338;flex-direction:column;align-items:stretch}
+.topic-top{display:flex;align-items:center;gap:12px}
+.topic-icon{font-size:20px}.topic-name{font-size:14px;font-weight:600}.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px}
 .back-btn{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
 .test-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.test-finish{background:var(--green);color:#fff;border:none;padding:8px 16px;border-radius:12px;font-weight:700}.test-progress-bar{height:4px;background:#1B2338;border-radius:4px;margin-bottom:18px;overflow:hidden}.test-progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s}.test-question-meta{display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;color:var(--text-gray)}.test-question-text{font-size:17px;line-height:1.5;margin-bottom:20px}.opt-btn{display:flex;align-items:center;gap:14px;width:100%;background:#131A2A;border:1px solid #2A3448;border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;text-align:left;color:#fff}.opt-btn.selected{border-color:var(--gold);background:#1E2A1E}.opt-letter{width:34px;height:34px;border-radius:10px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-gray)}.opt-btn.selected .opt-letter{background:var(--gold);color:#0B0F19}.test-nav-row{display:flex;gap:10px;margin-top:20px}.btn-nav{flex:1;padding:14px;border-radius:14px;border:none;font-weight:700;cursor:pointer}.btn-prev{background:#1B2338;color:#fff}.btn-next{background:var(--purple);color:#fff}
 .test-intro{background:var(--bg-card);border-radius:20px;padding:24px;text-align:center}.lock-icon{font-size:26px;margin-bottom:16px}.test-intro h2{font-size:20px;margin-bottom:8px}.meta{color:var(--text-gray);font-size:13px;margin-bottom:16px}.info-box,.warn-box{border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px}.info-box{color:var(--green);background:rgba(34,197,94,.12)}.warn-box{color:var(--gold);background:rgba(229,184,75,.12);margin-bottom:18px}.action-row{display:flex;gap:10px}.btn-outline,.btn-start{flex:1;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}.btn-outline{background:transparent;border:1px solid #2A3448;color:#fff}.btn-start{background:var(--gold);color:#0B0F19;border:none}
@@ -172,13 +174,17 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
   color:#fff;
 }
 
-/* MAVZULAR RO'YXATIDAGI CHIZIQLI PROGRESS */
+/* MAVZULAR RO'YXATIDAGI CHIZIQLI PROGRESS — PASTKI QISMDA */
 .topic-progress{
-  min-width:90px;
+  margin-top:10px;
   display:flex;
   flex-direction:column;
-  align-items:flex-end;
-  gap:4px;
+  gap:5px;
+}
+.topic-progress-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 .topic-progress-pct{
   font-size:11px;
@@ -186,7 +192,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
   color:var(--gold);
 }
 .topic-progress-bar{
-  width:90px;
+  width:100%;
   height:6px;
   background:#1B2338;
   border-radius:999px;
@@ -715,7 +721,7 @@ function closePdf() {
 }
 
 var guidesData = folderNames.map(function(n) { return { name: n, icon: '📜' }; });
-var testsData = folderNames.map(function(n) { return { name: n, icon: '🏆' }; });
+var testsData = folderNames.map(function(n) { return { name: n, icon: '' }; });
 
 var testBooks = ''' + json.dumps(TEST_BOOKS, ensure_ascii=False) + r''';
 
@@ -793,6 +799,9 @@ function openBook(bookName) {
       var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
       var div = document.createElement('div');
       div.className = 'topic-item';
+
+      var top = document.createElement('div');
+      top.className = 'topic-top';
       var icon = document.createElement('span');
       icon.className = 'topic-icon';
       icon.textContent = '📝';
@@ -807,15 +816,20 @@ function openBook(bookName) {
       count.textContent = topic.questions.length + ' savol';
       content.appendChild(title);
       content.appendChild(count);
-      div.appendChild(icon);
-      div.appendChild(content);
-      // Chiziqli progress (Bosh sahifadagidek)
+      top.appendChild(icon);
+      top.appendChild(content);
+      div.appendChild(top);
+
+      // Foiz va progress pastki qismda
       var progWrap = document.createElement('div');
       progWrap.className = 'topic-progress';
+      var progTop = document.createElement('div');
+      progTop.className = 'topic-progress-top';
       var progPct = document.createElement('div');
       progPct.className = 'topic-progress-pct';
       progPct.style.color = color;
       progPct.textContent = pct + '%';
+      progTop.appendChild(progPct);
       var progBar = document.createElement('div');
       progBar.className = 'topic-progress-bar';
       var progFill = document.createElement('div');
@@ -823,9 +837,10 @@ function openBook(bookName) {
       progFill.style.width = pct + '%';
       progFill.style.background = color;
       progBar.appendChild(progFill);
-      progWrap.appendChild(progPct);
+      progWrap.appendChild(progTop);
       progWrap.appendChild(progBar);
       div.appendChild(progWrap);
+
       div.onclick = function() { openIntro(idx); };
       list.appendChild(div);
     })(topics[i], i);
