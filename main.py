@@ -500,20 +500,20 @@ function renderTestFolderStats() {
 
 function getLastBookPct(bookName) {
   var topics = testBooks[bookName] || [];
-  var best = 0;
-  var hasAny = false;
+  var sum = 0;
+  var count = 0;
   for (var i = 0; i < topics.length; i++) {
     var key = bookName + '_' + i;
     var list = attempts[key] || [];
     if (list.length) {
       var last = list[list.length - 1];
       if (last && typeof last.pct === 'number') {
-        hasAny = true;
-        if (last.pct > best) best = last.pct;
+        sum += last.pct;
+        count++;
       }
     }
   }
-  return hasAny ? Math.round(best) : 0;
+  return count > 0 ? Math.round(sum / count) : 0;
 }
 
 var currentPdfUrl = null;
@@ -820,7 +820,6 @@ function openBook(bookName) {
       top.appendChild(content);
       div.appendChild(top);
 
-      // Foiz va progress pastki qismda
       var progWrap = document.createElement('div');
       progWrap.className = 'topic-progress';
       var progTop = document.createElement('div');
