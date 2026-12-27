@@ -301,7 +301,11 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   </div>
 </div>
 
+<!-- NATIJA SAHIFASI — TEPA CHAPDA QIZIL ORQAGA -->
 <div id="page-result" class="page">
+  <div style="margin-bottom:14px">
+    <button class="back-btn" onclick="goBackToIntro()">← Orqaga</button>
+  </div>
   <div class="result-wrap">
     <div class="result-circle">
       <svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg>
