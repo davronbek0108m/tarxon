@@ -557,6 +557,21 @@ var answers = [];
 var attempts = {};
 try { attempts = JSON.parse(localStorage.getItem('tarxon_attempts') || '{}'); } catch(e) { attempts = {}; }
 
+// ===== YANGI: SAVOL VA JAVOBLARNI ARALASHTIRISH =====
+function shuffleArray(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+// Joriy test uchun aralashtirilgan savollar va javob variantlari
+var currentQuestions = [];  // [{ q, options, correct, explain }]
+var currentCorrectIndices = []; // har bir savol uchun to'g'ri javob indeksi (aralashtirilgan options ichida)
+var currentAnswerMap = [];  // foydalanuvchi tanlagan index (aralashtirilgan options bo'yicha)
+
 function switchPage(id) {
   var pages = document.querySelectorAll('.page');
   for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
@@ -642,17 +657,49 @@ function openIntro(idx) {
 function startTopic() {
   var qs = testBooks[currentBook][currentTopicIndex].questions;
   if (!qs || !qs.length) { alert('Test savollari topilmadi'); return; }
+
+  // Savollarni aralashtirish
+  var shuffledQuestions = shuffleArray(qs);
+
+  // Har bir savol uchun options'larni aralashtirish va to'g'ri indeksni qayta hisoblash
+  currentQuestions = [];
+  currentCorrectIndices = [];
+  for (var i = 0; i < shuffledQuestions.length; i++) {
+    var q = shuffledQuestions[i];
+    // original correct index
+    var origCorrect = q.correct;
+    // options bilan birga indekslarni saqlash
+    var indexedOpts = [];
+    for (var oi = 0; oi < q.options.length; oi++) {
+      indexedOpts.push({ text: q.options[oi], origIndex: oi });
+    }
+    var shuffledOpts = shuffleArray(indexedOpts);
+    var newCorrect = -1;
+    var newOpts = [];
+    for (var si = 0; si < shuffledOpts.length; si++) {
+      newOpts.push(shuffledOpts[si].text);
+      if (shuffledOpts[si].origIndex === origCorrect) newCorrect = si;
+    }
+    currentQuestions.push({
+      q: q.q,
+      options: newOpts,
+      correct: newCorrect,
+      explain: q.explain || ''
+    });
+    currentCorrectIndices.push(newCorrect);
+  }
+
   currentIndex = 0;
   answers = [];
-  for (var i = 0; i < qs.length; i++) answers.push(null);
+  for (var k = 0; k < currentQuestions.length; k++) answers.push(null);
+
   switchPage('test-run');
   showQuestion();
 }
 
 function showQuestion() {
-  var qs = testBooks[currentBook][currentTopicIndex].questions;
-  var q = qs[currentIndex];
-  var total = qs.length;
+  var q = currentQuestions[currentIndex];
+  var total = currentQuestions.length;
   document.getElementById('test-progress').innerText = 'Savol ' + (currentIndex + 1) + ' / ' + total;
   var marked = 0;
   for (var m = 0; m < answers.length; m++) if (answers[m] !== null) marked++;
@@ -680,27 +727,33 @@ function showQuestion() {
 }
 
 function nextQuestion() {
-  var qs = testBooks[currentBook][currentTopicIndex].questions;
-  if (currentIndex < qs.length - 1) { currentIndex++; showQuestion(); }
+  if (currentIndex < currentQuestions.length - 1) { currentIndex++; showQuestion(); }
   else finishTest();
 }
 function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion(); } }
 
 function finishTest() {
-  var qs = testBooks[currentBook][currentTopicIndex].questions;
-  if (!qs || !qs.length) return;
+  if (!currentQuestions.length) return;
   var correct = 0, wrong = 0, unanswered = 0;
-  for (var i = 0; i < qs.length; i++) {
+  for (var i = 0; i < currentQuestions.length; i++) {
     if (answers[i] === null) unanswered++;
-    else if (answers[i] === qs[i].correct) correct++;
+    else if (answers[i] === currentQuestions[i].correct) correct++;
     else wrong++;
   }
-  var pct = Math.round(correct / qs.length * 100);
+  var pct = Math.round(correct / currentQuestions.length * 100);
   var key = currentBook + '_' + currentTopicIndex;
   if (!attempts[key]) attempts[key] = [];
   var ansCopy = [];
   for (var c = 0; c < answers.length; c++) ansCopy.push(answers[c]);
-  attempts[key].push({ date: new Date().toLocaleDateString('uz-UZ'), pct: pct, correct: correct, wrong: wrong, unanswered: unanswered, total: qs.length, answers: ansCopy });
+  // Attempt'da aralashtirilgan savollar va correct indekslarini ham saqlash kerak, keyin review uchun
+  // Lekin biz review ni joriy currentQuestions asosida qilamiz. Saqlashda original savollar indeksini emas,
+  // faqat javob indekslarini saqlaymiz. Review uchun joriy currentQuestions dan foydalanamiz.
+  attempts[key].push({
+    date: new Date().toLocaleDateString('uz-UZ'),
+    pct: pct, correct: correct, wrong: wrong, unanswered: unanswered,
+    total: currentQuestions.length,
+    answers: ansCopy
+  });
   try { localStorage.setItem('tarxon_attempts', JSON.stringify(attempts)); } catch(e) {}
   switchPage('result');
   document.getElementById('result-pct').innerText = pct + '%';
@@ -752,7 +805,7 @@ function showReview(filter) {
   var tw = document.getElementById('tab-wrong'), ta = document.getElementById('tab-all');
   if (tw) tw.classList.toggle('active', filter === 'wrong');
   if (ta) ta.classList.toggle('active', filter === 'all');
-  var qs = testBooks[currentBook][currentTopicIndex].questions;
+  var qs = currentQuestions;
   var box = document.getElementById('review-list');
   box.innerHTML = '';
   var letters = ['A', 'B', 'C', 'D'];
