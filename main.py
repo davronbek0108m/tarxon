@@ -95,7 +95,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h2{font-size:20px}.section-title span{color:var(--gold);font-size:14px}
 .active-course-card{background:var(--history-gradient);border-radius:24px;padding:20px;margin-bottom:25px;position:relative;overflow:hidden;border:1px solid rgba(229,184,75,.15)}
 .history-visual{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;border-radius:16px;overflow:hidden;background:#0E1320}
-.history-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.history-visual svg{width:220px;height:140px}
 .course-info-row{display:flex;justify-content:space-between;align-items:flex-end}.course-info h3{font-size:20px;margin-bottom:4px}.course-info p{color:var(--text-gray);font-size:13px;margin-bottom:10px}.next-lesson{color:var(--text-gray);font-size:12px;line-height:1.4}.progress-circle{position:relative;width:60px;height:60px;margin-right:12px}.progress-circle svg{transform:rotate(-90deg)}.progress-circle .bg{fill:none;stroke:#1B2A40;stroke-width:6}.progress-circle .fill{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:75}.progress-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px}
 .btn-continue{background:var(--gold);color:#0B0F19;border:none;padding:12px 20px;border-radius:14px;font-weight:700;margin-top:10px;cursor:pointer}
 .categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;margin-bottom:25px;scrollbar-width:none}.cat-pill{padding:10px 20px;border-radius:20px;background:var(--bg-card);color:var(--text-gray);white-space:nowrap;cursor:pointer}.cat-pill.active{background:var(--gold);color:#0B0F19;font-weight:700}
@@ -184,7 +184,35 @@ body.pdf-night #pdf-topbar{
  <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
  <div class="section-title"><h2>Faol kurs</h2></div>
  <div class="active-course-card">
-   <div class="history-visual"><img src="https://images.unsplash.com/photo-1590527397926-3e2c5c1f1c7c?auto=format&fit=crop&w=900&q=60" alt="Tarixiy jamlanma"></div>
+   <div class="history-visual">
+     <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <!-- Osmon fon doirasi -->
+       <circle cx="110" cy="70" r="62" stroke="#E5B84B" stroke-opacity=".18" stroke-width="2"/>
+       <!-- Bino asosi -->
+       <rect x="40" y="118" width="140" height="12" rx="4" fill="#0E1320"/>
+       <!-- Markaziy gumbaz -->
+       <path d="M86 96 Q110 42 134 96 Z" fill="#E5B84B"/>
+       <path d="M98 96 Q110 62 122 96 Z" fill="#C99B2E"/>
+       <rect x="92" y="96" width="36" height="22" fill="#E5B84B"/>
+       <!-- Katta eshik / peshtoq -->
+       <path d="M102 118 L102 100 Q110 90 118 100 L118 118 Z" fill="#0B0F19" stroke="#E5B84B" stroke-width="1.5"/>
+       <!-- Chap minora -->
+       <rect x="58" y="62" width="12" height="56" rx="2" fill="#E5B84B"/>
+       <path d="M58 62 Q64 46 70 62 Z" fill="#F5D061"/>
+       <rect x="60" y="74" width="8" height="6" rx="1" fill="#0B0F19"/>
+       <rect x="60" y="88" width="8" height="6" rx="1" fill="#0B0F19"/>
+       <!-- O'ng minora -->
+       <rect x="150" y="62" width="12" height="56" rx="2" fill="#E5B84B"/>
+       <path d="M150 62 Q156 46 162 62 Z" fill="#F5D061"/>
+       <rect x="152" y="74" width="8" height="6" rx="1" fill="#0B0F19"/>
+       <rect x="152" y="88" width="8" height="6" rx="1" fill="#0B0F19"/>
+       <!-- Yon kichik gumbazlar -->
+       <path d="M72 100 Q82 80 92 100 Z" fill="#C99B2E"/>
+       <path d="M128 100 Q138 80 148 100 Z" fill="#C99B2E"/>
+       <!-- Yulduzcha / tilla nuqta -->
+       <circle cx="110" cy="30" r="4" fill="#F5D061"/>
+     </svg>
+   </div>
    <div class="course-info-row">
      <div class="course-info">
        <h3 id="home-active-guide-title">6-Qadimgi dunyo tarixi 2022</h3>
@@ -283,6 +311,8 @@ function showPage(pg, el) {
       }
     }
   }
+
+  if (pg === 'home') updateHomePage();
 }
 try {
   if (window.Telegram && window.Telegram.WebApp) {
@@ -440,6 +470,7 @@ function loadPdfMode() {
 
 async function openPdfInApp(title, url) {
   currentPdfUrl = url; currentPdfKey = getPdfPageKey(url); currentZoom = 1; currentVisiblePage = 0; pdfIsOpen = true;
+  try { localStorage.setItem('tarxon_lastpdf_name_' + ui, title); } catch(e) {}
   document.getElementById('pdf-title').innerText = title;
   switchPage('pdf');
   loadPdfMode();
@@ -560,7 +591,6 @@ var answers = [];
 var attempts = {};
 try { attempts = JSON.parse(localStorage.getItem('tarxon_attempts') || '{}'); } catch(e) { attempts = {}; }
 
-// ===== SAVOL VA JAVOBLARNI ARALASHTIRISH =====
 function shuffleArray(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -830,9 +860,7 @@ function showReview(filter) {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
 }
 
-// ===== YANGI: BOSH SAHIFA DINAMIKASI =====
 function updateHomePage() {
-  // 5. So'nggi ochilgan PDF (yoki 6-sinf)
   var lastPdfName = null;
   try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
   var activeGuideTitle = document.getElementById('home-active-guide-title');
@@ -844,7 +872,6 @@ function updateHomePage() {
     }
   }
 
-  // 8. Tavsiya etilgan mavzular — eng kam natija qilgan 3 ta test
   var recBox = document.getElementById('home-recommended');
   if (!recBox) return;
   recBox.innerHTML = '';
@@ -859,14 +886,12 @@ function updateHomePage() {
       items.push({ book: bk, idx: ti, title: topics[ti].title, pct: pct });
     }
   }
-  // Eng kam natijali 3 ta (pct null bo'lganlar eng past hisoblanadi)
   items.sort(function(a, b) {
     var pa = a.pct === null ? -1 : a.pct;
     var pb = b.pct === null ? -1 : b.pct;
     return pa - pb;
   });
   var selected = items.slice(0, 3);
-  // Birinchi marta kirganlar uchun 6-sinfning dastlabki 3 ta mavzusi
   if (!selected.length) {
     var firstBook = "6-Qadimgi dunyo tarixi 2022";
     var firstTopics = testBooks[firstBook] || [];
