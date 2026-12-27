@@ -109,101 +109,29 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .topic-icon{font-size:20px}.topic-name{font-size:14px;font-weight:600}.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px}
 .back-btn{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);padding:8px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
 .test-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.test-finish{background:var(--green);color:#fff;border:none;padding:8px 16px;border-radius:12px;font-weight:700}.test-progress-bar{height:4px;background:#1B2338;border-radius:4px;margin-bottom:18px;overflow:hidden}.test-progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s}.test-question-meta{display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;color:var(--text-gray)}.test-question-text{font-size:17px;line-height:1.5;margin-bottom:20px}.opt-btn{display:flex;align-items:center;gap:14px;width:100%;background:#131A2A;border:1px solid #2A3448;border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;text-align:left;color:#fff}.opt-btn.selected{border-color:var(--gold);background:#1E2A1E}.opt-letter{width:34px;height:34px;border-radius:10px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-gray)}.opt-btn.selected .opt-letter{background:var(--gold);color:#0B0F19}.test-nav-row{display:flex;gap:10px;margin-top:20px}.btn-nav{flex:1;padding:14px;border-radius:14px;border:none;font-weight:700;cursor:pointer}.btn-prev{background:#1B2338;color:#fff}.btn-next{background:var(--purple);color:#fff}
-.test-intro{background:var(--bg-card);border-radius:20px;padding:24px;text-align:center}.lock-icon{font-size:26px;margin-bottom:16px}.test-intro h2{font-size:20px;margin-bottom:8px}.meta{color:var(--text-gray);font-size:13px;margin-bottom:16px}.info-box,.warn-box{border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px}.info-box{color:var(--green);background:rgba(34,197,94,.12)}.warn-box{color:var(--gold);background:rgba(229,184,75,.12);margin-bottom:18px}.action-row{display:flex;gap:10px}.btn-outline,.btn-start{flex:1;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}.btn-outline{background:transparent;border:1px solid #2A3448;color:#fff}.btn-start{background:var(--gold);color:#0B0F19;border:none}
+.test-intro{background:var(--bg-card);border-radius:20px;padding:24px;text-align:center}.test-intro h2{font-size:20px;margin-bottom:8px}.meta{color:var(--text-gray);font-size:13px;margin-bottom:16px}.action-row{display:flex;gap:10px}.btn-outline,.btn-start{flex:1;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}.btn-outline{background:transparent;border:1px solid #2A3448;color:#fff}.btn-start{background:var(--gold);color:#0B0F19;border:none}
 .result-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}.result-circle{position:relative;width:160px;height:160px;margin-bottom:18px}.result-circle svg{transform:rotate(-90deg)}.result-circle .bg{fill:none;stroke:#1B2338;stroke-width:12}.result-circle .fill{fill:none;stroke:var(--gold);stroke-width:12;stroke-linecap:round}.result-pct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:800}.result-title{font-size:22px;margin-bottom:6px;text-align:center}.result-sub{color:var(--text-gray);font-size:14px;margin-bottom:20px;text-align:center}.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;margin-bottom:20px}.res-box{background:var(--bg-card);border-radius:14px;padding:14px;text-align:center}.res-box .num{font-size:22px;font-weight:800}.res-box .lbl{font-size:12px;color:var(--text-gray);margin-top:4px}.btn-retry{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:16px;font-weight:700;cursor:pointer}
-.attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-tabs{display:flex;gap:10px;margin-bottom:16px}.review-tab{flex:1;padding:10px;border-radius:12px;background:var(--bg-card);color:var(--text-gray);border:none;font-weight:600}.review-tab.active{background:var(--purple);color:#fff}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
+.attempt-item,.review-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #1B2338}.attempt-top{display:flex;justify-content:space-between;margin-bottom:8px}.attempt-badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.attempt-badge.low{color:var(--red)}.attempt-badge.mid{color:var(--gold)}.attempt-badge.high{color:var(--green)}.attempt-name{font-size:15px;font-weight:700}.attempt-meta{color:var(--text-gray);font-size:12px;margin-top:4px}.review-q-num{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--text-gray)}.review-status{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}.review-status.wrong{color:var(--red)}.review-status.correct{color:var(--green)}.review-status.unanswered{color:var(--gold)}.review-q-text{font-size:15px;line-height:1.5;margin-bottom:14px}.review-opt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid #2A3448;margin-bottom:10px;font-size:14px}.review-opt.correct{border-color:var(--green);background:rgba(34,197,94,.12)}.review-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.12)}.letter{width:28px;height:28px;border-radius:8px;background:#1B2338;display:flex;align-items:center;justify-content:center;font-weight:700}.review-explain{background:#1B2338;border-radius:12px;padding:12px;font-size:13px;color:var(--text-gray);line-height:1.5;margin-top:10px}.review-explain b{color:var(--gold)}
 
 /* O'RTACHA NATIJA BLOKI */
-.average-box{
-  background:var(--bg-card);
-  border:1px solid #1F2A3D;
-  border-radius:16px;
-  padding:14px;
-  margin-bottom:16px;
-}
-.average-left{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:10px;
-}
-.average-label{
-  font-size:13px;
-  color:var(--text-gray);
-  font-weight:600;
-}
-.average-value{
-  font-size:20px;
-  font-weight:800;
-  color:var(--gold);
-}
-.average-bar{
-  height:8px;
-  background:#1B2338;
-  border-radius:999px;
-  overflow:hidden;
-}
-.average-bar-fill{
-  height:100%;
-  width:0%;
-  background:var(--gold);
-  border-radius:999px;
-  transition:width .4s ease, background .3s ease;
-}
+.average-box{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:14px;margin-bottom:16px;}
+.average-left{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.average-label{font-size:13px;color:var(--text-gray);font-weight:600;}
+.average-value{font-size:20px;font-weight:800;color:var(--gold);}
+.average-bar{height:8px;background:#1B2338;border-radius:999px;overflow:hidden;}
+.average-bar-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease, background .3s ease;}
 
 /* TEST PAPKALARIDAGI KICHIK RING */
-.f-ring{
-  position:relative;
-  width:44px;
-  height:44px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-.f-ring svg{
-  display:block;
-}
-.f-ring-txt{
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  font-size:10px;
-  font-weight:800;
-  color:#fff;
-}
+.f-ring{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.f-ring svg{display:block;}
+.f-ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:800;color:#fff;}
 
 /* MAVZULAR RO'YXATIDAGI CHIZIQLI PROGRESS — PASTKI QISMDA */
-.topic-progress{
-  margin-top:10px;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-.topic-progress-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.topic-progress-pct{
-  font-size:11px;
-  font-weight:800;
-  color:var(--gold);
-}
-.topic-progress-bar{
-  width:100%;
-  height:6px;
-  background:#1B2338;
-  border-radius:999px;
-  overflow:hidden;
-}
-.topic-progress-fill{
-  height:100%;
-  width:0%;
-  background:var(--gold);
-  border-radius:999px;
-}
+.topic-progress{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.topic-progress-top{display:flex;justify-content:space-between;align-items:center;}
+.topic-progress-pct{font-size:11px;font-weight:800;color:var(--gold);}
+.topic-progress-bar{width:100%;height:6px;background:#1B2338;border-radius:999px;overflow:hidden;}
+.topic-progress-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;}
 
 /* PDF VERTIKAL + ZOOM + SCROLL */
 #page-pdf.active{padding:0;}
@@ -218,21 +146,8 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
   overflow-y:auto;
   background:#131A2A;
 }
-#pdf-pages-wrap{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  width:max-content;
-  min-width:100%;
-  padding:10px 0;
-  margin:0 auto;
-}
-.pdf-canvas-el{
-  display:block;
-  margin:0 auto 12px;
-  background:#fff;
-  transform-origin:top left;
-}
+#pdf-pages-wrap{display:flex;flex-direction:column;align-items:center;width:max-content;min-width:100%;padding:10px 0;margin:0 auto;}
+.pdf-canvas-el{display:block;margin:0 auto 12px;background:#fff;transform-origin:top left;}
 body.pdf-fullscreen{padding:0 !important;overflow:hidden;}
 body.pdf-fullscreen .bottom-nav{transform:translateY(120%);opacity:0;pointer-events:none;}
 body.pdf-fullscreen #pdf-topbar{position:absolute;top:0;left:0;right:0;z-index:20;padding:10px 14px;background:rgba(11,15,25,.85);transform:translateY(-120%);opacity:0;pointer-events:none;}
@@ -242,34 +157,54 @@ body.pdf-landscape #pdf-container{padding:0 !important;}
 
 /* KUNDUZGI / TUNGI REJIM TUGMALARI */
 #pdf-topbar .topbar-right{display:flex;align-items:center;gap:6px;}
-.mode-btn{
-  background:var(--bg-card-light);
-  color:var(--text-white);
-  border:1px solid #2A3448;
-  width:36px;height:36px;
-  border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:17px;
+.mode-btn{background:var(--bg-card-light);color:var(--text-white);border:1px solid #2A3448;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:all .2s;}
+.mode-btn.active{background:var(--gold);color:#0B0F19;border-color:var(--gold);}
+body.pdf-night .pdf-canvas-el{filter: invert(1) hue-rotate(180deg) contrast(0.95);background:#111;}
+body.pdf-night #pdf-container{background:#000;}
+body.pdf-night #pdf-pages-wrap{background:#000;}
+body.pdf-night #pdf-topbar{background:#0B0F19;}
+
+/* TESTNI TUGATISH CONFIRM MODAL */
+.confirm-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,.65);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:200;
+  padding:20px;
+}
+.confirm-overlay.show{display:flex;}
+.confirm-box{
+  background:#131A2A;
+  border:1px solid #1F2A3D;
+  border-radius:20px;
+  padding:24px 20px;
+  width:100%;
+  max-width:340px;
+  text-align:center;
+}
+.confirm-title{font-size:18px;font-weight:800;margin-bottom:8px;}
+.confirm-sub{font-size:13px;color:var(--text-gray);margin-bottom:20px;}
+.confirm-actions{display:flex;gap:12px;}
+.confirm-no{
+  flex:1;
+  background:rgba(239,68,68,.15);
+  color:#EF4444;
+  border:1px solid rgba(239,68,68,.4);
+  border-radius:14px;
+  padding:14px;
+  font-weight:700;
   cursor:pointer;
-  transition:all .2s;
 }
-.mode-btn.active{
-  background:var(--gold);
-  color:#0B0F19;
-  border-color:var(--gold);
-}
-body.pdf-night .pdf-canvas-el{
-  filter: invert(1) hue-rotate(180deg) contrast(0.95);
-  background:#111;
-}
-body.pdf-night #pdf-container{
-  background:#000;
-}
-body.pdf-night #pdf-pages-wrap{
-  background:#000;
-}
-body.pdf-night #pdf-topbar{
-  background:#0B0F19;
+.confirm-yes{
+  flex:1;
+  background:var(--green);
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-weight:700;
+  cursor:pointer;
 }
 </style>
 </head>
@@ -338,13 +273,81 @@ body.pdf-night #pdf-topbar{
 
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
-<div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><div class="lock-icon">🔒</div><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta">0 savol · Vaqtsiz</div><div class="info-box">🔓 Bu test barcha foydalanuvchilar uchun ochiq.</div><div class="warn-box" id="intro-warn" style="display:none">Qayta urinishlar mashq uchun.</div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
-<div id="page-test-run" class="page"><div class="test-topbar"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button><button class="test-finish" onclick="finishTest()">✓ Tugatish</button></div><div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div><div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div><div class="test-question-text" id="test-question"></div><div id="test-options"></div><div class="test-nav-row"><button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button><button class="btn-nav btn-next" onclick="nextQuestion()">Keyingi ›</button></div></div>
-<div id="page-result" class="page"><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="openReview()">📋 Xatolarni ko'rish</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="goBackToTopics()">← Orqaga</button></div></div>
+
+<div id="page-test-intro" class="page">
+  <button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button>
+  <div class="test-intro">
+    <h2 id="intro-title">Test nomi</h2>
+    <div class="meta" id="intro-meta">0 savol · Vaqtsiz</div>
+    <div class="action-row">
+      <button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button>
+      <button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="page-test-run" class="page">
+  <div class="test-topbar">
+    <button class="back-btn" onclick="goBackToIntro()">← Orqaga</button>
+    <button class="test-finish" onclick="askFinishTest()">✓ Tugatish</button>
+  </div>
+  <div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div>
+  <div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div>
+  <div class="test-question-text" id="test-question"></div>
+  <div id="test-options"></div>
+  <div class="test-nav-row">
+    <button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button>
+    <button class="btn-nav btn-next" id="btn-next-q" onclick="nextQuestion()">Keyingi ›</button>
+  </div>
+</div>
+
+<div id="page-result" class="page">
+  <div class="result-wrap">
+    <div class="result-circle">
+      <svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg>
+      <div class="result-pct" id="result-pct">0%</div>
+    </div>
+    <div class="result-title" id="result-title"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="result-stats">
+      <div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div>
+      <div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div>
+      <div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div>
+    </div>
+    <button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button>
+    <button class="back-btn" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button>
+  </div>
+</div>
+
 <div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
-<div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Xatolar tahlili</h2></div><div class="review-tabs"><button class="review-tab active" id="tab-wrong" onclick="showReview('wrong')">Xato</button><button class="review-tab" id="tab-all" onclick="showReview('all')">Hammasi</button></div><div id="review-list"></div></div>
+
+<div id="page-review" class="page">
+  <button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button>
+  <div class="section-title"><h2>Test tahlili</h2></div>
+  <div id="review-list"></div>
+</div>
+
 <div id="page-profile" class="page"><div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p></div><div class="stats-grid"><div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div><div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div><div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div></div><div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div><div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam</h4><p>Savollaringizga javob oling</p></div></div></div>
-<div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
+  <div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
+  <div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div>
+  <div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div>
+</div>
+
+<!-- TUGATISHNI TASDIQLASH MODALI -->
+<div id="confirm-finish" class="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title">Testni yakunlamoqchimisiz?</div>
+    <div class="confirm-sub">Belgilanmagan savollar hisobga olinmaydi.</div>
+    <div class="confirm-actions">
+      <button class="confirm-no" onclick="cancelFinishTest()">Yo'q</button>
+      <button class="confirm-yes" onclick="confirmFinishTest()">Ha</button>
+    </div>
+  </div>
+</div>
+
 <script>
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
 document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
@@ -799,7 +802,6 @@ function openBook(bookName) {
       var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
       var div = document.createElement('div');
       div.className = 'topic-item';
-
       var top = document.createElement('div');
       top.className = 'topic-top';
       var icon = document.createElement('span');
@@ -819,7 +821,6 @@ function openBook(bookName) {
       top.appendChild(icon);
       top.appendChild(content);
       div.appendChild(top);
-
       var progWrap = document.createElement('div');
       progWrap.className = 'topic-progress';
       var progTop = document.createElement('div');
@@ -839,7 +840,6 @@ function openBook(bookName) {
       progWrap.appendChild(progTop);
       progWrap.appendChild(progBar);
       div.appendChild(progWrap);
-
       div.onclick = function() { openIntro(idx); };
       list.appendChild(div);
     })(topics[i], i);
@@ -853,7 +853,6 @@ function openIntro(idx) {
   var prev = attempts[currentBook + '_' + idx] || [];
   document.getElementById('intro-title').innerText = topic.title;
   document.getElementById('intro-meta').innerText = '📋 ' + topic.questions.length + ' savol · ⏱ Vaqtsiz';
-  document.getElementById('intro-warn').style.display = prev.length ? 'block' : 'none';
   document.getElementById('start-btn').innerText = prev.length ? '↻ Qayta ishlash' : '▷ Boshlash';
   switchPage('test-intro');
 }
@@ -920,6 +919,15 @@ function showQuestion() {
       opts.appendChild(btn);
     })(i);
   }
+  // Oxirgi savolda "Keyingi" tugmasini yashirish
+  var nextBtn = document.getElementById('btn-next-q');
+  if (nextBtn) {
+    if (currentIndex >= total - 1) {
+      nextBtn.style.display = 'none';
+    } else {
+      nextBtn.style.display = 'block';
+    }
+  }
 }
 
 function nextQuestion() {
@@ -927,6 +935,21 @@ function nextQuestion() {
   else finishTest();
 }
 function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion(); } }
+
+// ===== TESTNI TUGATISH TASDIQLASH =====
+function askFinishTest() {
+  var modal = document.getElementById('confirm-finish');
+  if (modal) modal.classList.add('show');
+}
+function cancelFinishTest() {
+  var modal = document.getElementById('confirm-finish');
+  if (modal) modal.classList.remove('show');
+}
+function confirmFinishTest() {
+  var modal = document.getElementById('confirm-finish');
+  if (modal) modal.classList.remove('show');
+  finishTest();
+}
 
 function finishTest() {
   if (!currentQuestions.length) return;
@@ -990,14 +1013,12 @@ var reviewAnswers = null;
 function openReview() {
   var list = attempts[currentBook + '_' + currentTopicIndex] || [];
   reviewAnswers = list.length ? list[list.length - 1].answers : answers;
-  showReview('wrong'); switchPage('review');
+  showReview();
+  switchPage('review');
 }
-function openReviewAttempt(attempt) { reviewAnswers = attempt.answers; showReview('wrong'); switchPage('review'); }
+function openReviewAttempt(attempt) { reviewAnswers = attempt.answers; showReview(); switchPage('review'); }
 
-function showReview(filter) {
-  var tw = document.getElementById('tab-wrong'), ta = document.getElementById('tab-all');
-  if (tw) tw.classList.toggle('active', filter === 'wrong');
-  if (ta) ta.classList.toggle('active', filter === 'all');
+function showReview() {
   var qs = currentQuestions;
   var box = document.getElementById('review-list');
   box.innerHTML = '';
@@ -1006,13 +1027,20 @@ function showReview(filter) {
     (function(q, idx) {
       var userAns = reviewAnswers ? reviewAnswers[idx] : null;
       var isCorrect = userAns === q.correct;
-      if (filter === 'wrong' && isCorrect) return;
+      var isUnanswered = userAns === null;
+      var statusClass = isUnanswered ? 'unanswered' : (isCorrect ? 'correct' : 'wrong');
+      var statusText = isUnanswered ? 'Javobsiz' : (isCorrect ? '✓ To‘g‘ri' : '✕ Xato');
       var card = document.createElement('div');
       card.className = 'review-card';
-      card.innerHTML = '<div class="review-q-num"><span>' + (idx + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To‘g‘ri' : '✕ Xato') + '</span></div><div class="review-q-text"></div>';
+      card.innerHTML = '<div class="review-q-num"><span>' + (idx + 1) + '-savol</span><span class="review-status ' + statusClass + '">' + statusText + '</span></div><div class="review-q-text"></div>';
       card.querySelector('.review-q-text').textContent = q.q;
       for (var oi = 0; oi < q.options.length; oi++) {
-        var cls = oi === q.correct ? 'correct' : (oi === userAns && !isCorrect ? 'wrong' : '');
+        var cls = '';
+        if (!isUnanswered) {
+          cls = oi === q.correct ? 'correct' : (oi === userAns && !isCorrect ? 'wrong' : '');
+        } else {
+          cls = oi === q.correct ? 'correct' : '';
+        }
         var row = document.createElement('div');
         row.className = 'review-opt ' + cls;
         var letter = document.createElement('span');
@@ -1029,7 +1057,7 @@ function showReview(filter) {
       card.appendChild(explain); box.appendChild(card);
     })(qs[qi], qi);
   }
-  if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
+  if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
 }
 
 function updateHomePage() {
@@ -1043,7 +1071,6 @@ function updateHomePage() {
       activeGuideTitle.innerText = "6-Qadimgi dunyo tarixi 2022";
     }
   }
-
   var sum = 0, count = 0;
   for (var key in attempts) {
     if (!attempts.hasOwnProperty(key)) continue;
@@ -1064,7 +1091,6 @@ function updateHomePage() {
     avgBarEl.style.width = avg + '%';
     avgBarEl.style.background = avg >= 70 ? '#22C55E' : avg >= 40 ? '#E5B84B' : '#EF4444';
   }
-
   var recBox = document.getElementById('home-recommended');
   if (!recBox) return;
   recBox.innerHTML = '';
