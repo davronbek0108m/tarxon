@@ -301,7 +301,6 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   </div>
 </div>
 
-<!-- NATIJA SAHIFASI — TEPA CHAPDA QIZIL ORQAGA -->
 <div id="page-result" class="page">
   <div style="margin-bottom:14px">
     <button class="back-btn" onclick="goBackToIntro()">← Orqaga</button>
@@ -340,7 +339,6 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   <div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div>
 </div>
 
-<!-- TUGATISHNI TASDIQLASH MODALI -->
 <div id="confirm-finish" class="confirm-overlay">
   <div class="confirm-box">
     <div class="confirm-title">Testni yakunlamoqchimisiz?</div>
