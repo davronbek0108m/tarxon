@@ -93,7 +93,10 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px}.header-left .brand{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:8px}.header-left h1{font-size:26px;line-height:1.2}.avatar{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#1B2338;display:flex;align-items:center;justify-content:center;font-size:22px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h2{font-size:20px}.section-title span{color:var(--gold);font-size:14px}
-.active-course-card{background:var(--history-gradient);border-radius:24px;padding:20px;margin-bottom:25px;position:relative;overflow:hidden;border:1px solid rgba(229,184,75,.15)}.badge-top{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.55);color:var(--gold);padding:6px 12px;border-radius:10px;font-size:12px;z-index:2}.history-visual{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}.history-visual svg{width:220px;height:140px}.course-info-row{display:flex;justify-content:space-between;align-items:flex-end}.course-info h3{font-size:20px;margin-bottom:4px}.course-info p{color:var(--text-gray);font-size:13px;margin-bottom:10px}.next-lesson{color:var(--text-gray);font-size:12px;line-height:1.4}.progress-circle{position:relative;width:60px;height:60px;margin-right:12px}.progress-circle svg{transform:rotate(-90deg)}.progress-circle .bg{fill:none;stroke:#1B2A40;stroke-width:6}.progress-circle .fill{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:75}.progress-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px}
+.active-course-card{background:var(--history-gradient);border-radius:24px;padding:20px;margin-bottom:25px;position:relative;overflow:hidden;border:1px solid rgba(229,184,75,.15)}
+.history-visual{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;border-radius:16px;overflow:hidden;background:#0E1320}
+.history-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.course-info-row{display:flex;justify-content:space-between;align-items:flex-end}.course-info h3{font-size:20px;margin-bottom:4px}.course-info p{color:var(--text-gray);font-size:13px;margin-bottom:10px}.next-lesson{color:var(--text-gray);font-size:12px;line-height:1.4}.progress-circle{position:relative;width:60px;height:60px;margin-right:12px}.progress-circle svg{transform:rotate(-90deg)}.progress-circle .bg{fill:none;stroke:#1B2A40;stroke-width:6}.progress-circle .fill{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:75}.progress-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px}
 .btn-continue{background:var(--gold);color:#0B0F19;border:none;padding:12px 20px;border-radius:14px;font-weight:700;margin-top:10px;cursor:pointer}
 .categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;margin-bottom:25px;scrollbar-width:none}.cat-pill{padding:10px 20px;border-radius:20px;background:var(--bg-card);color:var(--text-gray);white-space:nowrap;cursor:pointer}.cat-pill.active{background:var(--gold);color:#0B0F19;font-weight:700}
 .recommended-scroll{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px}.rec-card{min-width:200px;height:150px;border-radius:20px;background:var(--history-gradient);padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.badge-open{align-self:flex-end;color:var(--gold);font-size:11px}.icon-big{font-size:55px;text-align:center}.rec-title{font-size:13px;font-weight:600}
@@ -178,11 +181,20 @@ body.pdf-night #pdf-topbar{
 </head>
 <body>
 <div id="page-home" class="page active">
- <div class="header"><div class="header-left"><div class="brand">TARIXON · Tarix sari ishonchli qadam!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
- <div class="section-title"><h2>Faol kurs</h2><span>4 / 8 mavzu</span></div>
- <div class="active-course-card"><div class="badge-top">Tarix · Bepul</div><div class="history-visual"><svg viewBox="0 0 220 140" fill="none"><circle cx="110" cy="70" r="60" stroke="#E5B84B" stroke-opacity=".2"/><rect x="85" y="110" width="50" height="14" rx="3" fill="#C08457"/><rect x="90" y="102" width="40" height="10" rx="2" fill="#E5B84B"/><rect x="98" y="50" width="24" height="54" rx="3" fill="#E5B84B"/><path d="M98 50 Q110 18 122 50 Z" fill="#E5B84B"/><circle cx="110" cy="22" r="5" fill="#F5D061"/></svg></div><div class="course-info-row"><div class="course-info"><h3>O'zbekiston tarixi</h3><p>Qadimgi davrdan hozirgacha · 8 mavzu</p><div class="next-lesson">Keyingi: 5-mavzu · Amir Temur davri</div></div><div class="progress-circle"><svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fill" cx="30" cy="30" r="24"/></svg><div class="progress-text">50%</div></div></div><button class="btn-continue" onclick="showPage('tests',document.querySelectorAll('.nav-item')[2])">Davom ettirish ›</button></div>
- <h2 style="font-size:20px;margin-bottom:12px">Davrlar</h2><div class="categories"><div class="cat-pill active">Barchasi</div><div class="cat-pill">Qadimgi tarix</div><div class="cat-pill">O'rta asrlar</div><div class="cat-pill">Yangi davr</div><div class="cat-pill">Mustaqillik</div><div class="cat-pill">Jahon tarixi</div></div>
- <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div><div class="recommended-scroll"><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">🗺️</div></div><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">📜</div></div><div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">🏯</div></div></div>
+ <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
+ <div class="section-title"><h2>Faol kurs</h2></div>
+ <div class="active-course-card">
+   <div class="history-visual"><img src="https://images.unsplash.com/photo-1590527397926-3e2c5c1f1c7c?auto=format&fit=crop&w=900&q=60" alt="Tarixiy jamlanma"></div>
+   <div class="course-info-row">
+     <div class="course-info">
+       <h3 id="home-active-guide-title">6-Qadimgi dunyo tarixi 2022</h3>
+       <p>So‘nggi ochilgan qo‘llanma</p>
+     </div>
+   </div>
+   <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
+ </div>
+ <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
+ <div class="recommended-scroll" id="home-recommended"></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
 
@@ -294,15 +306,6 @@ var ui = params.get('id') || (tgUser && tgUser.id) || '0';
 document.getElementById('username').innerText = un;
 document.getElementById('profile-name').innerText = un;
 document.getElementById('profile-id').innerText = ui;
-
-var pills = document.querySelectorAll('.cat-pill');
-for (var pi = 0; pi < pills.length; pi++) {
-  pills[pi].onclick = function() {
-    var all = document.querySelectorAll('.cat-pill');
-    for (var k = 0; k < all.length; k++) all[k].classList.remove('active');
-    this.classList.add('active');
-  };
-}
 
 var folderNames = ["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
 
@@ -557,7 +560,7 @@ var answers = [];
 var attempts = {};
 try { attempts = JSON.parse(localStorage.getItem('tarxon_attempts') || '{}'); } catch(e) { attempts = {}; }
 
-// ===== YANGI: SAVOL VA JAVOBLARNI ARALASHTIRISH =====
+// ===== SAVOL VA JAVOBLARNI ARALASHTIRISH =====
 function shuffleArray(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -567,10 +570,9 @@ function shuffleArray(arr) {
   return a;
 }
 
-// Joriy test uchun aralashtirilgan savollar va javob variantlari
-var currentQuestions = [];  // [{ q, options, correct, explain }]
-var currentCorrectIndices = []; // har bir savol uchun to'g'ri javob indeksi (aralashtirilgan options ichida)
-var currentAnswerMap = [];  // foydalanuvchi tanlagan index (aralashtirilgan options bo'yicha)
+var currentQuestions = [];
+var currentCorrectIndices = [];
+var currentAnswerMap = [];
 
 function switchPage(id) {
   var pages = document.querySelectorAll('.page');
@@ -657,18 +659,12 @@ function openIntro(idx) {
 function startTopic() {
   var qs = testBooks[currentBook][currentTopicIndex].questions;
   if (!qs || !qs.length) { alert('Test savollari topilmadi'); return; }
-
-  // Savollarni aralashtirish
   var shuffledQuestions = shuffleArray(qs);
-
-  // Har bir savol uchun options'larni aralashtirish va to'g'ri indeksni qayta hisoblash
   currentQuestions = [];
   currentCorrectIndices = [];
   for (var i = 0; i < shuffledQuestions.length; i++) {
     var q = shuffledQuestions[i];
-    // original correct index
     var origCorrect = q.correct;
-    // options bilan birga indekslarni saqlash
     var indexedOpts = [];
     for (var oi = 0; oi < q.options.length; oi++) {
       indexedOpts.push({ text: q.options[oi], origIndex: oi });
@@ -688,11 +684,9 @@ function startTopic() {
     });
     currentCorrectIndices.push(newCorrect);
   }
-
   currentIndex = 0;
   answers = [];
   for (var k = 0; k < currentQuestions.length; k++) answers.push(null);
-
   switchPage('test-run');
   showQuestion();
 }
@@ -745,9 +739,6 @@ function finishTest() {
   if (!attempts[key]) attempts[key] = [];
   var ansCopy = [];
   for (var c = 0; c < answers.length; c++) ansCopy.push(answers[c]);
-  // Attempt'da aralashtirilgan savollar va correct indekslarini ham saqlash kerak, keyin review uchun
-  // Lekin biz review ni joriy currentQuestions asosida qilamiz. Saqlashda original savollar indeksini emas,
-  // faqat javob indekslarini saqlaymiz. Review uchun joriy currentQuestions dan foydalanamiz.
   attempts[key].push({
     date: new Date().toLocaleDateString('uz-UZ'),
     pct: pct, correct: correct, wrong: wrong, unanswered: unanswered,
@@ -839,9 +830,92 @@ function showReview(filter) {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
 }
 
+// ===== YANGI: BOSH SAHIFA DINAMIKASI =====
+function updateHomePage() {
+  // 5. So'nggi ochilgan PDF (yoki 6-sinf)
+  var lastPdfName = null;
+  try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
+  var activeGuideTitle = document.getElementById('home-active-guide-title');
+  if (activeGuideTitle) {
+    if (lastPdfName && guidePdfs[lastPdfName]) {
+      activeGuideTitle.innerText = lastPdfName;
+    } else {
+      activeGuideTitle.innerText = "6-Qadimgi dunyo tarixi 2022";
+    }
+  }
+
+  // 8. Tavsiya etilgan mavzular — eng kam natija qilgan 3 ta test
+  var recBox = document.getElementById('home-recommended');
+  if (!recBox) return;
+  recBox.innerHTML = '';
+  var items = [];
+  for (var bk in testBooks) {
+    if (!testBooks.hasOwnProperty(bk)) continue;
+    var topics = testBooks[bk] || [];
+    for (var ti = 0; ti < topics.length; ti++) {
+      var key = bk + '_' + ti;
+      var list = attempts[key] || [];
+      var pct = list.length ? list[list.length - 1].pct : null;
+      items.push({ book: bk, idx: ti, title: topics[ti].title, pct: pct });
+    }
+  }
+  // Eng kam natijali 3 ta (pct null bo'lganlar eng past hisoblanadi)
+  items.sort(function(a, b) {
+    var pa = a.pct === null ? -1 : a.pct;
+    var pb = b.pct === null ? -1 : b.pct;
+    return pa - pb;
+  });
+  var selected = items.slice(0, 3);
+  // Birinchi marta kirganlar uchun 6-sinfning dastlabki 3 ta mavzusi
+  if (!selected.length) {
+    var firstBook = "6-Qadimgi dunyo tarixi 2022";
+    var firstTopics = testBooks[firstBook] || [];
+    for (var fi = 0; fi < Math.min(3, firstTopics.length); fi++) {
+      selected.push({ book: firstBook, idx: fi, title: firstTopics[fi].title, pct: null });
+    }
+  }
+  for (var i = 0; i < selected.length; i++) {
+    (function(it) {
+      var card = document.createElement('div');
+      card.className = 'rec-card';
+      var badge = document.createElement('div');
+      badge.className = 'badge-open';
+      badge.textContent = it.pct === null ? 'Yangi' : (it.pct + '%');
+      var title = document.createElement('div');
+      title.className = 'rec-title';
+      title.textContent = it.title;
+      var icon = document.createElement('div');
+      icon.className = 'icon-big';
+      icon.textContent = '📜';
+      card.appendChild(badge);
+      card.appendChild(title);
+      card.appendChild(icon);
+      card.onclick = function() {
+        currentBook = it.book;
+        openIntro(it.idx);
+      };
+      recBox.appendChild(card);
+    })(selected[i]);
+  }
+  if (!selected.length) {
+    recBox.innerHTML = '<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
+  }
+}
+
+function continueLastPdf() {
+  var lastPdfName = null;
+  try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
+  var name = (lastPdfName && guidePdfs[lastPdfName]) ? lastPdfName : "6-Qadimgi dunyo tarixi 2022";
+  var pdfFile = guidePdfs[name];
+  if (!pdfFile) { showPage('guides', document.querySelectorAll('.nav-item')[1]); return; }
+  var fullUrl = window.location.origin + '/pdf/' + encodeURIComponent(pdfFile);
+  openPdfInApp(name, fullUrl);
+}
+
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 loadPdfMode();
+updateHomePage();
 
 restoreTestBookFromServer(function(bookName) {
   if (bookName && testBooks[bookName]) {
