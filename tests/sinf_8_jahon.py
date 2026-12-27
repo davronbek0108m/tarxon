@@ -2,7 +2,7 @@
 SINF_8_JAHON = {
   "8-Jahon tarixi 2024": [
   {
-  "title": "KIRISH"
+  "title": "KIRISH",
   "questions": [
     {
       "q": "Vizantiya imperiyasi qachon qulagan?",
