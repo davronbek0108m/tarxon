@@ -27,7 +27,7 @@ guidePdfs = {
     "8-Jahon tarixi 2024": "8-Jahon tarixi-2024.pdf",
     "8-O'zbekiston tarixi 2023": "8-O'zbekiston tarixi-2023.pdf",
     "9-Jahon tarixi 2024": "9-Jahon tarixi-2024.pdf",
-    "9-O'zbekiston tarixi 2024": "9-O‘zbekiston tarixi-2024.pdf",
+    "9-O'zbekiston tarixi 2024": "9-O鈥榸bekiston tarixi-2024.pdf",
     "10-Jahon tarixi 2022": "10-Jahon tarixi-2022.pdf",
     "10-O'zbekiston tarixi 2022": "10-O'zbekiston tarixi-2022.pdf",
     "11-Jahon tarixi 2025": "11-Jahon tarixi-2025.pdf",
@@ -91,7 +91,14 @@ HTML_PAGE = r'''
 body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;min-height:100vh;-webkit-user-select:none;user-select:none;}
 .page{display:none;animation:fadeIn .25s ease-in-out}.page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px}.header-left .brand{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:8px}.header-left h1{font-size:26px;line-height:1.2}.avatar{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#1B2338;display:flex;align-items:center;justify-content:center;font-size:22px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h2{font-size:20px}.section-title span{color:var(--gold);font-size:14px}
+.active-course-card{background:var(--history-gradient);border-radius:24px;padding:20px;margin-bottom:25px;position:relative;overflow:hidden;border:1px solid rgba(229,184,75,.15)}.badge-top{position:absolute;top:15px;left:15px;background:rgba(0,0,0,.55);color:var(--gold);padding:6px 12px;border-radius:10px;font-size:12px;z-index:2}.history-visual{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}.history-visual svg{width:220px;height:140px}.course-info-row{display:flex;justify-content:space-between;align-items:flex-end}.course-info h3{font-size:20px;margin-bottom:4px}.course-info p{color:var(--text-gray);font-size:13px;margin-bottom:10px}.next-lesson{color:var(--text-gray);font-size:12px;line-height:1.4}.progress-circle{position:relative;width:60px;height:60px;margin-right:12px}.progress-circle svg{transform:rotate(-90deg)}.progress-circle .bg{fill:none;stroke:#1B2A40;stroke-width:6}.progress-circle .fill{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:75}.progress-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px}
+.btn-continue{background:var(--gold);color:#0B0F19;border:none;padding:12px 20px;border-radius:14px;font-weight:700;margin-top:10px;cursor:pointer}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;margin-bottom:25px;scrollbar-width:none}.cat-pill{padding:10px 20px;border-radius:20px;background:var(--bg-card);color:var(--text-gray);white-space:nowrap;cursor:pointer}.cat-pill.active{background:var(--gold);color:#0B0F19;font-weight:700}
+.recommended-scroll{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px}.rec-card{min-width:200px;height:150px;border-radius:20px;background:var(--history-gradient);padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.badge-open{align-self:flex-end;color:var(--gold);font-size:11px}.icon-big{font-size:55px;text-align:center}.rec-title{font-size:13px;font-weight:600}
+.list-item{background:var(--bg-card);border-radius:18px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:15px}.list-icon{width:46px;height:46px;background:var(--bg-card-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.list-text h4{font-size:15px;margin-bottom:3px}.list-text p{font-size:12px;color:var(--text-gray)}
+.profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}.avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}.profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}.stat-box{background:var(--bg-card);border-radius:16px;padding:14px 10px;text-align:center}.stat-box .num{color:var(--gold);font-size:20px;font-weight:800}.stat-box .lbl{color:var(--text-gray);font-size:11px;margin-top:4px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0E1320;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid #1B2338;z-index:100}.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-gray);font-size:10px;cursor:pointer;padding:6px 12px;border-radius:12px;flex:1}.nav-item.active{color:var(--gold);background:#1B2338}.nav-icon{font-size:20px}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer}.f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
 .topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338}.topic-icon{font-size:20px}.topic-name{font-size:14px;font-weight:600}.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px}
@@ -167,209 +174,25 @@ body.pdf-night #pdf-pages-wrap{
 body.pdf-night #pdf-topbar{
   background:#0B0F19;
 }
-
-/* ================= YANGI: BOSH SAHIFA (1-rasm) ================= */
-.hero-home{
-  position:relative;
-  margin:-20px -18px 18px -18px;
-  padding:22px 18px 20px;
-  background:
-    linear-gradient(180deg, rgba(11,15,25,.55) 0%, rgba(11,15,25,.92) 100%),
-    url('https://images.unsplash.com/photo-1590527397926-3e2c5c1f1c7c?auto=format&fit=crop&w=900&q=60') center/cover no-repeat;
-  border-bottom:1px solid #1B2338;
-}
-.hero-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(20,26,40,.75);
-  border:1px solid rgba(229,184,75,.35);
-  color:var(--gold);
-  font-size:11px;font-weight:600;
-  padding:7px 12px;border-radius:999px;
-  margin-bottom:14px;
-}
-.hero-welcome{color:var(--text-gray);font-size:14px;margin-bottom:4px}
-.hero-name{font-size:30px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
-.hero-name .rings{color:var(--gold);font-size:22px;font-weight:700}
-.hero-course-title{font-size:20px;font-weight:700;margin:10px 0 14px;color:#fff}
-
-.home-block-title{font-size:17px;font-weight:800;margin:18px 0 12px;color:#fff}
-.course-card{
-  background:linear-gradient(180deg,#131A2A 0%,#0E1320 100%);
-  border:1px solid #1F2A3D;
-  border-radius:22px;
-  padding:16px;
-  margin-bottom:18px;
-}
-.badge-soft{
-  display:inline-block;
-  background:rgba(229,184,75,.15);
-  color:var(--gold);
-  border:1px solid rgba(229,184,75,.25);
-  font-size:11px;font-weight:600;
-  padding:5px 10px;border-radius:999px;
-  margin-bottom:10px;
-}
-.course-card h3{font-size:20px;font-weight:800;margin-bottom:14px;line-height:1.25}
-.btn-continue-big{
-  width:100%;
-  background:var(--gold);
-  color:#0B0F19;
-  border:none;
-  border-radius:16px;
-  padding:15px;
-  font-size:16px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  cursor:pointer;
-  margin-bottom:16px;
-}
-.last-test-row{
-  display:flex;align-items:center;gap:14px;
-  border-top:1px solid #1F2A3D;
-  padding-top:14px;
-}
-.ring{
-  width:64px;height:64px;position:relative;flex-shrink:0;
-}
-.ring svg{transform:rotate(-90deg)}
-.ring .bg{fill:none;stroke:#1B2338;stroke-width:7}
-.ring .fill{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
-.ring .txt{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-size:13px;font-weight:800;color:#fff;
-}
-.last-test-info{flex:1;min-width:0}
-.last-test-label{
-  display:inline-block;
-  background:rgba(229,184,75,.12);
-  color:var(--gold);
-  font-size:10px;font-weight:600;
-  padding:4px 8px;border-radius:8px;
-  margin-bottom:6px;
-}
-.last-test-title{font-size:14px;font-weight:700;line-height:1.35}
-.btn-retry-small{
-  background:rgba(229,184,75,.12);
-  color:var(--gold);
-  border:1px solid rgba(229,184,75,.3);
-  border-radius:12px;
-  padding:10px 12px;
-  font-size:12px;font-weight:700;
-  display:flex;align-items:center;gap:6px;
-  white-space:nowrap;
-  cursor:pointer;
-}
-.recommend-card{
-  background:#131A2A;
-  border:1px solid #1F2A3D;
-  border-radius:18px;
-  padding:14px;
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:12px;
-  cursor:pointer;
-}
-.recommend-card .ring{width:54px;height:54px}
-.recommend-card .ring .txt{font-size:11px}
-.recommend-info{flex:1;min-width:0}
-.recommend-info h4{font-size:15px;font-weight:700;margin-bottom:3px}
-.recommend-info p{font-size:12px;color:var(--text-gray)}
-.pill-open{
-  background:rgba(229,184,75,.12);
-  color:var(--gold);
-  border:1px solid rgba(229,184,75,.25);
-  font-size:11px;font-weight:600;
-  padding:6px 10px;border-radius:999px;
-  white-space:nowrap;
-}
-
-/* ================= YANGI: PROFIL SAHIFASI (2-rasm) ================= */
-.profile-top-card{
-  background:linear-gradient(180deg,#1A2332 0%,#131A2A 100%);
-  border:1px solid #1F2A3D;
-  border-radius:24px;
-  padding:26px 18px 22px;
-  text-align:center;
-  margin-bottom:18px;
-}
-.profile-avatar-ring{
-  width:96px;height:96px;
-  margin:0 auto 14px;
-  border-radius:50%;
-  border:3px solid var(--gold);
-  background:#1B2338;
-  display:flex;align-items:center;justify-content:center;
-  font-size:42px;
-}
-.profile-top-name{
-  font-size:22px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  margin-bottom:6px;
-}
-.profile-top-name small{
-  font-size:11px;font-weight:700;color:var(--text-gray);
-  vertical-align:super;
-}
-.profile-top-id{font-size:13px;color:var(--text-gray)}
-.profile-menu-card{
-  background:#131A2A;
-  border:1px solid #1F2A3D;
-  border-radius:18px;
-  padding:16px;
-  display:flex;align-items:center;gap:14px;
-  margin-bottom:12px;
-  cursor:pointer;
-}
-.profile-menu-icon{
-  width:50px;height:50px;border-radius:14px;
-  background:#1B2338;
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;
-  flex-shrink:0;
-}
-.profile-menu-text h4{font-size:16px;font-weight:700;margin-bottom:3px}
-.profile-menu-text p{font-size:12px;color:var(--text-gray)}
 </style>
 </head>
 <body>
-
-<!-- ================= BOSH SAHIFA (1-rasm) ================= -->
 <div id="page-home" class="page active">
-  <div class="hero-home">
-    <div class="hero-pill">✨ TARIXON · Buyuk o‘tmish, yorqin kelajak <span>▸</span></div>
-    <div class="hero-welcome">Xush kelibsiz,</div>
-    <div class="hero-name"><span id="username">Foydalanuvchi</span> <span class="rings">🪙</span></div>
-  </div>
-
-  <div class="home-block-title">Faol kurs</div>
-  <div class="course-card">
-    <div class="badge-soft">So‘nggi qo‘llanma</div>
-    <h3 id="home-last-guide">7-sinf O‘zbekiston tarixi 2022</h3>
-    <button class="btn-continue-big" onclick="showPage('guides',document.querySelectorAll('.nav-item')[1])">Davom ettirish <span>→</span></button>
-    <div class="last-test-row">
-      <div class="ring">
-        <svg width="64" height="64"><circle class="bg" cx="32" cy="32" r="25"/><circle class="fill" id="home-test-ring" cx="32" cy="32" r="25"/></svg>
-        <div class="txt" id="home-test-pct">78%</div>
-      </div>
-      <div class="last-test-info">
-        <div class="last-test-label">So‘nggi test</div>
-        <div class="last-test-title" id="home-last-test">15-m. QADIMGI HINDISTONDAGI ILK SIVILIZATSIYA</div>
-      </div>
-      <button class="btn-retry-small" onclick="homeRetryTest()">↻ Qayta ishlash</button>
-    </div>
-  </div>
-
-  <div class="home-block-title">Tavsiya etilgan mavzular</div>
-  <div id="home-recommended"></div>
+ <div class="header"><div class="header-left"><div class="brand">TARIXON 路 Tarix sari ishonchli qadam!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">馃彌锔�</div></div>
+ <div class="section-title"><h2>Faol kurs</h2><span>4 / 8 mavzu</span></div>
+ <div class="active-course-card"><div class="badge-top">Tarix 路 Bepul</div><div class="history-visual"><svg viewBox="0 0 220 140" fill="none"><circle cx="110" cy="70" r="60" stroke="#E5B84B" stroke-opacity=".2"/><rect x="85" y="110" width="50" height="14" rx="3" fill="#C08457"/><rect x="90" y="102" width="40" height="10" rx="2" fill="#E5B84B"/><rect x="98" y="50" width="24" height="54" rx="3" fill="#E5B84B"/><path d="M98 50 Q110 18 122 50 Z" fill="#E5B84B"/><circle cx="110" cy="22" r="5" fill="#F5D061"/></svg></div><div class="course-info-row"><div class="course-info"><h3>O'zbekiston tarixi</h3><p>Qadimgi davrdan hozirgacha 路 8 mavzu</p><div class="next-lesson">Keyingi: 5-mavzu 路 Amir Temur davri</div></div><div class="progress-circle"><svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fill" cx="30" cy="30" r="24"/></svg><div class="progress-text">50%</div></div></div><button class="btn-continue" onclick="showPage('tests',document.querySelectorAll('.nav-item')[2])">Davom ettirish 鈥�</button></div>
+ <h2 style="font-size:20px;margin-bottom:12px">Davrlar</h2><div class="categories"><div class="cat-pill active">Barchasi</div><div class="cat-pill">Qadimgi tarix</div><div class="cat-pill">O'rta asrlar</div><div class="cat-pill">Yangi davr</div><div class="cat-pill">Mustaqillik</div><div class="cat-pill">Jahon tarixi</div></div>
+ <div class="section-title"><h2>Tavsiya etilgan mavzular</h2><span>Barchasi</span></div><div class="recommended-scroll"><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Buyuk Ipak yo'li</div><div class="icon-big">馃椇锔�</div></div><div class="rec-card"><div class="badge-open">Ochilgan</div><div class="rec-title">Somoniylar davri</div><div class="icon-big">馃摐</div></div><div class="rec-card"><div class="badge-open">Yangi</div><div class="rec-title">Temuriylar saltanati</div><div class="icon-big">馃彲</div></div></div>
 </div>
-
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
 
 <div id="page-pdf" class="page">
   <div class="test-topbar" id="pdf-topbar">
-    <button class="back-btn" onclick="closePdf()">← Orqaga</button>
+    <button class="back-btn" onclick="closePdf()">鈫� Orqaga</button>
     <div class="topbar-right">
       <span id="pdf-title" style="font-size:12px;color:var(--text-gray);margin-right:4px"></span>
-      <button class="mode-btn" id="btn-day" onclick="setPdfMode('day')" title="Kunduzgi rejim">☀️</button>
-      <button class="mode-btn" id="btn-night" onclick="setPdfMode('night')" title="Tungi rejim">🌙</button>
+      <button class="mode-btn" id="btn-day" onclick="setPdfMode('day')" title="Kunduzgi rejim">鈽€锔�</button>
+      <button class="mode-btn" id="btn-night" onclick="setPdfMode('night')" title="Tungi rejim">馃寵</button>
     </div>
   </div>
   <div id="pdf-container" style="height:75vh;">
@@ -379,56 +202,14 @@ body.pdf-night #pdf-topbar{
 </div>
 
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
-<div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
-<div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><div class="lock-icon">🔒</div><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta">0 savol · Vaqtsiz</div><div class="info-box">🔓 Bu test barcha foydalanuvchilar uchun ochiq.</div><div class="warn-box" id="intro-warn" style="display:none">Qayta urinishlar mashq uchun.</div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
-<div id="page-test-run" class="page"><div class="test-topbar"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button><button class="test-finish" onclick="finishTest()">✓ Tugatish</button></div><div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div><div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div><div class="test-question-text" id="test-question"></div><div id="test-options"></div><div class="test-nav-row"><button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button><button class="btn-nav btn-next" onclick="nextQuestion()">Keyingi ›</button></div></div>
-<div id="page-result" class="page"><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="openReview()">📋 Xatolarni ko'rish</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="goBackToTopics()">← Orqaga</button></div></div>
-<div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
-<div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Xatolar tahlili</h2></div><div class="review-tabs"><button class="review-tab active" id="tab-wrong" onclick="showReview('wrong')">Xato</button><button class="review-tab" id="tab-all" onclick="showReview('all')">Hammasi</button></div><div id="review-list"></div></div>
-
-<!-- ================= PROFIL SAHIFASI (2-rasm) ================= -->
-<div id="page-profile" class="page">
-  <div class="profile-top-card">
-    <div class="profile-avatar-ring">🏛️</div>
-    <div class="profile-top-name"><small>™</small> <span id="profile-name">Foydalanuvchi</span></div>
-    <div class="profile-top-id">ID: <span id="profile-id">0</span></div>
-  </div>
-
-  <div class="profile-menu-card">
-    <div class="profile-menu-icon">⚙️</div>
-    <div class="profile-menu-text">
-      <h4>Akkaunt ma'lumotlari</h4>
-      <p>Ism, telefon</p>
-    </div>
-  </div>
-
-  <div class="profile-menu-card">
-    <div class="profile-menu-icon">👑</div>
-    <div class="profile-menu-text">
-      <h4>Obuna</h4>
-      <p>Tariflar va imkoniyatlar</p>
-    </div>
-  </div>
-
-  <div class="profile-menu-card">
-    <div class="profile-menu-icon">💬</div>
-    <div class="profile-menu-text">
-      <h4>Yordam</h4>
-      <p>Savollaringizga javob oling</p>
-    </div>
-  </div>
-
-  <div class="profile-menu-card">
-    <div class="profile-menu-icon">🔗</div>
-    <div class="profile-menu-text">
-      <h4>Ilovani ulashish</h4>
-      <p>Ilovani do'stlaringizga yuboring</p>
-    </div>
-  </div>
-</div>
-
-<div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
-
+<div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">鈫� Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
+<div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">鈫� Orqaga</button><div class="test-intro"><div class="lock-icon">馃敀</div><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta">0 savol 路 Vaqtsiz</div><div class="info-box">馃敁 Bu test barcha foydalanuvchilar uchun ochiq.</div><div class="warn-box" id="intro-warn" style="display:none">Qayta urinishlar mashq uchun.</div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">鈴� Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">鈻� Boshlash</button></div></div></div>
+<div id="page-test-run" class="page"><div class="test-topbar"><button class="back-btn" onclick="goBackToIntro()">鈫� Orqaga</button><button class="test-finish" onclick="finishTest()">鉁� Tugatish</button></div><div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div><div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div><div class="test-question-text" id="test-question"></div><div id="test-options"></div><div class="test-nav-row"><button class="btn-nav btn-prev" onclick="prevQuestion()">鈥� Oldingi</button><button class="btn-nav btn-next" onclick="nextQuestion()">Keyingi 鈥�</button></div></div>
+<div id="page-result" class="page"><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">鈫� Qayta ishlash</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="openReview()">馃搵 Xatolarni ko'rish</button><button class="back-btn" style="margin-top:12px;width:100%" onclick="goBackToTopics()">鈫� Orqaga</button></div></div>
+<div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">鈫� Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
+<div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">鈫� Orqaga</button><div class="section-title"><h2>Xatolar tahlili</h2></div><div class="review-tabs"><button class="review-tab active" id="tab-wrong" onclick="showReview('wrong')">Xato</button><button class="review-tab" id="tab-all" onclick="showReview('all')">Hammasi</button></div><div id="review-list"></div></div>
+<div id="page-profile" class="page"><div class="profile-hero"><div class="avatar-big">馃彌锔�</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p></div><div class="stats-grid"><div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div><div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div><div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div></div><div class="list-item"><div class="list-icon">鈿欙笍</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div><div class="list-item"><div class="list-icon">馃挰</div><div class="list-text"><h4>Yordam</h4><p>Savollaringizga javob oling</p></div></div></div>
+<div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">馃彔</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">馃摉</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">馃摑</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">馃懁</div><span>Profil</span></div></div>
 <script>
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
 document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
@@ -549,7 +330,7 @@ function renderFolders(id, data, isTest) {
         } else {
           var pdfFile = guidePdfs[item.name];
           if (!pdfFile) {
-            alert(item.name + ' qo‘llanmasi uchun PDF hali biriktirilmagan');
+            alert(item.name + ' qo鈥榣lanmasi uchun PDF hali biriktirilmagan');
             return;
           }
           var fullUrl = window.location.origin + '/pdf/' + encodeURIComponent(pdfFile);
@@ -693,7 +474,7 @@ async function openPdfInApp(title, url) {
     }
     setupZoom(); setupPageObserver();
     restoreLastPageFromServer(function(pageIdx) { if (pageIdx > 0) scrollToPageIndex(pageIdx); });
-  } catch (e) { wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>'; }
+  } catch (e) { wrap.innerHTML = '<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo鈥榣madi</div>'; }
 }
 
 function setupZoom() {
@@ -764,8 +545,8 @@ function closePdf() {
   switchPage('guides');
 }
 
-var guidesData = folderNames.map(function(n) { return { name: n, icon: '📜' }; });
-var testsData = folderNames.map(function(n) { return { name: n, icon: '🏆' }; });
+var guidesData = folderNames.map(function(n) { return { name: n, icon: '馃摐' }; });
+var testsData = folderNames.map(function(n) { return { name: n, icon: '馃弳' }; });
 
 var testBooks = ''' + json.dumps(TEST_BOOKS, ensure_ascii=False) + r''';
 
@@ -776,7 +557,7 @@ var answers = [];
 var attempts = {};
 try { attempts = JSON.parse(localStorage.getItem('tarxon_attempts') || '{}'); } catch(e) { attempts = {}; }
 
-// ===== SAVOL VA JAVOBLARNI ARALASHTIRISH =====
+// ===== YANGI: SAVOL VA JAVOBLARNI ARALASHTIRISH =====
 function shuffleArray(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -786,9 +567,10 @@ function shuffleArray(arr) {
   return a;
 }
 
-var currentQuestions = [];
-var currentCorrectIndices = [];
-var currentAnswerMap = [];
+// Joriy test uchun aralashtirilgan savollar va javob variantlari
+var currentQuestions = [];  // [{ q, options, correct, explain }]
+var currentCorrectIndices = []; // har bir savol uchun to'g'ri javob indeksi (aralashtirilgan options ichida)
+var currentAnswerMap = [];  // foydalanuvchi tanlagan index (aralashtirilgan options bo'yicha)
 
 function switchPage(id) {
   var pages = document.querySelectorAll('.page');
@@ -842,7 +624,7 @@ function openBook(bookName) {
       div.className = 'topic-item';
       var icon = document.createElement('span');
       icon.className = 'topic-icon';
-      icon.textContent = '📝';
+      icon.textContent = '馃摑';
       var content = document.createElement('div');
       var title = document.createElement('div');
       title.className = 'topic-name';
@@ -866,21 +648,27 @@ function openIntro(idx) {
   var topic = testBooks[currentBook][idx];
   var prev = attempts[currentBook + '_' + idx] || [];
   document.getElementById('intro-title').innerText = topic.title;
-  document.getElementById('intro-meta').innerText = '📋 ' + topic.questions.length + ' savol · ⏱ Vaqtsiz';
+  document.getElementById('intro-meta').innerText = '馃搵 ' + topic.questions.length + ' savol 路 鈴� Vaqtsiz';
   document.getElementById('intro-warn').style.display = prev.length ? 'block' : 'none';
-  document.getElementById('start-btn').innerText = prev.length ? '↻ Qayta ishlash' : '▷ Boshlash';
+  document.getElementById('start-btn').innerText = prev.length ? '鈫� Qayta ishlash' : '鈻� Boshlash';
   switchPage('test-intro');
 }
 
 function startTopic() {
   var qs = testBooks[currentBook][currentTopicIndex].questions;
   if (!qs || !qs.length) { alert('Test savollari topilmadi'); return; }
+
+  // Savollarni aralashtirish
   var shuffledQuestions = shuffleArray(qs);
+
+  // Har bir savol uchun options'larni aralashtirish va to'g'ri indeksni qayta hisoblash
   currentQuestions = [];
   currentCorrectIndices = [];
   for (var i = 0; i < shuffledQuestions.length; i++) {
     var q = shuffledQuestions[i];
+    // original correct index
     var origCorrect = q.correct;
+    // options bilan birga indekslarni saqlash
     var indexedOpts = [];
     for (var oi = 0; oi < q.options.length; oi++) {
       indexedOpts.push({ text: q.options[oi], origIndex: oi });
@@ -900,9 +688,11 @@ function startTopic() {
     });
     currentCorrectIndices.push(newCorrect);
   }
+
   currentIndex = 0;
   answers = [];
   for (var k = 0; k < currentQuestions.length; k++) answers.push(null);
+
   switchPage('test-run');
   showQuestion();
 }
@@ -955,6 +745,9 @@ function finishTest() {
   if (!attempts[key]) attempts[key] = [];
   var ansCopy = [];
   for (var c = 0; c < answers.length; c++) ansCopy.push(answers[c]);
+  // Attempt'da aralashtirilgan savollar va correct indekslarini ham saqlash kerak, keyin review uchun
+  // Lekin biz review ni joriy currentQuestions asosida qilamiz. Saqlashda original savollar indeksini emas,
+  // faqat javob indekslarini saqlaymiz. Review uchun joriy currentQuestions dan foydalanamiz.
   attempts[key].push({
     date: new Date().toLocaleDateString('uz-UZ'),
     pct: pct, correct: correct, wrong: wrong, unanswered: unanswered,
@@ -973,7 +766,7 @@ function finishTest() {
   document.getElementById('res-correct').innerText = correct;
   document.getElementById('res-wrong').innerText = wrong;
   document.getElementById('res-unanswered').innerText = unanswered;
-  document.getElementById('result-title').innerText = pct >= 70 ? 'Ajoyib natija! 🎉' : pct >= 40 ? 'Yaxshi, davom eting 👍' : 'Yana mashq qilish kerak 💪';
+  document.getElementById('result-title').innerText = pct >= 70 ? 'Ajoyib natija! 馃帀' : pct >= 40 ? 'Yaxshi, davom eting 馃憤' : 'Yana mashq qilish kerak 馃挭';
 }
 
 function retryTest() { startTopic(); }
@@ -986,13 +779,13 @@ function openResultsList() {
   var list = attempts[currentBook + '_' + currentTopicIndex] || [];
   var box = document.getElementById('attempts-list');
   box.innerHTML = '';
-  if (!list.length) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo‘q</div>';
+  if (!list.length) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Hali urinishlar yo鈥榪</div>';
   for (var i = list.length - 1; i >= 0; i--) {
     (function(a, idx) {
       var div = document.createElement('div');
       div.className = 'attempt-item';
       var cls = a.pct >= 70 ? 'high' : a.pct >= 40 ? 'mid' : 'low';
-      div.innerHTML = '<div class="attempt-top"><span class="attempt-badge ' + cls + '">' + a.pct + '%</span><span>›</span></div><div class="attempt-name">' + (idx + 1) + '-urinish</div><div class="attempt-meta">📅 ' + a.date + ' · 🎯 ' + a.correct + '/' + a.total + ' ball</div>';
+      div.innerHTML = '<div class="attempt-top"><span class="attempt-badge ' + cls + '">' + a.pct + '%</span><span>鈥�</span></div><div class="attempt-name">' + (idx + 1) + '-urinish</div><div class="attempt-meta">馃搮 ' + a.date + ' 路 馃幆 ' + a.correct + '/' + a.total + ' ball</div>';
       div.onclick = function() { openReviewAttempt(a); };
       box.appendChild(div);
     })(list[i], i);
@@ -1023,7 +816,7 @@ function showReview(filter) {
       if (filter === 'wrong' && isCorrect) return;
       var card = document.createElement('div');
       card.className = 'review-card';
-      card.innerHTML = '<div class="review-q-num"><span>' + (idx + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '✓ To‘g‘ri' : '✕ Xato') + '</span></div><div class="review-q-text"></div>';
+      card.innerHTML = '<div class="review-q-num"><span>' + (idx + 1) + '-savol</span><span class="review-status ' + (isCorrect ? 'correct' : 'wrong') + '">' + (isCorrect ? '鉁� To鈥榞鈥榬i' : '鉁� Xato') + '</span></div><div class="review-q-text"></div>';
       card.querySelector('.review-q-text').textContent = q.q;
       for (var oi = 0; oi < q.options.length; oi++) {
         var cls = oi === q.correct ? 'correct' : (oi === userAns && !isCorrect ? 'wrong' : '');
@@ -1043,114 +836,12 @@ function showReview(filter) {
       card.appendChild(explain); box.appendChild(card);
     })(qs[qi], qi);
   }
-  if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo‘q!</div>';
-}
-
-// ================= BOSH SAHIFA DINAMIK QISMI =================
-function updateHomeStats() {
-  // Oxirgi qo'llanma
-  try {
-    var lastGuide = localStorage.getItem('tarxon_lastguide') || '';
-    var lgEl = document.getElementById('home-last-guide');
-    if (lgEl && lastGuide) lgEl.innerText = lastGuide;
-  } catch(e) {}
-
-  // Oxirgi test natijasi
-  var lastKey = null, lastAttempt = null;
-  try {
-    for (var k in attempts) {
-      if (attempts.hasOwnProperty(k) && attempts[k] && attempts[k].length) {
-        var a = attempts[k][attempts[k].length - 1];
-        if (!lastAttempt || a.date > lastAttempt.date) {
-          lastAttempt = a; lastKey = k;
-        }
-      }
-    }
-  } catch(e) {}
-  if (lastAttempt) {
-    var pct = lastAttempt.pct || 0;
-    var ring = document.getElementById('home-test-ring');
-    var circ = 2 * Math.PI * 25;
-    if (ring) {
-      ring.style.strokeDasharray = circ;
-      ring.style.strokeDashoffset = circ * (1 - pct / 100);
-      ring.style.stroke = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
-    }
-    var pctEl = document.getElementById('home-test-pct');
-    if (pctEl) pctEl.innerText = pct + '%';
-    var titleEl = document.getElementById('home-last-test');
-    if (titleEl) {
-      var parts = (lastKey || '').split('_');
-      var bName = parts[0];
-      var tIdx = parseInt(parts[1], 10);
-      var tb = testBooks[bName];
-      if (tb && tb[tIdx]) titleEl.innerText = tb[tIdx].title;
-    }
-  }
-
-  // Tavsiya etilgan mavzular
-  var recBox = document.getElementById('home-recommended');
-  if (!recBox) return;
-  recBox.innerHTML = '';
-  var count = 0;
-  for (var bk in testBooks) {
-    if (!testBooks.hasOwnProperty(bk)) continue;
-    var topics = testBooks[bk] || [];
-    for (var ti = 0; ti < topics.length && count < 3; ti++) {
-      (function(bName, tIdx, topic) {
-        var key = bName + '_' + tIdx;
-        var list = attempts[key] || [];
-        var pct = list.length ? list[list.length - 1].pct : 0;
-        var circ = 2 * Math.PI * 21;
-        var color = pct >= 70 ? '#22C55E' : pct >= 40 ? '#E5B84B' : '#EF4444';
-        var card = document.createElement('div');
-        card.className = 'recommend-card';
-        card.innerHTML =
-          '<div class="ring" style="width:54px;height:54px">' +
-            '<svg width="54" height="54"><circle class="bg" cx="27" cy="27" r="21"/>' +
-            '<circle class="fill" cx="27" cy="27" r="21" style="stroke:' + color + ';stroke-dasharray:' + circ + ';stroke-dashoffset:' + (circ * (1 - pct / 100)) + '"/></svg>' +
-            '<div class="txt">' + pct + '%</div>' +
-          '</div>' +
-          '<div class="recommend-info">' +
-            '<h4>' + (topic.title || 'Mavzu') + '</h4>' +
-            '<p>Jami: ' + topic.questions.length + ' ta test</p>' +
-          '</div>' +
-          '<div class="pill-open">Ochish</div>';
-        card.onclick = function() {
-          currentBook = bName;
-          openIntro(tIdx);
-        };
-        recBox.appendChild(card);
-        count++;
-      })(bk, ti, topics[ti]);
-    }
-    if (count >= 3) break;
-  }
-  if (!count) {
-    recBox.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:20px">Hozircha mavzular yo‘q</div>';
-  }
-}
-
-function homeRetryTest() {
-  // Eng oxirgi testni qayta boshlash
-  var lastKey = null, lastAttempt = null;
-  for (var k in attempts) {
-    if (attempts.hasOwnProperty(k) && attempts[k] && attempts[k].length) {
-      var a = attempts[k][attempts[k].length - 1];
-      if (!lastAttempt || a.date > lastAttempt.date) { lastAttempt = a; lastKey = k; }
-    }
-  }
-  if (!lastKey) { showPage('tests', document.querySelectorAll('.nav-item')[2]); return; }
-  var parts = lastKey.split('_');
-  currentBook = parts[0];
-  currentTopicIndex = parseInt(parts[1], 10);
-  startTopic();
+  if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Xatolar yo鈥榪!</div>';
 }
 
 renderFolders('guides-grid', guidesData, false);
 renderFolders('tests-grid', testsData, true);
 loadPdfMode();
-updateHomeStats();
 
 restoreTestBookFromServer(function(bookName) {
   if (bookName && testBooks[bookName]) {
@@ -1265,12 +956,12 @@ async def start_handler(message: types.Message):
     web_app = WebAppInfo(url=f"{WEBAPP_URL}?{query}")
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]
+            [InlineKeyboardButton(text="馃彌锔� TARIXON ilovasini ochish", web_app=web_app)]
         ]
     )
     await message.answer(
         f"Salom, <b>{username}</b>!\n\n"
-        f"<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\n"
+        f"<b>TARIXON</b> 鈥� Tarix sari ishonchli qadam!\n\n"
         f"ID: <code>{user_id}</code>\n"
         "Tarix kurslarini boshlash uchun pastdagi tugmani bosing:",
         reply_markup=keyboard
