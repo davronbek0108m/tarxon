@@ -315,7 +315,7 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
       <div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div>
     </div>
     <button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button>
-    <button class="back-btn" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button>
+    <button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button>
   </div>
 </div>
 
@@ -919,7 +919,6 @@ function showQuestion() {
       opts.appendChild(btn);
     })(i);
   }
-  // Oxirgi savolda "Keyingi" tugmasini yashirish
   var nextBtn = document.getElementById('btn-next-q');
   if (nextBtn) {
     if (currentIndex >= total - 1) {
@@ -936,7 +935,6 @@ function nextQuestion() {
 }
 function prevQuestion() { if (currentIndex > 0) { currentIndex--; showQuestion(); } }
 
-// ===== TESTNI TUGATISH TASDIQLASH =====
 function askFinishTest() {
   var modal = document.getElementById('confirm-finish');
   if (modal) modal.classList.add('show');
