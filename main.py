@@ -436,6 +436,30 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
 }
 .price-value small{font-size:16px;font-weight:700}
 .price-desc{font-size:12px;color:var(--text-gray);}
+
+/* NUSXA OLINDI TOAST */
+.copy-toast{
+  position:fixed;
+  bottom:95px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:rgba(34,197,94,.95);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  opacity:0;
+  pointer-events:none;
+  transition:all .25s ease;
+  z-index:999;
+  white-space:nowrap;
+}
+.copy-toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
 </style>
 </head>
 <body>
@@ -633,6 +657,8 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   </div>
 </div>
 
+<div id="copy-toast" class="copy-toast">✅ Nusxa olindi!</div>
+
 <div class="bottom-nav">
   <div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
   <div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div>
@@ -653,7 +679,11 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
 
 <script>
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-document.addEventListener('copy', function(e) { e.preventDefault(); return false; });
+document.addEventListener('copy', function(e) {
+  if (e.target && e.target.tagName === 'TEXTAREA') return;
+  e.preventDefault();
+  return false;
+});
 document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
 document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
 document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
@@ -1457,16 +1487,57 @@ function shareApp() {
   } catch(e) {}
 }
 
+var copyToastTimer = null;
+function showCopyToast(text) {
+  var toast = document.getElementById('copy-toast');
+  if (!toast) return;
+  toast.textContent = text || '✅ Nusxa olindi!';
+  toast.classList.add('show');
+  if (copyToastTimer) clearTimeout(copyToastTimer);
+  copyToastTimer = setTimeout(function() {
+    toast.classList.remove('show');
+  }, 1800);
+}
+
+function fallbackCopy(text, callback) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (callback) callback(ok);
+  } catch(e) {
+    if (callback) callback(false);
+  }
+}
+
 function copyCardNumber() {
   var num = '4073420083937080';
+  function onCopied() {
+    showCopyToast('✅ Nusxa olindi!');
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+      }
+    } catch(e) {}
+  }
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(num);
+      navigator.clipboard.writeText(num).then(onCopied).catch(function() {
+        fallbackCopy(num, onCopied);
+      });
+    } else {
+      fallbackCopy(num, onCopied);
     }
-    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
-      window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-    }
-  } catch(e) {}
+  } catch(e) {
+    fallbackCopy(num, onCopied);
+  }
 }
 
 function openReceiptUpload() {
