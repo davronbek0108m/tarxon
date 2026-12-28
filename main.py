@@ -1,6 +1,7 @@
 import os
 import json
 import asyncio
+import time
 from urllib.parse import urlencode, quote
 import aiohttp
 from aiogram import Bot, Dispatcher, types
@@ -40,8 +41,14 @@ last_pages = {}
 LAST_BOOKS_FILE = "last_books.json"
 last_books = {}
 
+USER_STATUS_FILE = "user_status.json"
+user_status = {}
+
+# Obuna muddati (kunlarda)
+SUB_DAYS = 365
+
 def load_state():
-    global last_pages, last_books
+    global last_pages, last_books, user_status
     try:
         if os.path.exists(LAST_PAGES_FILE):
             with open(LAST_PAGES_FILE, "r", encoding="utf-8") as f:
@@ -54,6 +61,12 @@ def load_state():
                 last_books = json.load(f)
     except Exception:
         last_books = {}
+    try:
+        if os.path.exists(USER_STATUS_FILE):
+            with open(USER_STATUS_FILE, "r", encoding="utf-8") as f:
+                user_status = json.load(f)
+    except Exception:
+        user_status = {}
 
 def save_pages():
     try:
@@ -68,6 +81,40 @@ def save_books():
             json.dump(last_books, f, ensure_ascii=False)
     except Exception:
         pass
+
+def save_user_status():
+    try:
+        with open(USER_STATUS_FILE, "w", encoding="utf-8") as f:
+            json.dump(user_status, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+def get_user_status_data(user_id):
+    """Foydalanuvchi statusini qaytaradi. Muddat tugagan bo'lsa — FREE."""
+    key = str(user_id)
+    data = user_status.get(key, {})
+    if not isinstance(data, dict):
+        data = {}
+    status = data.get("status", "FREE")
+    expires = data.get("expires", 0)
+    if status == "GOLD":
+        now = int(time.time())
+        if expires and now >= expires:
+            user_status[key] = {"status": "FREE", "expires": 0}
+            save_user_status()
+            return {"status": "FREE", "expires": 0, "days_left": 0}
+        days_left = 0
+        if expires:
+            days_left = max(0, int((expires - now) / 86400))
+        return {"status": "GOLD", "expires": expires, "days_left": days_left}
+    return {"status": "FREE", "expires": 0, "days_left": 0}
+
+def set_user_gold(user_id):
+    """Foydalanuvchiga GOLD status beradi (365 kun)."""
+    key = str(user_id)
+    now = int(time.time())
+    user_status[key] = {"status": "GOLD", "expires": now + SUB_DAYS * 86400}
+    save_user_status()
 
 load_state()
 
@@ -101,7 +148,7 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px;margin-bottom:25px;scrollbar-width:none}.cat-pill{padding:10px 20px;border-radius:20px;background:var(--bg-card);color:var(--text-gray);white-space:nowrap;cursor:pointer}.cat-pill.active{background:var(--gold);color:#0B0F19;font-weight:700}
 .recommended-scroll{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px}.rec-card{min-width:200px;height:150px;border-radius:20px;background:var(--history-gradient);padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.badge-open{align-self:flex-end;color:var(--gold);font-size:11px}.icon-big{font-size:55px;text-align:center}.rec-title{font-size:13px;font-weight:600}
 .list-item{background:var(--bg-card);border-radius:18px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:15px}.list-icon{width:46px;height:46px;background:var(--bg-card-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.list-text h4{font-size:15px;margin-bottom:3px}.list-text p{font-size:12px;color:var(--text-gray)}
-.profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}.avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}.profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}.stat-box{background:var(--bg-card);border-radius:16px;padding:14px 10px;text-align:center}.stat-box .num{color:var(--gold);font-size:20px;font-weight:800}.stat-box .lbl{color:var(--text-gray);font-size:11px;margin-top:4px}
+.profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}.avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}.profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0E1320;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid #1B2338;z-index:100}.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-gray);font-size:10px;cursor:pointer;padding:6px 12px;border-radius:12px;flex:1}.nav-item.active{color:var(--gold);background:#1B2338}.nav-icon{font-size:20px}
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer}.f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
 .topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338;flex-direction:column;align-items:stretch}
@@ -206,11 +253,196 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   font-weight:700;
   cursor:pointer;
 }
+
+/* PROFIL — STATUS */
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:800;
+  margin:6px auto 0;
+}
+.status-pill.gold{
+  background:rgba(229,184,75,.18);
+  color:var(--gold);
+  border:1px solid rgba(229,184,75,.45);
+}
+.status-pill.free{
+  background:rgba(138,148,166,.15);
+  color:var(--text-gray);
+  border:1px solid rgba(138,148,166,.35);
+}
+
+/* OBUNA QOLGAN KUNLAR */
+.sub-info{
+  margin-top:10px;
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+  border-radius:999px;
+}
+.sub-info.green{background:rgba(34,197,94,.15);color:#22C55E;border:1px solid rgba(34,197,94,.35);}
+.sub-info.gold{background:rgba(229,184,75,.15);color:#E5B84B;border:1px solid rgba(229,184,75,.35);}
+.sub-info.red{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);}
+
+/* BOSH SAHIFA OGOHLANTIRISH BANNERI */
+.expire-banner{
+  display:none;
+  background:rgba(239,68,68,.15);
+  border:1px solid rgba(239,68,68,.45);
+  color:#EF4444;
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:16px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+  align-items:center;
+  gap:10px;
+}
+.expire-banner.show{display:flex;}
+.expire-banner .ic{font-size:20px;}
+
+/* STATUS HARID QILISH SAHIFASI */
+.buy-card{
+  background:linear-gradient(180deg,#1A2332 0%,#131A2A 100%);
+  border:1px solid #1F2A3D;
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.buy-title{font-size:15px;color:var(--text-gray);font-weight:600;margin-bottom:14px}
+.bank-card{
+  background:linear-gradient(135deg,#0E2A47 0%,#0A1F36 100%);
+  border-radius:18px;
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+}
+.bank-card::after{
+  content:'';
+  position:absolute;right:-40px;top:-40px;
+  width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.bank-chip{
+  width:42px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,#F5D061,#C99B2E);
+  margin-bottom:18px;
+  position:relative;
+}
+.bank-chip::after{
+  content:'';position:absolute;left:6px;right:6px;top:50%;
+  height:2px;background:rgba(0,0,0,.15);transform:translateY(-50%);
+}
+.bank-number{
+  font-size:21px;font-weight:800;letter-spacing:1.5px;
+  color:#fff;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.bank-owner{font-size:14px;color:rgba(255,255,255,.75);font-weight:600}
+.copy-btn{
+  background:rgba(255,255,255,.12);
+  border:none;color:#fff;
+  width:30px;height:30px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;
+}
+.receipt-card{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  color:#1F2937;
+  margin-bottom:18px;
+}
+.receipt-row{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.receipt-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:#E8F0FE;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#1A73E8;flex-shrink:0;
+}
+.receipt-text{font-size:14px;line-height:1.45;color:#374151}
+.receipt-text a{color:#1A73E8;font-weight:700;text-decoration:underline}
+.btn-receipt{
+  width:100%;
+  background:#1FA463;
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;
+}
+.profile-menu-card{
+  background:#131A2A;
+  border:1px solid #1F2A3D;
+  border-radius:18px;
+  padding:16px;
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+.profile-menu-icon{
+  width:50px;height:50px;border-radius:14px;
+  background:#1B2338;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.profile-menu-text h4{font-size:16px;font-weight:700;margin-bottom:3px}
+.profile-menu-text p{font-size:12px;color:var(--text-gray)}
+
+/* GOLD NARX KARTASI */
+.price-card{
+  background:linear-gradient(135deg,#2A2208 0%,#1A1405 100%);
+  border:1px solid rgba(229,184,75,.45);
+  border-radius:22px;
+  padding:22px 20px;
+  margin-bottom:18px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.price-card::after{
+  content:'';
+  position:absolute;right:-50px;top:-50px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(229,184,75,.08);
+}
+.price-label{
+  font-size:13px;color:var(--gold);
+  font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.price-value{
+  font-size:38px;font-weight:900;
+  color:var(--gold);
+  letter-spacing:-1px;
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.price-value small{font-size:16px;font-weight:700}
+.price-desc{font-size:12px;color:var(--text-gray);}
 </style>
 </head>
 <body>
 <div id="page-home" class="page active">
  <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
+
+ <!-- OBUNA OGOHLANTIRISH -->
+ <div id="expire-banner" class="expire-banner">
+   <span class="ic">⚠️</span>
+   <span id="expire-banner-text">Obunangiz tugashiga 3 kun qoldi!</span>
+ </div>
+
  <div class="section-title"><h2>Faol kurs</h2></div>
  <div class="active-course-card">
    <div class="history-visual">
@@ -330,7 +562,75 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   <div id="review-list"></div>
 </div>
 
-<div id="page-profile" class="page"><div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p></div><div class="stats-grid"><div class="stat-box"><div class="num">4</div><div class="lbl">O'rganilgan mavzu</div></div><div class="stat-box"><div class="num">230</div><div class="lbl">Jami ball</div></div><div class="stat-box"><div class="num">3</div><div class="lbl">Topshirilgan test</div></div></div><div class="list-item"><div class="list-icon">⚙️</div><div class="list-text"><h4>Akkaunt ma'lumotlari</h4><p>Ism, telefon, tilni o'zgartirish</p></div></div><div class="list-item"><div class="list-icon">💬</div><div class="list-text"><h4>Yordam</h4><p>Savollaringizga javob oling</p></div></div></div>
+<!-- PROFIL SAHIFASI -->
+<div id="page-profile" class="page">
+  <div class="profile-hero">
+    <div class="avatar-big">🏛️</div>
+    <h3 id="profile-name">Foydalanuvchi</h3>
+    <p>ID: <span id="profile-id">0</span></p>
+    <div id="profile-status-pill" class="status-pill free">🔓 FREE</div>
+    <div id="profile-sub-info" class="sub-info green" style="display:none">📅 Obuna: 365 kun</div>
+  </div>
+
+  <div class="profile-menu-card" onclick="showPage('buy', document.querySelectorAll('.nav-item')[3])">
+    <div class="profile-menu-icon">💎</div>
+    <div class="profile-menu-text">
+      <h4>Status harid qilish</h4>
+      <p>GOLD statusga ega bo‘ling</p>
+    </div>
+  </div>
+
+  <div class="profile-menu-card" onclick="openSupport()">
+    <div class="profile-menu-icon">💬</div>
+    <div class="profile-menu-text">
+      <h4>Qo‘llab quvvatlash</h4>
+      <p>Savollaringizga javob oling</p>
+    </div>
+  </div>
+
+  <div class="profile-menu-card" onclick="shareApp()">
+    <div class="profile-menu-icon">🔗</div>
+    <div class="profile-menu-text">
+      <h4>Ilovani ulashish</h4>
+      <p>Botni do‘stlaringizga yuboring</p>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS HARID QILISH SAHIFASI -->
+<div id="page-buy" class="page">
+  <button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile', document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+  <div class="section-title"><h2>Status harid qilish</h2></div>
+
+  <!-- GOLD STATUS NARXI -->
+  <div class="price-card">
+    <div class="price-label">👑 GOLD status</div>
+    <div class="price-value">100 000 <small>so‘m</small></div>
+    <div class="price-desc">365 kunlik to‘liq foydalanish huquqi</div>
+  </div>
+
+  <div class="buy-card">
+    <div class="buy-title">Karta orqali to‘lov qilish:</div>
+    <div class="bank-card">
+      <div class="bank-chip"></div>
+      <div class="bank-number">
+        <span id="bank-card-number">5614 6838 5540 4448</span>
+        <button class="copy-btn" onclick="copyCardNumber()">⧉</button>
+      </div>
+      <div class="bank-owner">(Davronbek Madraximov)</div>
+    </div>
+  </div>
+
+  <div class="receipt-card">
+    <div class="receipt-row">
+      <div class="receipt-icon">✈️</div>
+      <div class="receipt-text">
+        Chekni ilova orqali yuklang yoki <a href="https://t.me/TARIXON_BEK" target="_blank">@TARIXON_BEK</a> ga yuboring.
+      </div>
+    </div>
+    <button class="btn-receipt" onclick="openReceiptUpload()">🧾 Chek yuklash</button>
+  </div>
+</div>
 
 <div class="bottom-nav">
   <div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div>
@@ -415,6 +715,7 @@ function showPage(pg, el) {
   }
 
   if (pg === 'home') updateHomePage();
+  if (pg === 'profile') updateProfileStatus();
 }
 try {
   if (window.Telegram && window.Telegram.WebApp) {
@@ -1060,6 +1361,101 @@ function showReview() {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
 }
 
+// ===== STATUS VA OBUNA BILAN ISHLASH =====
+var currentUserStatus = { status: 'FREE', expires: 0, days_left: 0 };
+
+function updateProfileStatus() {
+  var pill = document.getElementById('profile-status-pill');
+  var subInfo = document.getElementById('profile-sub-info');
+  var st = currentUserStatus.status;
+  var days = currentUserStatus.days_left;
+  if (pill) {
+    if (st === 'GOLD') {
+      pill.className = 'status-pill gold';
+      pill.textContent = '👑 GOLD';
+    } else {
+      pill.className = 'status-pill free';
+      pill.textContent = '🔓 FREE';
+    }
+  }
+  if (subInfo) {
+    if (st === 'GOLD' && days > 0) {
+      subInfo.style.display = 'inline-flex';
+      if (days >= 30) {
+        subInfo.className = 'sub-info green';
+        subInfo.textContent = '📅 Obuna: ' + days + ' kun qoldi';
+      } else if (days > 3) {
+        subInfo.className = 'sub-info gold';
+        subInfo.textContent = '📅 Obuna: ' + days + ' kun qoldi';
+      } else {
+        subInfo.className = 'sub-info red';
+        subInfo.textContent = '⚠️ Obuna: ' + days + ' kun qoldi!';
+      }
+    } else {
+      subInfo.style.display = 'none';
+    }
+  }
+}
+
+function updateExpireBanner() {
+  var banner = document.getElementById('expire-banner');
+  var text = document.getElementById('expire-banner-text');
+  if (!banner) return;
+  var st = currentUserStatus.status;
+  var days = currentUserStatus.days_left;
+  if (st === 'GOLD' && days > 0 && days <= 3) {
+    banner.classList.add('show');
+    if (text) text.textContent = 'Obunangiz tugashiga ' + days + ' kun qoldi! Statusni yangilang.';
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+function openSupport() {
+  try {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');
+    } else {
+      window.open('https://t.me/TARIXON_BEK', '_blank');
+    }
+  } catch(e) {}
+}
+
+function shareApp() {
+  var url = 'https://t.me/' + (window.TELEGRAM_BOT_USERNAME || 'tarxon_bot');
+  var text = 'TARIXON — Tarix sari ishonchli qadam! Buyuk o‘tmish, yorqin kelajak!';
+  var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+  try {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, '_blank');
+    }
+  } catch(e) {}
+}
+
+function copyCardNumber() {
+  var num = '5614 6838 5540 4448';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num);
+    }
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+      window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+    }
+  } catch(e) {}
+}
+
+function openReceiptUpload() {
+  try {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');
+    } else {
+      window.open('https://t.me/TARIXON_BEK', '_blank');
+    }
+  } catch(e) {}
+}
+
 function updateHomePage() {
   var lastPdfName = null;
   try { lastPdfName = localStorage.getItem('tarxon_lastpdf_name_' + ui); } catch(e) {}
@@ -1140,6 +1536,7 @@ function updateHomePage() {
   if (!selected.length) {
     recBox.innerHTML = '<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
   }
+  updateExpireBanner();
 }
 
 function continueLastPdf() {
@@ -1157,6 +1554,23 @@ renderFolders('tests-grid', testsData, true);
 loadPdfMode();
 updateHomePage();
 renderTestFolderStats();
+updateProfileStatus();
+
+// Serverdan status va obuna ma'lumotlarini olish
+fetch('/get-user-status?user_id=' + encodeURIComponent(ui))
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data) {
+      currentUserStatus = {
+        status: data.status || 'FREE',
+        expires: data.expires || 0,
+        days_left: data.days_left || 0
+      };
+      updateProfileStatus();
+      updateExpireBanner();
+    }
+  })
+  .catch(function() {});
 
 restoreTestBookFromServer(function(bookName) {
   if (bookName && testBooks[bookName]) {
@@ -1244,6 +1658,14 @@ async def handle_get_book(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"book": ""}, status=400)
 
+async def handle_get_user_status(request: web.Request) -> web.Response:
+    try:
+        user_id = request.query.get("user_id", "0")
+        data = get_user_status_data(user_id)
+        return web.json_response(data)
+    except Exception as e:
+        return web.json_response({"status": "FREE", "expires": 0, "days_left": 0}, status=400)
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
@@ -1253,6 +1675,7 @@ async def start_web_server():
     app.router.add_get("/get-page", handle_get_page)
     app.router.add_post("/save-book", handle_save_book)
     app.router.add_get("/get-book", handle_get_book)
+    app.router.add_get("/get-user-status", handle_get_user_status)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
