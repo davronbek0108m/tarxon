@@ -44,8 +44,10 @@ last_books = {}
 USER_STATUS_FILE = "user_status.json"
 user_status = {}
 
-# Obuna muddati (kunlarda)
 SUB_DAYS = 365
+
+# FREE foydalanuvchilar uchun bepul bo'lgan kitob
+FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
 
 def load_state():
     global last_pages, last_books, user_status
@@ -90,7 +92,6 @@ def save_user_status():
         pass
 
 def get_user_status_data(user_id):
-    """Foydalanuvchi statusini qaytaradi. Muddat tugagan bo'lsa — FREE."""
     key = str(user_id)
     data = user_status.get(key, {})
     if not isinstance(data, dict):
@@ -110,7 +111,6 @@ def get_user_status_data(user_id):
     return {"status": "FREE", "expires": 0, "days_left": 0}
 
 def set_user_gold(user_id):
-    """Foydalanuvchiga GOLD status beradi (365 kun)."""
     key = str(user_id)
     now = int(time.time())
     user_status[key] = {"status": "GOLD", "expires": now + SUB_DAYS * 86400}
@@ -150,7 +150,10 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .list-item{background:var(--bg-card);border-radius:18px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:15px}.list-icon{width:46px;height:46px;background:var(--bg-card-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.list-text h4{font-size:15px;margin-bottom:3px}.list-text p{font-size:12px;color:var(--text-gray)}
 .profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}.avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}.profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0E1320;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid #1B2338;z-index:100}.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-gray);font-size:10px;cursor:pointer;padding:6px 12px;border-radius:12px;flex:1}.nav-item.active{color:var(--gold);background:#1B2338}.nav-icon{font-size:20px}
-.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer}.f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
+.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}.f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
+.folder-card.locked{background:#1A1A1A;border:1px solid #2A2A2A;color:#666;opacity:.75}
+.folder-card.locked .f-name{color:#888}
+.folder-card.locked .lock-ic{position:absolute;right:8px;top:8px;font-size:14px}
 .topic-item{background:var(--bg-card);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #1B2338;flex-direction:column;align-items:stretch}
 .topic-top{display:flex;align-items:center;gap:12px}
 .topic-icon{font-size:20px}.topic-name{font-size:14px;font-weight:600}.topic-count{font-size:11px;color:var(--text-gray);margin-top:2px}
@@ -437,7 +440,6 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
 <div id="page-home" class="page active">
  <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
 
- <!-- OBUNA OGOHLANTIRISH -->
  <div id="expire-banner" class="expire-banner">
    <span class="ic">⚠️</span>
    <span id="expire-banner-text">Obunangiz tugashiga 3 kun qoldi!</span>
@@ -562,7 +564,6 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   <div id="review-list"></div>
 </div>
 
-<!-- PROFIL SAHIFASI -->
 <div id="page-profile" class="page">
   <div class="profile-hero">
     <div class="avatar-big">🏛️</div>
@@ -597,12 +598,10 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   </div>
 </div>
 
-<!-- STATUS HARID QILISH SAHIFASI -->
 <div id="page-buy" class="page">
   <button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile', document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
   <div class="section-title"><h2>Status harid qilish</h2></div>
 
-  <!-- GOLD STATUS NARXI -->
   <div class="price-card">
     <div class="price-label">👑 GOLD status</div>
     <div class="price-value">100 000 <small>so‘m</small></div>
@@ -662,6 +661,9 @@ document.addEventListener('dblclick', function(e) { e.preventDefault(); });
 var pdfIsOpen = false;
 var testIsOpen = false;
 var activeTestBook = null;
+
+var FREE_BOOK = "6-Qadimgi dunyo tarixi 2022";
+var isGold = false;
 
 function showPage(pg, el) {
   var pages = document.querySelectorAll('.page');
@@ -760,7 +762,18 @@ function renderFolders(id, data, isTest) {
       name.textContent = item.name;
       div.appendChild(icon);
       div.appendChild(name);
+      if (isTest && !isGold && item.name !== FREE_BOOK) {
+        div.classList.add('locked');
+        var lock = document.createElement('span');
+        lock.className = 'lock-ic';
+        lock.textContent = '🔒';
+        div.appendChild(lock);
+      }
       div.onclick = function() {
+        if (!isGold && item.name !== FREE_BOOK) {
+          showLockAlert();
+          return;
+        }
         if (isTest) {
           openBook(item.name);
         } else {
@@ -776,6 +789,10 @@ function renderFolders(id, data, isTest) {
       grid.appendChild(div);
     })(data[i]);
   }
+}
+
+function showLockAlert() {
+  alert('🔒 Bu bo‘lim GOLD status uchun. Statusni "Profil" → "Status harid qilish" orqali oling.');
 }
 
 function renderTestFolderStats() {
@@ -1085,6 +1102,7 @@ function restoreTestBookFromServer(callback) {
 }
 
 function openBook(bookName) {
+  if (!isGold && bookName !== FREE_BOOK) { showLockAlert(); return; }
   currentBook = bookName;
   activeTestBook = bookName;
   testIsOpen = true;
@@ -1361,7 +1379,6 @@ function showReview() {
   if (!box.innerHTML) box.innerHTML = '<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
 }
 
-// ===== STATUS VA OBUNA BILAN ISHLASH =====
 var currentUserStatus = { status: 'FREE', expires: 0, days_left: 0 };
 
 function updateProfileStatus() {
@@ -1369,6 +1386,7 @@ function updateProfileStatus() {
   var subInfo = document.getElementById('profile-sub-info');
   var st = currentUserStatus.status;
   var days = currentUserStatus.days_left;
+  isGold = (st === 'GOLD');
   if (pill) {
     if (st === 'GOLD') {
       pill.className = 'status-pill gold';
@@ -1395,6 +1413,10 @@ function updateProfileStatus() {
       subInfo.style.display = 'none';
     }
   }
+  // Qulflarni yangilash
+  renderFolders('guides-grid', guidesData, false);
+  renderFolders('tests-grid', testsData, true);
+  renderTestFolderStats();
 }
 
 function updateExpireBanner() {
@@ -1556,7 +1578,6 @@ updateHomePage();
 renderTestFolderStats();
 updateProfileStatus();
 
-// Serverdan status va obuna ma'lumotlarini olish
 fetch('/get-user-status?user_id=' + encodeURIComponent(ui))
   .then(function(r) { return r.json(); })
   .then(function(data) {
