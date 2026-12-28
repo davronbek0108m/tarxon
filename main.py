@@ -342,9 +342,10 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   height:2px;background:rgba(0,0,0,.15);transform:translateY(-50%);
 }
 .bank-number{
-  font-size:21px;font-weight:800;letter-spacing:1.5px;
+  font-size:18px;font-weight:800;letter-spacing:1px;
   color:#fff;margin-bottom:10px;
   display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
 }
 .bank-owner{font-size:14px;color:rgba(255,255,255,.75);font-weight:600}
 .copy-btn{
@@ -353,6 +354,7 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
   width:30px;height:30px;border-radius:8px;
   display:inline-flex;align-items:center;justify-content:center;
   font-size:14px;cursor:pointer;
+  flex-shrink:0;
 }
 .receipt-card{
   background:#fff;
@@ -569,7 +571,7 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
     <div class="avatar-big">🏛️</div>
     <h3 id="profile-name">Foydalanuvchi</h3>
     <p>ID: <span id="profile-id">0</span></p>
-    <div id="profile-status-pill" class="status-pill free">🔓 FREE</div>
+    <div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div>
     <div id="profile-sub-info" class="sub-info green" style="display:none">📅 Obuna: 365 kun</div>
   </div>
 
@@ -613,10 +615,10 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
     <div class="bank-card">
       <div class="bank-chip"></div>
       <div class="bank-number">
-        <span id="bank-card-number">5614 6838 5540 4448</span>
+        <span id="bank-card-number">4073420083937080</span>
         <button class="copy-btn" onclick="copyCardNumber()">⧉</button>
       </div>
-      <div class="bank-owner">(Davronbek Madraximov)</div>
+      <div class="bank-owner">DAVRONBEK MADRAXIMOV</div>
     </div>
   </div>
 
@@ -624,7 +626,7 @@ body.pdf-night #pdf-topbar{background:#0B0F19;}
     <div class="receipt-row">
       <div class="receipt-icon">✈️</div>
       <div class="receipt-text">
-        Chekni ilova orqali yuklang yoki <a href="https://t.me/TARIXON_BEK" target="_blank">@TARIXON_BEK</a> ga yuboring.
+        Chekni <a href="https://t.me/TARIXON_BEK" target="_blank">@TARIXON_BEK</a> ga yuboring.
       </div>
     </div>
     <button class="btn-receipt" onclick="openReceiptUpload()">🧾 Chek yuklash</button>
@@ -762,7 +764,7 @@ function renderFolders(id, data, isTest) {
       name.textContent = item.name;
       div.appendChild(icon);
       div.appendChild(name);
-      if (isTest && !isGold && item.name !== FREE_BOOK) {
+      if (!isGold && item.name !== FREE_BOOK) {
         div.classList.add('locked');
         var lock = document.createElement('span');
         lock.className = 'lock-ic';
@@ -1390,10 +1392,10 @@ function updateProfileStatus() {
   if (pill) {
     if (st === 'GOLD') {
       pill.className = 'status-pill gold';
-      pill.textContent = '👑 GOLD';
+      pill.textContent = 'STATUS: 👑 GOLD';
     } else {
       pill.className = 'status-pill free';
-      pill.textContent = '🔓 FREE';
+      pill.textContent = 'STATUS: 🔓 FREE';
     }
   }
   if (subInfo) {
@@ -1413,7 +1415,6 @@ function updateProfileStatus() {
       subInfo.style.display = 'none';
     }
   }
-  // Qulflarni yangilash
   renderFolders('guides-grid', guidesData, false);
   renderFolders('tests-grid', testsData, true);
   renderTestFolderStats();
@@ -1444,7 +1445,7 @@ function openSupport() {
 }
 
 function shareApp() {
-  var url = 'https://t.me/' + (window.TELEGRAM_BOT_USERNAME || 'tarxon_bot');
+  var url = 'https://t.me/tarixonbot';
   var text = 'TARIXON — Tarix sari ishonchli qadam! Buyuk o‘tmish, yorqin kelajak!';
   var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
   try {
@@ -1457,7 +1458,7 @@ function shareApp() {
 }
 
 function copyCardNumber() {
-  var num = '5614 6838 5540 4448';
+  var num = '4073420083937080';
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(num);
