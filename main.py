@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import asyncio
 import time
@@ -15,6 +16,8 @@ from tests import TEST_BOOKS
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "1070302014"))
+
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN Environment Variable belgilanmagan.")
 
@@ -80,6 +83,10 @@ def get_user_status_data(user_id):
 
 def set_user_gold(user_id):
     user_status[str(user_id)] = {"status": "GOLD", "expires": int(time.time()) + SUB_DAYS * 86400}
+    save_json(USER_STATUS_FILE, user_status)
+
+def set_user_free(user_id):
+    user_status[str(user_id)] = {"status": "FREE", "expires": 0}
     save_json(USER_STATUS_FILE, user_status)
 
 load_state()
@@ -314,7 +321,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 </div>
 </div>
 <div class="receipt-card">
-<div class="receipt-row"><div class="receipt-icon">✈️</div><div class="receipt-text">Chekni <a href="https://t.me/TARIXON_BEK" target="_blank">@TARIXON_BEK</a> ga yuboring.</div></div>
+<div class="receipt-row"><div class="receipt-icon">✈️</div><div class="receipt-text">Chekni <a href="https://t.me/TARIXON_BEK" target="_blank" onclick="event.preventDefault();openReceiptUpload();">@TARIXON_BEK</a> ga yuboring.</div></div>
 <button class="btn-receipt" onclick="openReceiptUpload()">🧾 Chek yuklash</button>
 </div>
 </div>
@@ -749,7 +756,7 @@ function showReview(){
       card.appendChild(row);
     });
     var ex=document.createElement('div');ex.className='review-explain';
-    ex.innerHTML='<b>Izoh: </b>'+ (q.explain||'Izoh mavjud emas.');
+    ex.innerHTML='<b>Izoh: </b>'+(q.explain||'Izoh mavjud emas.');
     card.appendChild(ex);box.appendChild(card);
   });
   if(!box.innerHTML)box.innerHTML='<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
@@ -785,6 +792,19 @@ function updateExpireBanner(){
   if(st==='GOLD'&&days>0&&days<=3){banner.classList.add('show');if(text)text.textContent='Obunangiz tugashiga '+days+' kun qoldi! Statusni yangilang.';}
   else banner.classList.remove('show');
 }
+
+function refreshUserStatus(){
+  fetch('/get-user-status?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json()).then(data=>{
+      if(data){
+        currentUserStatus={status:data.status||'FREE',expires:data.expires||0,days_left:data.days_left||0};
+        updateProfileStatus();updateExpireBanner();
+      }
+    }).catch(()=>{});
+}
+
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshUserStatus();});
+window.addEventListener('focus',refreshUserStatus);
 
 function openSupport(){
   try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}
@@ -827,7 +847,15 @@ function copyCardNumber(){
 }
 
 function openReceiptUpload(){
-  try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}
+  var text = encodeURIComponent(
+    "Salom! 👑 GOLD status (100 000 so'm) uchun chek yubormoqchiman.\nID: " + ui + "\nIsm: " + un
+  );
+  var url = "https://t.me/TARIXON_BEK?text=" + text;
+  try{
+    if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)
+      window.Telegram.WebApp.openTelegramLink(url);
+    else window.open(url,'_blank');
+  }catch(e){}
 }
 
 function updateHomePage(){
@@ -881,15 +909,7 @@ function continueLastPdf(){
 
 renderFolders('guides-grid',guidesData,false);
 renderFolders('tests-grid',testsData,true);
-loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();
-
-fetch('/get-user-status?user_id='+encodeURIComponent(ui))
-  .then(r=>r.json()).then(data=>{
-    if(data){
-      currentUserStatus={status:data.status||'FREE',expires:data.expires||0,days_left:data.days_left||0};
-      updateProfileStatus();updateExpireBanner();
-    }
-  }).catch(()=>{});
+loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();refreshUserStatus();
 
 restoreTestBookFromServer(bookName=>{
   if(bookName&&testBooks[bookName]){activeTestBook=bookName;testIsOpen=true;}
@@ -972,6 +992,39 @@ async def start_web_server():
 bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
+def extract_user_id(text):
+    if not text:
+        return None
+    m = re.search(r'\b(\d{6,12})\b', text)
+    return m.group(1) if m else None
+
+def admin_confirm_kb(target_id):
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✅ GOLD berish (365 kun)", callback_data=f"gold_{target_id}")],
+        [InlineKeyboardButton(text="🔓 FREE qilish", callback_data=f"free_{target_id}")],
+        [InlineKeyboardButton(text="❌ Bekor qilish", callback_data="cancel_admin")]
+    ])
+
+async def notify_user_status(target_id, is_gold):
+    try:
+        if is_gold:
+            text = (
+                "🎉 <b>Tabriklaymiz!</b>\n\n"
+                "Sizning <b>TARIXON</b> botidagi statusingiz <b>👑 GOLD</b> ga o'tkazildi!\n"
+                "📅 Muddat: <b>365 kun</b>\n\n"
+                "Endi barcha qo'llanmalar va testlar to'liq ochiq!"
+            )
+        else:
+            text = "ℹ️ Sizning <b>TARIXON</b> botidagi statusingiz <b>🔓 FREE</b> ga o'zgartirildi."
+        query = urlencode({"id": target_id})
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=WebAppInfo(url=f"{WEBAPP_URL}?{query}"))]
+        ])
+        await bot.send_message(chat_id=int(target_id), text=text, reply_markup=kb)
+        return True
+    except Exception:
+        return False
+
 @dp.message(Command("start"))
 async def start_handler(message: types.Message):
     user_id = message.from_user.id
@@ -983,6 +1036,82 @@ async def start_handler(message: types.Message):
         f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
         reply_markup=keyboard
     )
+
+@dp.message(Command("gold"))
+async def gold_cmd(message: types.Message):
+    if message.from_user.id != ADMIN_ID:
+        return
+    text = message.text or ""
+    if len(text.split()) < 2 and message.reply_to_message:
+        text += " " + (message.reply_to_message.text or message.reply_to_message.caption or "")
+    target_id = extract_user_id(text)
+    if not target_id:
+        await message.answer("❌ Foydalanish: <code>/gold 1070302014</code> yoki ID bor xabarga javoban yozing.")
+        return
+    await message.answer(
+        f"👤 Foydalanuvchi ID: <code>{target_id}</code>\nStatusni 👑 GOLD ga o'tkazamizmi?",
+        reply_markup=admin_confirm_kb(target_id)
+    )
+
+@dp.message(Command("free"))
+async def free_cmd(message: types.Message):
+    if message.from_user.id != ADMIN_ID:
+        return
+    target_id = extract_user_id(message.text or "")
+    if not target_id:
+        await message.answer("❌ Foydalanish: <code>/free 1070302014</code>")
+        return
+    set_user_free(target_id)
+    await notify_user_status(target_id, False)
+    await message.answer(f"🔓 <code>{target_id}</code> FREE statusga o'tkazildi.")
+
+@dp.message(Command("status"))
+async def status_cmd(message: types.Message):
+    if message.from_user.id != ADMIN_ID:
+        return
+    target_id = extract_user_id(message.text or "")
+    if not target_id:
+        await message.answer("❌ Foydalanish: <code>/status 1070302014</code>")
+        return
+    st = get_user_status_data(target_id)
+    await message.answer(
+        f"👤 ID: <code>{target_id}</code>\n"
+        f"Status: <b>{st['status']}</b>\n"
+        f"Qolgan kun: <b>{st['days_left']}</b>"
+    )
+
+@dp.callback_query()
+async def admin_callback(query: types.CallbackQuery):
+    if query.from_user.id != ADMIN_ID:
+        await query.answer("Ruxsat yo'q", show_alert=True)
+        return
+    data = query.data or ""
+    if data.startswith("gold_"):
+        tid = data.split("_", 1)[1]
+        set_user_gold(tid)
+        await notify_user_status(tid, True)
+        await query.message.edit_text(f"✅ <code>{tid}</code> foydalanuvchiga 👑 GOLD status berildi (365 kun).")
+    elif data.startswith("free_"):
+        tid = data.split("_", 1)[1]
+        set_user_free(tid)
+        await notify_user_status(tid, False)
+        await query.message.edit_text(f"🔓 <code>{tid}</code> foydalanuvchi FREE statusga o'tkazildi.")
+    elif data == "cancel_admin":
+        await query.message.edit_text("❌ Bekor qilindi.")
+    await query.answer()
+
+@dp.message()
+async def admin_forward_detect(message: types.Message):
+    if message.from_user.id != ADMIN_ID:
+        return
+    txt = (message.text or "") + " " + (message.caption or "")
+    if "ID:" in txt or "ID :" in txt:
+        target_id = extract_user_id(txt)
+        if target_id:
+            await message.answer(
+                f"💳 Chek / Foydalanuvchi aniqlandi:\nID: <code>{target_id}</code>\n\nStatusni o'zgartirish uchun tugmani bosing:",
+                reply_markup=admin_confirm_kb(target_id)
+            )
 
 async def main():
     runner = await start_web_server()
