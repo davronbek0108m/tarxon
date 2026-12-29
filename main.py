@@ -244,9 +244,10 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
 .f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
 .f-icon:empty{display:none}
-#tests-grid{grid-template-columns:1fr;gap:12px}
-#tests-grid .folder-card{padding:16px 14px;gap:10px}
-#tests-grid .f-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:14px}
+#tests-grid{grid-template-columns:1fr 1fr;gap:10px}
+#tests-grid .folder-card{padding:12px 10px;gap:8px;align-items:center}
+#tests-grid .f-name{white-space:normal;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;}
+#tests-grid .folder-card.locked .lock-ic{right:6px;top:6px;font-size:12px}
 .folder-card.locked{background:#1A1A1A;border:1px solid #2A2A2A;color:#666;opacity:.75}
 .folder-card.locked .f-name{color:#888}
 .folder-card.locked .lock-ic{position:absolute;right:8px;top:8px;font-size:14px}
@@ -300,8 +301,8 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .average-label{font-size:13px;color:var(--text-gray);font-weight:600}.average-value{font-size:20px;font-weight:800;color:var(--gold)}
 .average-bar{height:8px;background:#1B2338;border-radius:999px;overflow:hidden}
 .average-bar-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease}
-.f-ring{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.f-ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff}
+.f-ring{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.f-ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:800;color:#fff}
 .topic-progress{margin-top:10px;display:flex;flex-direction:column;gap:5px}
 .topic-progress-top{display:flex;justify-content:space-between;align-items:center}
 .topic-progress-pct{font-size:11px;font-weight:800;color:var(--gold)}
@@ -489,11 +490,11 @@ function renderTestFolderStats(){
     var nameEl=card.querySelector('.f-name');if(!nameEl)return;
     var bookName=nameEl.textContent;
     var pct=getLastBookPct(bookName);
-    var circ=2*Math.PI*20;
+    var circ=2*Math.PI*16;
     var color=pct>=70?'#22C55E':pct>=40?'#E5B84B':'#EF4444';
     var existing=card.querySelector('.f-ring');if(existing)existing.remove();
     var ring=document.createElement('div');ring.className='f-ring';
-    ring.innerHTML='<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="none" stroke="#1B2338" stroke-width="6"/><circle cx="28" cy="28" r="20" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'" transform="rotate(-90 28 28)"/></svg><div class="f-ring-txt">'+pct+'%</div>';
+    ring.innerHTML='<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="#1B2338" stroke-width="5"/><circle cx="22" cy="22" r="16" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'" transform="rotate(-90 22 22)"/></svg><div class="f-ring-txt">'+pct+'%</div>';
     card.insertBefore(ring,card.firstChild);
   });
 }
@@ -1049,7 +1050,6 @@ async def background_status_task():
                     if days_left <= 0: continue
                     days_ceil = math.ceil(days_left)
                     if days_ceil <= 3:
-                        # per-user tag to avoid duplicates
                         u = users.get(str(uid), {})
                         if not isinstance(u, dict): u = {}
                         if u.get("last_expire_warn") == today_str:
@@ -1097,7 +1097,6 @@ async def background_status_task():
                         sent += 1
                         await asyncio.sleep(0.05)
                     except Exception as e:
-                        # bot blocked by user — skip
                         u[tag_field] = today_str
                         users[str(uid)] = u
                 if sent > 0:
