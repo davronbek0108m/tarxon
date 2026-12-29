@@ -4,11 +4,13 @@ import json
 import asyncio
 import time
 import threading
+import math
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, quote
 import aiohttp
 import firebase_admin
 from firebase_admin import credentials, db
-from aiogram import Bot, Dispatcher, types
+from aiogram import Bot, Dispatcher, types, F
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
 from aiogram.enums import ParseMode
@@ -22,6 +24,7 @@ WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "1070302014"))
 FIREBASE_URL = os.environ.get("FIREBASE_URL", "").rstrip("/")
 FIREBASE_CONFIG = os.environ.get("FIREBASE_CONFIG", "").strip()
+CHANNEL_USERNAME = "@tarixonuz"
 
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN belgilanmagan.")
@@ -56,6 +59,7 @@ attempts = {}
 
 SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
+UZB_TZ = timezone(timedelta(hours=5))
 
 if FIREBASE_CONFIG and FIREBASE_URL:
     try:
@@ -238,6 +242,10 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
 .f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
+.f-icon:empty{display:none}
+#tests-grid{grid-template-columns:1fr;gap:12px}
+#tests-grid .folder-card{padding:16px 14px;gap:10px}
+#tests-grid .f-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:14px}
 .folder-card.locked{background:#1A1A1A;border:1px solid #2A2A2A;color:#666;opacity:.75}
 .folder-card.locked .f-name{color:#888}
 .folder-card.locked .lock-ic{position:absolute;right:8px;top:8px;font-size:14px}
@@ -291,8 +299,8 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .average-label{font-size:13px;color:var(--text-gray);font-weight:600}.average-value{font-size:20px;font-weight:800;color:var(--gold)}
 .average-bar{height:8px;background:#1B2338;border-radius:999px;overflow:hidden}
 .average-bar-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease}
-.f-ring{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.f-ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:800;color:#fff}
+.f-ring{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.f-ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff}
 .topic-progress{margin-top:10px;display:flex;flex-direction:column;gap:5px}
 .topic-progress-top{display:flex;justify-content:space-between;align-items:center}
 .topic-progress-pct{font-size:11px;font-weight:800;color:var(--gold)}
@@ -348,6 +356,10 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .price-value small{font-size:16px;font-weight:700}.price-desc{font-size:12px;color:var(--text-gray)}
 .copy-toast{position:fixed;top:25px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(34,197,94,.95);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .25s ease;z-index:9999;white-space:nowrap}
 .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tip-item{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
+.tip-icon{font-size:26px;flex-shrink:0;line-height:1}
+.tip-text h4{font-size:15px;font-weight:700;margin-bottom:5px;color:#fff}
+.tip-text p{font-size:13px;color:var(--text-gray);line-height:1.45}
 </style></head><body>
 <div id="page-home" class="page active">
 <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
@@ -374,6 +386,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div id="page-profile" class="page">
 <div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p><div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div><div id="profile-sub-info" class="sub-info green" style="display:none"></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
+<div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
 <div class="profile-menu-card" onclick="openSupport()"><div class="profile-menu-icon">💬</div><div class="profile-menu-text"><h4>Qo‘llab quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
 <div class="profile-menu-card" onclick="shareApp()"><div class="profile-menu-icon">🔗</div><div class="profile-menu-text"><h4>Ilovani ulashish</h4><p>Botni do‘stlaringizga yuboring</p></div></div>
 </div>
@@ -383,6 +396,20 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="price-card"><div class="price-label">👑 GOLD status</div><div class="price-value">100 000 <small>so‘m</small></div><div class="price-desc">365 kunlik to‘liq foydalanish huquqi</div></div>
 <div class="buy-card"><div class="buy-title">Karta orqali to‘lov qilish:</div><div class="bank-card"><div class="bank-chip"></div><div class="bank-number"><span id="bank-card-number">4073420083937080</span><button class="copy-btn" onclick="copyCardNumber()">⧉</button></div><div class="bank-owner">DAVRONBEK MADRAXIMOV</div></div></div>
 <div class="receipt-card"><div class="receipt-row"><div class="receipt-icon">✈️</div><div class="receipt-text">Chekni <a href="https://t.me/TARIXON_BEK" target="_blank" onclick="event.preventDefault();openReceiptUpload();">@TARIXON_BEK</a> ga yuboring.</div></div><button class="btn-receipt" onclick="openReceiptUpload()">🧾 Chek yuklash</button></div>
+</div>
+<div id="page-recommendations" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<div class="section-title"><h2>💡 Tavsiyalar</h2></div>
+<div class="tips-list">
+<div class="tip-item"><div class="tip-icon">📖</div><div class="tip-text"><h4>Har bir mavzuni to‘liq o‘qing</h4><p>Qo‘llanmalar bo‘limidan mavzuni boshidan oxirigacha diqqat bilan o‘qing — bu test savollarini tushunishga yordam beradi.</p></div></div>
+<div class="tip-item"><div class="tip-icon">✍️</div><div class="tip-text"><h4>Mavzudan keyin darhol test ishlang</h4><p>Har bir mavzuni o‘rganib bo‘lgach, o‘sha mavzuga oid testni yechib, bilimingizni mustahkamlang.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text"><h4>70% va undan yuqori natijaga intiling</h4><p>Testdan 70% yuqori ball olish — mavzuni yaxshi o‘zlashtirganingizni bildiradi. Pastroq natija bo‘lsa, mavzuni qayta o‘qing.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🔄</div><div class="tip-text"><h4>Xatolaringizni tahlil qiling</h4><p>Test yakunlangach, "Test tahlili" bo‘limini ochib, xato qilgan savollaringizni va izohlarni ko‘rib chiqing.</p></div></div>
+<div class="tip-item"><div class="tip-icon">📅</div><div class="tip-text"><h4>Muntazam shug‘ullaning</h4><p>Har kuni 20-30 daqiqa vaqt ajratsangiz, tarixni tez va samarali o‘rganishingiz mumkin. Kunlik mashq — muvaffaqiyat kaliti.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🗺️</div><div class="tip-text"><h4>Mavzularni ketma-ket o‘rganing</h4><p>Tarixni davrlar bo‘yicha tartib bilan o‘rganish — bilimlarni mustahkamlashning eng samarali usuli.</p></div></div>
+<div class="tip-item"><div class="tip-icon">📊</div><div class="tip-text"><h4>Natijalaringizni kuzatib boring</h4><p>Bosh sahifada o‘rtacha natijangizni ko‘rib turing. Past natijali mavzularni qayta o‘qib, testni takror ishlang.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🏆</div><div class="tip-text"><h4>GOLD statusga ega bo‘ling</h4><p>Barcha sinf qo‘llanmalari va testlariga cheklovsiz kirish uchun GOLD status oling — barcha mavzular to‘liq ochiladi.</p></div></div>
+</div>
 </div>
 <div id="copy-toast" class="copy-toast">✅ Nusxa olindi!</div>
 <div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
@@ -420,6 +447,7 @@ function showPage(pg,el){
   if(pg==='home')updateHomePage();
   if(pg==='profile')updateProfileStatus();
 }
+function showRecommendations(){showPage('recommendations',document.querySelectorAll('.nav-item')[3]);}
 try{if(window.Telegram&&window.Telegram.WebApp){var tg=window.Telegram.WebApp;tg.ready&&tg.ready();tg.expand&&tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#0B0F19');tg.setBackgroundColor&&tg.setBackgroundColor('#0B0F19');}}catch(e){}
 var params=new URLSearchParams(window.location.search);
 var tgUser=null;try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe)tgUser=window.Telegram.WebApp.initDataUnsafe.user||null;}catch(e){}
@@ -437,7 +465,8 @@ function renderFolders(id,data,isTest){
   data.forEach(item=>{
     var div=document.createElement('div');
     div.className='folder-card';
-    div.innerHTML='<span class="f-icon">'+item.icon+'</span><span class="f-name">'+item.name+'</span>';
+    var iconHtml=item.icon?'<span class="f-icon">'+item.icon+'</span>':'';
+    div.innerHTML=iconHtml+'<span class="f-name">'+item.name+'</span>';
     if(!isGold&&item.name!==FREE_BOOK){div.classList.add('locked');var lock=document.createElement('span');lock.className='lock-ic';lock.textContent='🔒';div.appendChild(lock);}
     div.onclick=function(){
       if(!isGold&&item.name!==FREE_BOOK){showLockAlert();return;}
@@ -459,11 +488,11 @@ function renderTestFolderStats(){
     var nameEl=card.querySelector('.f-name');if(!nameEl)return;
     var bookName=nameEl.textContent;
     var pct=getLastBookPct(bookName);
-    var circ=2*Math.PI*16;
+    var circ=2*Math.PI*20;
     var color=pct>=70?'#22C55E':pct>=40?'#E5B84B':'#EF4444';
     var existing=card.querySelector('.f-ring');if(existing)existing.remove();
     var ring=document.createElement('div');ring.className='f-ring';
-    ring.innerHTML='<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="#1B2338" stroke-width="5"/><circle cx="22" cy="22" r="16" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'" transform="rotate(-90 22 22)"/></svg><div class="f-ring-txt">'+pct+'%</div>';
+    ring.innerHTML='<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="none" stroke="#1B2338" stroke-width="6"/><circle cx="28" cy="28" r="20" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'" transform="rotate(-90 28 28)"/></svg><div class="f-ring-txt">'+pct+'%</div>';
     card.insertBefore(ring,card.firstChild);
   });
 }
@@ -759,7 +788,7 @@ function refreshUserStatus(){fetch('/get-user-status?user_id='+encodeURIComponen
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshUserStatus();loadAttemptsFromServer();}});
 window.addEventListener('focus',refreshUserStatus);
 function openSupport(){try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}}
-function shareApp(){var url='https://t.me/tarixonbot';var text='TARIXON — Tarix sari ishonchli qadam! Buyuk o‘tmish, yorqin kelajak!';var shareUrl='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank');}catch(e){}}
+function shareApp(){var url='https://t.me/tarixonbot';var text='Buyuk o‘tmish, yorqin kelajak!';var shareUrl='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank');}catch(e){}}
 var copyToastTimer=null;
 function showCopyToast(text){var toast=document.getElementById('copy-toast');if(!toast)return;toast.textContent=text||'✅ Nusxa olindi!';toast.classList.add('show');if(copyToastTimer)clearTimeout(copyToastTimer);copyToastTimer=setTimeout(()=>toast.classList.remove('show'),1800);}
 function fallbackCopy(text,cb){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(cb)cb(ok);}catch(e){if(cb)cb(false);}}
@@ -944,6 +973,20 @@ def admin_confirm_kb(target_id):
         [InlineKeyboardButton(text="❌ Bekor qilish", callback_data="cancel_admin")]
     ])
 
+def subscribe_kb():
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="📢 Kanalga o'tish", url="https://t.me/tarixonuz")],
+        [InlineKeyboardButton(text="✅ Obuna bo'ldim, tekshirish", callback_data="check_sub")]
+    ])
+
+async def is_subscribed(user_id):
+    try:
+        member = await bot.get_chat_member(chat_id=CHANNEL_USERNAME, user_id=user_id)
+        return member.status not in ("left", "kicked")
+    except Exception as e:
+        print(f"Subscription check error for {user_id}:", e)
+        return True
+
 async def notify_user_status(target_id, is_gold):
     try:
         if is_gold:
@@ -957,6 +1000,55 @@ async def notify_user_status(target_id, is_gold):
     except Exception:
         return False
 
+async def background_status_task():
+    """Har 10 daqiqada tekshiradi:
+    1) Muddati tugagan GOLD larni FREE ga o'tkazadi
+    2) Har kuni 08:00 da (Uzbekistan vaqti) GOLD tugashiga <=3 kun qolganlarga ogohlantirish yuboradi
+    """
+    while True:
+        try:
+            now_ts = int(time.time())
+            # 1. Auto-FREE for expired
+            changed = False
+            for uid, data in list(user_status.items()):
+                if not isinstance(data, dict): continue
+                if data.get("status") == "GOLD":
+                    exp = data.get("expires", 0)
+                    if exp and now_ts >= exp:
+                        user_status[uid] = {"status": "FREE", "expires": 0}
+                        changed = True
+            if changed:
+                save_status()
+            
+            # 2. Daily reminder at 08:00 UZB
+            uzb_now = datetime.now(UZB_TZ)
+            today = uzb_now.date()
+            last = getattr(background_status_task, "last_remind_date", None)
+            if uzb_now.hour == 8 and last != today:
+                background_status_task.last_remind_date = today
+                for uid, data in list(user_status.items()):
+                    if not isinstance(data, dict): continue
+                    if data.get("status") != "GOLD": continue
+                    exp = data.get("expires", 0)
+                    if not exp: continue
+                    days_left = (exp - now_ts) / 86400
+                    if days_left <= 0: continue
+                    days_ceil = math.ceil(days_left)
+                    if days_ceil <= 3:
+                        try:
+                            query = urlencode({"id": uid})
+                            kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=WebAppInfo(url=f"{WEBAPP_URL}?{query}"))]])
+                            await bot.send_message(
+                                int(uid),
+                                f"⚠️ <b>Diqqat!</b>\n\nSizning 👑 GOLD obunangiz tugashiga <b>{days_ceil} kun</b> qoldi.\n\nIlovaga kirib obunani yangilang.",
+                                reply_markup=kb
+                            )
+                        except Exception as e:
+                            print(f"Reminder send error {uid}:", e)
+        except Exception as e:
+            print("Background task error:", e)
+        await asyncio.sleep(600)
+
 @dp.message(Command("start"))
 async def start_handler(message: types.Message):
     user_id = message.from_user.id
@@ -965,13 +1057,43 @@ async def start_handler(message: types.Message):
         await message.answer("⛔ Siz TARIXON botidan chiqarilgansiz.")
         return
     register_user(user_id, username, message.from_user.username)
+    if not await is_subscribed(user_id):
+        await message.answer(
+            "O'yinni ochish uchun kanalimizga obuna bo'ling, so'ng tekshirish tugmasini bosing.",
+            reply_markup=subscribe_kb()
+        )
+        return
     query = urlencode({"id": user_id, "name": username})
     web_app = WebAppInfo(url=f"{WEBAPP_URL}?{query}")
     keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
     await message.answer(
-        f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Tarix sari ishonchli qadam!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
+        f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Buyuk o‘tmish, yorqin kelajak!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
         reply_markup=keyboard
     )
+
+@dp.callback_query(F.data == "check_sub")
+async def check_sub_callback(callback: types.CallbackQuery):
+    user_id = callback.from_user.id
+    if is_blocked(user_id):
+        await callback.answer("⛔ Siz botdan chiqarilgansiz.", show_alert=True)
+        return
+    if await is_subscribed(user_id):
+        username = callback.from_user.first_name or "Foydalanuvchi"
+        register_user(user_id, username, callback.from_user.username)
+        query = urlencode({"id": user_id, "name": username})
+        web_app = WebAppInfo(url=f"{WEBAPP_URL}?{query}")
+        keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
+        try:
+            await callback.message.delete()
+        except Exception:
+            pass
+        await callback.message.answer(
+            f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Buyuk o‘tmish, yorqin kelajak!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
+            reply_markup=keyboard
+        )
+        await callback.answer("✅ Obuna tasdiqlandi!")
+    else:
+        await callback.answer("❌ Siz hali kanalga obuna bo'lmagansiz!\n\n📢 Kanalga o'tib, obuna bo'ling va qayta tekshiring.", show_alert=True)
 
 @dp.message(Command("gold"))
 async def gold_cmd(message: types.Message):
@@ -1157,9 +1279,11 @@ async def admin_forward_detect(message: types.Message):
 async def main():
     await load_all_state()
     runner = await start_web_server()
+    bg_task = asyncio.create_task(background_status_task())
     try:
         await dp.start_polling(bot)
     finally:
+        bg_task.cancel()
         await runner.cleanup()
         await bot.session.close()
 
