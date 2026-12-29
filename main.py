@@ -46,16 +46,17 @@ LAST_PAGES_FILE = "last_pages.json"
 LAST_BOOKS_FILE = "last_books.json"
 USER_STATUS_FILE = "user_status.json"
 USERS_FILE = "users.json"
+ATTEMPTS_FILE = "attempts.json"
 
 last_pages = {}
 last_books = {}
 user_status = {}
 users = {}
+attempts = {}
 
 SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
 
-# Firebase Admin SDK ishga tushirish
 if FIREBASE_CONFIG and FIREBASE_URL:
     try:
         cred_dict = json.loads(FIREBASE_CONFIG)
@@ -72,21 +73,18 @@ def save_json(fn, data):
         pass
 
 def fb_save(path, data):
-    if not firebase_admin._apps:
-        return
+    if not firebase_admin._apps: return
     try:
         db.reference(path).set(data)
     except Exception:
         pass
 
 def fb_save_async(path, data):
-    if not firebase_admin._apps:
-        return
+    if not firebase_admin._apps: return
     threading.Thread(target=fb_save, args=(path, data), daemon=True).start()
 
 def fb_load(path, default=None):
-    if not firebase_admin._apps:
-        return default
+    if not firebase_admin._apps: return default
     try:
         val = db.reference(path).get()
         return val if val is not None else default
@@ -109,9 +107,16 @@ def save_users():
     save_json(USERS_FILE, users)
     fb_save_async("users", users)
 
+def save_attempts():
+    save_json(ATTEMPTS_FILE, attempts)
+
+def save_user_attempts(uid):
+    save_json(ATTEMPTS_FILE, attempts)
+    fb_save_async(f"attempts/{uid}", attempts.get(str(uid), {}))
+
 async def load_all_state():
-    global last_pages, last_books, user_status, users
-    for fn, key in ((LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"), (USER_STATUS_FILE, "status"), (USERS_FILE, "users")):
+    global last_pages, last_books, user_status, users, attempts
+    for fn, key in ((LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"), (USER_STATUS_FILE, "status"), (USERS_FILE, "users"), (ATTEMPTS_FILE, "attempts")):
         try:
             if os.path.exists(fn):
                 with open(fn, "r", encoding="utf-8") as f:
@@ -120,6 +125,7 @@ async def load_all_state():
                 elif key == "books": last_books = d or {}
                 elif key == "status": user_status = d or {}
                 elif key == "users": users = d or {}
+                elif key == "attempts": attempts = d or {}
         except Exception:
             pass
     if firebase_admin._apps:
@@ -127,10 +133,12 @@ async def load_all_state():
         rb = await asyncio.to_thread(fb_load, "books", None)
         rs = await asyncio.to_thread(fb_load, "status", None)
         ru = await asyncio.to_thread(fb_load, "users", None)
+        ra = await asyncio.to_thread(fb_load, "attempts", None)
         if isinstance(rp, dict): last_pages = rp
         if isinstance(rb, dict): last_books = rb
         if isinstance(rs, dict): user_status = rs
         if isinstance(ru, dict): users = ru
+        if isinstance(ra, dict): attempts = ra
 
 def get_user_status_data(user_id):
     key = str(user_id)
@@ -179,6 +187,21 @@ def set_blocked(user_id, value):
     u["blocked"] = bool(value)
     users[key] = u
     save_users()
+
+def attempt_ts(a):
+    if not isinstance(a, dict): return 0
+    ts = a.get("ts", 0)
+    if not isinstance(ts, (int, float)): return 0
+    if ts > 10**11: return ts / 1000
+    return ts
+
+def user_attempts_count(uid):
+    u_att = attempts.get(str(uid), {})
+    if not isinstance(u_att, dict): return 0
+    total = 0
+    for key, lst in u_att.items():
+        if isinstance(lst, list): total += len(lst)
+    return total
 
 HTML_PAGE = r'''<!DOCTYPE html>
 <html lang="uz"><head>
@@ -547,7 +570,37 @@ var guidesData=folderNames.map(n=>({name:n,icon:'📜'}));
 var testsData=folderNames.map(n=>({name:n,icon:''}));
 var testBooks = ''' + json.dumps(TEST_BOOKS, ensure_ascii=False) + r''';
 var currentBook=null,currentTopicIndex=0,currentIndex=0,answers=[];
-var attempts={};try{attempts=JSON.parse(localStorage.getItem('tarxon_attempts')||'{}');}catch(e){attempts={};}
+var attempts={};
+try{attempts=JSON.parse(localStorage.getItem('tarxon_attempts')||'{}');}catch(e){attempts={};}
+function loadAttemptsFromServer(){
+  fetch('/get-attempts?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json())
+    .then(d=>{
+      var serverData=(d&&d.attempts)?d.attempts:null;
+      var hasServer=serverData&&Object.keys(serverData).length>0;
+      if(hasServer){
+        attempts=serverData;
+        try{localStorage.setItem('tarxon_attempts',JSON.stringify(attempts));}catch(e){}
+      }else{
+        var local={};
+        try{local=JSON.parse(localStorage.getItem('tarxon_attempts')||'{}');}catch(e){}
+        if(Object.keys(local).length>0){
+          var now=Date.now();
+          Object.keys(local).forEach(function(key){
+            var lst=local[key];
+            if(!Array.isArray(lst))return;
+            lst.forEach(function(a){
+              if(!a.ts)a.ts=now;
+              fetch('/save-attempt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:ui,key:key,attempt:a})}).catch(()=>{});
+            });
+          });
+          attempts=local;
+        }
+      }
+      if(document.getElementById('page-tests').classList.contains('active'))renderTestFolderStats();
+      if(document.getElementById('page-home').classList.contains('active'))updateHomePage();
+    }).catch(()=>{});
+}
 function shuffleArray(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var currentQuestions=[];
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));var p=document.getElementById('page-'+id);if(p)p.classList.add('active');window.scrollTo(0,0);}
@@ -627,8 +680,10 @@ function finishTest(){
   var pct=Math.round(correct/currentQuestions.length*100);
   var key=currentBook+'_'+currentTopicIndex;
   if(!attempts[key])attempts[key]=[];
-  attempts[key].push({date:new Date().toLocaleDateString('uz-UZ'),pct:pct,correct:correct,wrong:wrong,unanswered:unanswered,total:currentQuestions.length,answers:answers.slice()});
+  var newAttempt={date:new Date().toLocaleDateString('uz-UZ'),pct:pct,correct:correct,wrong:wrong,unanswered:unanswered,total:currentQuestions.length,answers:answers.slice(),ts:Date.now()};
+  attempts[key].push(newAttempt);
   try{localStorage.setItem('tarxon_attempts',JSON.stringify(attempts));}catch(e){}
+  fetch('/save-attempt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:ui,key:key,attempt:newAttempt})}).catch(()=>{});
   switchPage('result');
   document.getElementById('result-pct').innerText=pct+'%';
   var circle=document.getElementById('result-fill'),circ=2*Math.PI*68;
@@ -701,7 +756,7 @@ function updateProfileStatus(){
 }
 function updateExpireBanner(){var banner=document.getElementById('expire-banner'),text=document.getElementById('expire-banner-text');if(!banner)return;var st=currentUserStatus.status,days=currentUserStatus.days_left;if(st==='GOLD'&&days>0&&days<=3){banner.classList.add('show');if(text)text.textContent='Obunangiz tugashiga '+days+' kun qoldi! Statusni yangilang.';}else banner.classList.remove('show');}
 function refreshUserStatus(){fetch('/get-user-status?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(data=>{if(data){currentUserStatus={status:data.status||'FREE',expires:data.expires||0,days_left:data.days_left||0};updateProfileStatus();updateExpireBanner();}}).catch(()=>{});}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshUserStatus();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshUserStatus();loadAttemptsFromServer();}});
 window.addEventListener('focus',refreshUserStatus);
 function openSupport(){try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}}
 function shareApp(){var url='https://t.me/tarixonbot';var text='TARIXON — Tarix sari ishonchli qadam! Buyuk o‘tmish, yorqin kelajak!';var shareUrl='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank');}catch(e){}}
@@ -740,7 +795,7 @@ function continueLastPdf(){
 }
 renderFolders('guides-grid',guidesData,false);
 renderFolders('tests-grid',testsData,true);
-loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();refreshUserStatus();
+loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();refreshUserStatus();loadAttemptsFromServer();
 restoreTestBookFromServer(bookName=>{if(bookName&&testBooks[bookName]){activeTestBook=bookName;testIsOpen=true;}});
 </script>
 </body></html>
@@ -820,6 +875,39 @@ async def handle_register_user(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"ok": False, "error": str(e)}, status=400)
 
+async def handle_save_attempt(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        uid = str(data.get("user_id", "0"))
+        key = data.get("key", "")
+        attempt = data.get("attempt", {})
+        if is_blocked(uid):
+            return web.json_response({"ok": False}, status=403)
+        if not uid or not key or not isinstance(attempt, dict):
+            return web.json_response({"ok": False}, status=400)
+        if not isinstance(attempt.get("ts"), (int, float)):
+            attempt["ts"] = int(time.time() * 1000)
+        u_att = attempts.get(uid, {})
+        if not isinstance(u_att, dict): u_att = {}
+        lst = u_att.get(key, [])
+        if not isinstance(lst, list): lst = []
+        lst.append(attempt)
+        u_att[key] = lst
+        attempts[uid] = u_att
+        save_user_attempts(uid)
+        return web.json_response({"ok": True})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_get_attempts(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.query.get("user_id", "0"))
+        data = attempts.get(uid, {})
+        if not isinstance(data, dict): data = {}
+        return web.json_response({"attempts": data})
+    except Exception:
+        return web.json_response({"attempts": {}})
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
@@ -831,6 +919,8 @@ async def start_web_server():
     app.router.add_get("/get-book", handle_get_book)
     app.router.add_get("/get-user-status", handle_get_user_status)
     app.router.add_get("/register-user", handle_register_user)
+    app.router.add_post("/save-attempt", handle_save_attempt)
+    app.router.add_get("/get-attempts", handle_get_attempts)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
@@ -915,7 +1005,8 @@ async def status_cmd(message: types.Message):
         return
     st = get_user_status_data(target_id)
     blocked = " ⛔BLOCKED" if is_blocked(target_id) else ""
-    await message.answer(f"👤 ID: <code>{target_id}</code>\nStatus: <b>{st['status']}</b>\nQolgan kun: <b>{st['days_left']}</b>{blocked}")
+    att_count = user_attempts_count(target_id)
+    await message.answer(f"👤 ID: <code>{target_id}</code>\nStatus: <b>{st['status']}</b>\nQolgan kun: <b>{st['days_left']}</b>\nTest urinishlari: <b>{att_count}</b>{blocked}")
 
 @dp.message(Command("users"))
 async def users_cmd(message: types.Message):
@@ -932,7 +1023,8 @@ async def users_cmd(message: types.Message):
         days = f" ({st['days_left']} kun)" if st["status"] == "GOLD" else ""
         blk = " ⛔BLOCKED" if u.get("blocked") else ""
         name = u.get("name", "Foydalanuvchi")
-        lines.append(f"{idx}. <code>{uid}</code> — {name} — {st_txt}{days}{blk}")
+        att_count = user_attempts_count(uid)
+        lines.append(f"{idx}. <code>{uid}</code> — {name} — {st_txt}{days} — 🎯{att_count}{blk}")
     chunks, cur = [], ""
     for line in lines:
         if len(cur) + len(line) + 1 > 3500:
@@ -942,6 +1034,70 @@ async def users_cmd(message: types.Message):
     if cur: chunks.append(cur)
     for c in chunks:
         await message.answer("<b>👥 Foydalanuvchilar:</b>\n\n" + c)
+
+@dp.message(Command("stats"))
+async def stats_cmd(message: types.Message):
+    if message.from_user.id != ADMIN_ID: return
+    now = int(time.time())
+    day_ago = now - 86400
+    week_ago = now - 7 * 86400
+    
+    total_users = len(users)
+    joined_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= day_ago)
+    joined_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= week_ago)
+    active_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= day_ago)
+    active_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= week_ago)
+    blocked_count = sum(1 for u in users.values() if isinstance(u, dict) and u.get("blocked"))
+    
+    gold_count = 0
+    for uid in users:
+        st = get_user_status_data(uid)
+        if st["status"] == "GOLD": gold_count += 1
+    free_count = total_users - gold_count
+    
+    total_attempts = 0
+    today_attempts = 0
+    week_attempts = 0
+    today_scores = []
+    week_scores = []
+    
+    for uid, u_att in attempts.items():
+        if not isinstance(u_att, dict): continue
+        for key, lst in u_att.items():
+            if not isinstance(lst, list): continue
+            for a in lst:
+                total_attempts += 1
+                ts = attempt_ts(a)
+                if ts >= day_ago:
+                    today_attempts += 1
+                    if isinstance(a.get("pct"), (int, float)): today_scores.append(a["pct"])
+                if ts >= week_ago:
+                    week_attempts += 1
+                    if isinstance(a.get("pct"), (int, float)): week_scores.append(a["pct"])
+    
+    avg_today = round(sum(today_scores) / len(today_scores)) if today_scores else 0
+    avg_week = round(sum(week_scores) / len(week_scores)) if week_scores else 0
+    
+    text = (
+        f"📊 <b>TARIXON statistikasi</b>\n\n"
+        f"👥 <b>Foydalanuvchilar</b>\n"
+        f"• Jami: <b>{total_users}</b>\n"
+        f"• Bugun qo'shilgan: <b>{joined_today}</b>\n"
+        f"• Bu hafta: <b>{joined_week}</b>\n"
+        f"• Faol (bugun): <b>{active_today}</b>\n"
+        f"• Faol (hafta): <b>{active_week}</b>\n\n"
+        f"👑 <b>Statuslar</b>\n"
+        f"• GOLD: <b>{gold_count}</b>\n"
+        f"• FREE: <b>{free_count}</b>\n"
+        f"• Bloklangan: <b>{blocked_count}</b>\n\n"
+        f"📝 <b>Test urinishlari</b>\n"
+        f"• Jami: <b>{total_attempts}</b>\n"
+        f"• Bugun: <b>{today_attempts}</b>\n"
+        f"• Bu hafta: <b>{week_attempts}</b>\n"
+        f"• O'rtacha ball (bugun): <b>{avg_today}%</b>\n"
+        f"• O'rtacha ball (hafta): <b>{avg_week}%</b>"
+    )
+    await message.answer(text)
 
 @dp.message(Command("remove"))
 async def remove_cmd(message: types.Message):
