@@ -3,8 +3,11 @@ import re
 import json
 import asyncio
 import time
+import threading
 from urllib.parse import urlencode, quote
 import aiohttp
+import firebase_admin
+from firebase_admin import credentials, db
 from aiogram import Bot, Dispatcher, types
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
@@ -18,6 +21,7 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://tarxon.onrender.com")
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "1070302014"))
 FIREBASE_URL = os.environ.get("FIREBASE_URL", "").rstrip("/")
+FIREBASE_CONFIG = os.environ.get("FIREBASE_CONFIG", "").strip()
 
 if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN belgilanmagan.")
@@ -51,6 +55,15 @@ users = {}
 SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
 
+# Firebase Admin SDK ishga tushirish
+if FIREBASE_CONFIG and FIREBASE_URL:
+    try:
+        cred_dict = json.loads(FIREBASE_CONFIG)
+        cred = credentials.Certificate(cred_dict)
+        firebase_admin.initialize_app(cred, {"databaseURL": FIREBASE_URL})
+    except Exception as e:
+        print("Firebase init xatosi:", e)
+
 def save_json(fn, data):
     try:
         with open(fn, "w", encoding="utf-8") as f:
@@ -58,37 +71,43 @@ def save_json(fn, data):
     except Exception:
         pass
 
-async def _fb_put(path, data):
-    if not FIREBASE_URL: return
+def fb_save(path, data):
+    if not firebase_admin._apps:
+        return
     try:
-        async with aiohttp.ClientSession() as s:
-            await s.put(f"{FIREBASE_URL}/{path}.json", json=data, timeout=aiohttp.ClientTimeout(total=10))
+        db.reference(path).set(data)
     except Exception:
         pass
 
-async def _fb_get(path):
-    if not FIREBASE_URL: return None
-    try:
-        async with aiohttp.ClientSession() as s:
-            async with s.get(f"{FIREBASE_URL}/{path}.json", timeout=aiohttp.ClientTimeout(total=10)) as r:
-                if r.status == 200:
-                    return await r.json()
-    except Exception:
-        return None
-    return None
+def fb_save_async(path, data):
+    if not firebase_admin._apps:
+        return
+    threading.Thread(target=fb_save, args=(path, data), daemon=True).start()
 
-def _schedule(path, data):
-    if not FIREBASE_URL: return
+def fb_load(path, default=None):
+    if not firebase_admin._apps:
+        return default
     try:
-        loop = asyncio.get_running_loop()
-        loop.create_task(_fb_put(path, data))
+        val = db.reference(path).get()
+        return val if val is not None else default
     except Exception:
-        pass
+        return default
 
-def save_pages(): save_json(LAST_PAGES_FILE, last_pages); _schedule("pages", last_pages)
-def save_books(): save_json(LAST_BOOKS_FILE, last_books); _schedule("books", last_books)
-def save_status(): save_json(USER_STATUS_FILE, user_status); _schedule("status", user_status)
-def save_users(): save_json(USERS_FILE, users); _schedule("users", users)
+def save_pages():
+    save_json(LAST_PAGES_FILE, last_pages)
+    fb_save_async("pages", last_pages)
+
+def save_books():
+    save_json(LAST_BOOKS_FILE, last_books)
+    fb_save_async("books", last_books)
+
+def save_status():
+    save_json(USER_STATUS_FILE, user_status)
+    fb_save_async("status", user_status)
+
+def save_users():
+    save_json(USERS_FILE, users)
+    fb_save_async("users", users)
 
 async def load_all_state():
     global last_pages, last_books, user_status, users
@@ -103,11 +122,11 @@ async def load_all_state():
                 elif key == "users": users = d or {}
         except Exception:
             pass
-    if FIREBASE_URL:
-        rp, rb, rs, ru = await asyncio.gather(
-            _fb_get("pages"), _fb_get("books"), _fb_get("status"), _fb_get("users"),
-            return_exceptions=True
-        )
+    if firebase_admin._apps:
+        rp = await asyncio.to_thread(fb_load, "pages", None)
+        rb = await asyncio.to_thread(fb_load, "books", None)
+        rs = await asyncio.to_thread(fb_load, "status", None)
+        ru = await asyncio.to_thread(fb_load, "users", None)
         if isinstance(rp, dict): last_pages = rp
         if isinstance(rb, dict): last_books = rb
         if isinstance(rs, dict): user_status = rs
