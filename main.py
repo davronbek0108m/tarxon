@@ -5,6 +5,7 @@ import asyncio
 import time
 import threading
 import math
+import random
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, quote
 import aiohttp
@@ -1000,15 +1001,32 @@ async def notify_user_status(target_id, is_gold):
     except Exception:
         return False
 
+DAILY_REMINDERS = [
+    "📚 <b>Tarixni o'qish, kelajak qurish!</b>\n\nBugun bilim olishni davom ettiring — ertaga buyuk natijalarga erishasiz!",
+    "🏛️ <b>Tarixni o'qish, kelajak qurish!</b>\n\nO'tmishni bilgan — kelajakni yaratadi. TARIXON ilovasiga kirib, yangi mavzuni o'rganing!",
+    "📖 <b>Tarixni o'qish, kelajak qurish!</b>\n\nHar kuni bir mavzu — har kuni yangi bilim! Ilovaga kirishni unutmang.",
+    "🎯 <b>Tarixni o'qish, kelajak qurish!</b>\n\nBugun qilgan harakatingiz — ertangi muvaffaqiyatingiz. TARIXON sizni kutmoqda!",
+    "⭐ <b>Tarixni o'qish, kelajak qurish!</b>\n\nBilim — sizning eng kuchli qurolingiz. Bugun ham yangi mavzuni o'rganing!",
+    "🌟 <b>Tarixni o'qish, kelajak qurish!</b>\n\nHar bir o'qilgan mavzu — yangi imkoniyat. Ilovaga kirib bilimingizni oshiring!",
+    "🚀 <b>Tarixni o'qish, kelajak qurish!</b>\n\nBugun ham TARIXON ilovasida bilim olishni davom ettiring — sizni kutamiz!",
+    "💡 <b>Tarixni o'qish, kelajak qurish!</b>\n\nKunlik mashq — muvaffaqiyat kaliti. Ilovaga kirib, bugungi mavzuni o'rganing!",
+    "🏆 <b>Tarixni o'qish, kelajak qurish!</b>\n\nBuyuk kelajak — bilimli avlod qo'lida. TARIXON ilovasini oching va davom eting!",
+    "📜 <b>Tarixni o'qish, kelajak qurish!</b>\n\nTarixni chuqur o'rganish orqali kelajakni yaratamiz. Ilovaga kirishni unutmang!",
+]
+
 async def background_status_task():
     """Har 10 daqiqada tekshiradi:
     1) Muddati tugagan GOLD larni FREE ga o'tkazadi
-    2) Har kuni 08:00 da (Uzbekistan vaqti) GOLD tugashiga <=3 kun qolganlarga ogohlantirish yuboradi
+    2) Har kuni 08:00 da GOLD tugashiga <=3 kun qolganlarga ogohlantirish yuboradi
+    3) Har kuni 08:00 va 20:00 da barcha foydalanuvchilarga motivatsion eslatma yuboradi
     """
     while True:
         try:
             now_ts = int(time.time())
-            # 1. Auto-FREE for expired
+            uzb_now = datetime.now(UZB_TZ)
+            today_str = uzb_now.strftime("%Y-%m-%d")
+
+            # 1. Auto-FREE for expired GOLD
             changed = False
             for uid, data in list(user_status.items()):
                 if not isinstance(data, dict): continue
@@ -1019,13 +1037,9 @@ async def background_status_task():
                         changed = True
             if changed:
                 save_status()
-            
-            # 2. Daily reminder at 08:00 UZB
-            uzb_now = datetime.now(UZB_TZ)
-            today = uzb_now.date()
-            last = getattr(background_status_task, "last_remind_date", None)
-            if uzb_now.hour == 8 and last != today:
-                background_status_task.last_remind_date = today
+
+            # 2. Daily GOLD expiration warning at 08:00
+            if uzb_now.hour == 8:
                 for uid, data in list(user_status.items()):
                     if not isinstance(data, dict): continue
                     if data.get("status") != "GOLD": continue
@@ -1035,6 +1049,11 @@ async def background_status_task():
                     if days_left <= 0: continue
                     days_ceil = math.ceil(days_left)
                     if days_ceil <= 3:
+                        # per-user tag to avoid duplicates
+                        u = users.get(str(uid), {})
+                        if not isinstance(u, dict): u = {}
+                        if u.get("last_expire_warn") == today_str:
+                            continue
                         try:
                             query = urlencode({"id": uid})
                             kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=WebAppInfo(url=f"{WEBAPP_URL}?{query}"))]])
@@ -1043,8 +1062,47 @@ async def background_status_task():
                                 f"⚠️ <b>Diqqat!</b>\n\nSizning 👑 GOLD obunangiz tugashiga <b>{days_ceil} kun</b> qoldi.\n\nIlovaga kirib obunani yangilang.",
                                 reply_markup=kb
                             )
+                            u["last_expire_warn"] = today_str
+                            users[str(uid)] = u
                         except Exception as e:
-                            print(f"Reminder send error {uid}:", e)
+                            print(f"Expire reminder error {uid}:", e)
+                save_users()
+
+            # 3. Daily motivational reminders at 08:00 and 20:00 to ALL users
+            for check_hour, key in ((8, "morning"), (20, "evening")):
+                if uzb_now.hour != check_hour:
+                    continue
+                tag_field = f"last_daily_{key}"
+                sent = 0
+                for uid, u in list(users.items()):
+                    if not isinstance(u, dict): continue
+                    if u.get("blocked"): continue
+                    if u.get(tag_field) == today_str:
+                        continue
+                    try:
+                        uid_int = int(uid)
+                    except Exception:
+                        continue
+                    try:
+                        slogan = random.choice(DAILY_REMINDERS)
+                        query = urlencode({"id": uid})
+                        kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=WebAppInfo(url=f"{WEBAPP_URL}?{query}"))]])
+                        await bot.send_message(
+                            uid_int,
+                            slogan + "\n\n<b>TARIXON</b> — Buyuk o'tmish, yorqin kelajak!",
+                            reply_markup=kb
+                        )
+                        u[tag_field] = today_str
+                        users[str(uid)] = u
+                        sent += 1
+                        await asyncio.sleep(0.05)
+                    except Exception as e:
+                        # bot blocked by user — skip
+                        u[tag_field] = today_str
+                        users[str(uid)] = u
+                if sent > 0:
+                    save_users()
+                    print(f"Daily {key} reminder sent to {sent} users")
         except Exception as e:
             print("Background task error:", e)
         await asyncio.sleep(600)
@@ -1059,7 +1117,7 @@ async def start_handler(message: types.Message):
     register_user(user_id, username, message.from_user.username)
     if not await is_subscribed(user_id):
         await message.answer(
-            "O'yinni ochish uchun kanalimizga obuna bo'ling, so'ng tekshirish tugmasini bosing.",
+            "Botdan foydalanish uchun kanalimizga obuna bo'ling, so'ng tekshirish tugmasini bosing.",
             reply_markup=subscribe_kb()
         )
         return
@@ -1163,26 +1221,26 @@ async def stats_cmd(message: types.Message):
     now = int(time.time())
     day_ago = now - 86400
     week_ago = now - 7 * 86400
-    
+
     total_users = len(users)
     joined_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= day_ago)
     joined_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= week_ago)
     active_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= day_ago)
     active_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= week_ago)
     blocked_count = sum(1 for u in users.values() if isinstance(u, dict) and u.get("blocked"))
-    
+
     gold_count = 0
     for uid in users:
         st = get_user_status_data(uid)
         if st["status"] == "GOLD": gold_count += 1
     free_count = total_users - gold_count
-    
+
     total_attempts = 0
     today_attempts = 0
     week_attempts = 0
     today_scores = []
     week_scores = []
-    
+
     for uid, u_att in attempts.items():
         if not isinstance(u_att, dict): continue
         for key, lst in u_att.items():
@@ -1196,10 +1254,10 @@ async def stats_cmd(message: types.Message):
                 if ts >= week_ago:
                     week_attempts += 1
                     if isinstance(a.get("pct"), (int, float)): week_scores.append(a["pct"])
-    
+
     avg_today = round(sum(today_scores) / len(today_scores)) if today_scores else 0
     avg_week = round(sum(week_scores) / len(week_scores)) if week_scores else 0
-    
+
     text = (
         f"📊 <b>TARIXON statistikasi</b>\n\n"
         f"👥 <b>Foydalanuvchilar</b>\n"
