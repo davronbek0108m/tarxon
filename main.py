@@ -62,6 +62,52 @@ SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
 UZB_TZ = timezone(timedelta(hours=5))
 
+HISTORY_DATES = {
+    "01-14": [{"year": 1992, "text": "O'zbekiston Respublikasida Vatan himoyachilari kuni."}],
+    "01-18": [{"year": 1992, "text": "O'zbekiston Respublikasi Birlashgan Millatlar Tashkilotiga a'zo bo'ldi."}],
+    "03-08": [{"year": None, "text": "Xalqaro xotin-qizlar kuni."}],
+    "03-21": [{"year": None, "text": "Navro'z — bahor va yangilanish bayrami."}],
+    "04-09": [{"year": 1336, "text": "Sohibqiron Amir Temur taxminan shu sanada tavallud topgan."}],
+    "04-26": [{"year": 1966, "text": "Toshkentda kuchli zilzila sodir bo'ldi."}],
+    "05-09": [{"year": 1945, "text": "Ikkinchi jahon urushi yakunlandi."}],
+    "06-20": [{"year": 1990, "text": "O'zbekiston SSR o'z suvereniteti to'g'risida deklaratsiya qabul qildi."}],
+    "07-02": [{"year": 1992, "text": "O'zbekiston Respublikasi Davlat gerbi tasdiqlandi."}],
+    "08-31": [{"year": 1991, "text": "O'zbekiston Respublikasi mustaqilligi e'lon qilindi."}],
+    "09-01": [{"year": 1991, "text": "Mustaqillik kuni — O'zbekistonning asosiy milliy bayrami."}],
+    "10-01": [{"year": None, "text": "O'qituvchi va murabbiylar kuni."}],
+    "11-18": [{"year": 1991, "text": "O'zbekiston Respublikasi Davlat bayrog'i tasdiqlandi."}],
+    "12-08": [{"year": 1992, "text": "O'zbekiston Respublikasi Konstitutsiyasi qabul qilindi."}],
+    "12-21": [{"year": 1991, "text": "Sovet Ittifoqi tugatildi."}],
+    "05-29": [{"year": 1453, "text": "Konstantinopol fath etildi — Usmonlilar imperiyasi davri boshlandi."}],
+}
+
+HISTORY_FACTS = [
+    "Buyuk Ipak yo'li — qadimgi davrda Yevropa va Osiyoni bog'lagan savdo yo'li.",
+    "Samarqand va Buxoro — 2500 yildan ortiq tarixga ega qadimiy shaharlar.",
+    "Amir Temur saltanati 1370-1405-yillarda mavjud bo'lgan.",
+    "Al-Xorazmiy — algebra fanining asoschilaridan biri.",
+    "Ibn Sino (Avitsenna) — mashhur tabib va faylasuf.",
+    "Mirzo Ulug'bek — astronom va davlat arbobi.",
+    "Registon maydoni — Samarqanddagi mashhur me'moriy ansambl.",
+    "Buxoro tarixiy markazi 1993-yilda YuNESKO Jahon merosi ro'yxatiga kiritilgan.",
+    "Xiva — Ichan-Qal'a bilan mashhur qadimiy shahar.",
+    "Somoniylar davlati 819-999-yillarda hukm surgan.",
+    "Qadimgi Baqtriya va So'g'diyona — O'zbekiston hududidagi ilk davlatlar.",
+    "Ahmad Farg'oniy — mashhur astronom va matematik.",
+    "Abu Rayhon Beruniy — qomusiy olim.",
+    "O'zbekiston — Markaziy Osiyodagi eng qadimiy davlatlardan biri.",
+    "Temuriylar davri — O'zbekiston tarixining eng yorqin sahifalaridan biri.",
+]
+
+HISTORY_QUOTES = [
+    "Tarixni bilmagan — kelajakni qura olmaydi.",
+    "O'tmishni o'rganish — kelajakni yaratishdir.",
+    "Tarix — bu avlodlar xotirasi.",
+    "Buyuk xalqning tarixi — buyuk saboqlar to'plami.",
+    "Tarixni unutgan xalq — qayta yoziladi.",
+    "O'tmish — bugunning kaliti, kelajak — bugunning mevasi.",
+]
+
 if FIREBASE_CONFIG and FIREBASE_URL:
     try:
         cred_dict = json.loads(FIREBASE_CONFIG)
@@ -175,9 +221,31 @@ def register_user(user_id, name, username=None):
     u["name"] = name or u.get("name", "Foydalanuvchi")
     if username is not None:
         u["username"] = username
+    now_ts = int(time.time())
     if "joined" not in u:
-        u["joined"] = int(time.time())
-    u["last_seen"] = int(time.time())
+        u["joined"] = now_ts
+    u["last_seen"] = now_ts
+
+    # Streak logic
+    uzb_now = datetime.now(UZB_TZ)
+    today_str = uzb_now.strftime("%Y-%m-%d")
+    yesterday_str = (uzb_now - timedelta(days=1)).strftime("%Y-%m-%d")
+    last_active = u.get("last_active_date", "")
+    streak = int(u.get("streak", 0))
+    best = int(u.get("best_streak", 0))
+
+    if last_active == today_str:
+        pass
+    elif last_active == yesterday_str:
+        streak += 1
+    else:
+        streak = 1
+    u["last_active_date"] = today_str
+    if streak > best:
+        best = streak
+    u["streak"] = streak
+    u["best_streak"] = best
+
     users[key] = u
     save_users()
 
@@ -356,16 +424,51 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .price-label{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
 .price-value{font-size:38px;font-weight:900;color:var(--gold);letter-spacing:-1px;line-height:1.1;margin-bottom:6px}
 .price-value small{font-size:16px;font-weight:700}.price-desc{font-size:12px;color:var(--text-gray)}
-.copy-toast{position:fixed;top:25px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(34,197,94,.95);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .25s ease;z-index:9999;white-space:nowrap}
+.copy-toast{position:fixed;top:25px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(34,197,94,.95);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .25s ease;z-index:9999;white-space:nowrap;text-align:center;max-width:90vw;}
 .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .tip-item{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
 .tip-icon{font-size:26px;flex-shrink:0;line-height:1}
 .tip-text h4{font-size:15px;font-weight:700;margin-bottom:5px;color:#fff}
 .tip-text p{font-size:13px;color:var(--text-gray);line-height:1.45}
+
+/* BUGUN TARIXDA CARD */
+.history-date-card{background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%);border:1px solid rgba(229,184,75,.25);border-radius:20px;padding:16px 18px;margin-bottom:20px}
+.history-date-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hdc-icon{font-size:18px}
+.hdc-title{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+.hdc-date{margin-left:auto;font-size:11px;color:var(--text-gray);font-weight:700}
+.hdc-event{display:flex;gap:10px;margin-bottom:8px;font-size:13px;line-height:1.45;color:#fff}
+.hdc-event:last-child{margin-bottom:0}
+.hdc-event .year{color:var(--gold);font-weight:800;min-width:42px;flex-shrink:0}
+.hdc-quote{font-size:13px;color:var(--text-gray);font-style:italic;line-height:1.5;margin-top:6px}
+.hdc-fact{font-size:13px;color:#D6F5DF;line-height:1.5;margin-bottom:6px}
+
+/* STREAK PILL */
+.streak-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);font-size:13px;font-weight:800;margin-top:8px}
+
+/* LEADERBOARD */
+.leaderboard-card{background:linear-gradient(135deg,#2A2208 0%,#1A1405 100%);border:1px solid rgba(229,184,75,.45);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:20px}
+.lb-icon{font-size:28px}
+.lb-text{flex:1}
+.lb-text h4{font-size:16px;font-weight:800;color:var(--gold);margin-bottom:2px}
+.lb-text p{font-size:12px;color:var(--text-gray)}
+.lb-arrow{font-size:20px;color:var(--gold)}
+.lb-item{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.lb-item.me{background:linear-gradient(135deg,#2A2208 0%,#1A1405 100%);border-color:rgba(229,184,75,.5)}
+.lb-rank{font-size:20px;font-weight:800;min-width:32px;text-align:center;color:var(--gold)}
+.lb-info{flex:1;min-width:0}
+.lb-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-you{font-size:11px;color:var(--gold);font-weight:600}
+.lb-stats{font-size:11px;color:var(--text-gray);margin-top:2px}
+.lb-avg{font-size:18px;font-weight:800;color:var(--gold)}
 </style></head><body>
 <div id="page-home" class="page active">
 <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
 <div id="expire-banner" class="expire-banner"><span>⚠️</span><span id="expire-banner-text"></span></div>
+<div id="home-history-card" class="history-date-card" style="display:none">
+<div class="history-date-head"><span class="hdc-icon">📅</span><span class="hdc-title">Bugun tarixda</span><span class="hdc-date" id="hdc-date"></span></div>
+<div id="hdc-events"></div>
+</div>
 <div class="section-title"><h2>Faol kurs</h2></div>
 <div class="active-course-card">
 <div class="history-visual"><svg viewBox="0 0 220 140" fill="none"><circle cx="110" cy="70" r="62" stroke="#E5B84B" stroke-opacity=".18" stroke-width="2"/><rect x="40" y="118" width="140" height="12" rx="4" fill="#0E1320"/><path d="M86 96 Q110 42 134 96 Z" fill="#E5B84B"/><path d="M98 96 Q110 62 122 96 Z" fill="#C99B2E"/><rect x="92" y="96" width="36" height="22" fill="#E5B84B"/><path d="M102 118 L102 100 Q110 90 118 100 L118 118 Z" fill="#0B0F19" stroke="#E5B84B" stroke-width="1.5"/><rect x="58" y="62" width="12" height="56" rx="2" fill="#E5B84B"/><path d="M58 62 Q64 46 70 62 Z" fill="#F5D061"/><rect x="60" y="74" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="60" y="88" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="150" y="62" width="12" height="56" rx="2" fill="#E5B84B"/><path d="M150 62 Q156 46 162 62 Z" fill="#F5D061"/><rect x="152" y="74" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="152" y="88" width="8" height="6" rx="1" fill="#0B0F19"/><circle cx="110" cy="30" r="4" fill="#F5D061"/></svg></div>
@@ -373,6 +476,11 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
 </div>
 <div id="home-average-box" class="average-box"><div class="average-left"><div class="average-label">Barcha testlar o‘rtacha natijasi</div><div class="average-value" id="home-average-pct">0%</div></div><div class="average-bar"><div class="average-bar-fill" id="home-average-bar"></div></div></div>
+<div class="leaderboard-card" onclick="openLeaderboard()">
+<div class="lb-icon">🏆</div>
+<div class="lb-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar bilan tanishing</p></div>
+<div class="lb-arrow">›</div>
+</div>
 <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
 <div class="recommended-scroll" id="home-recommended"></div>
 </div>
@@ -385,8 +493,14 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div id="page-result" class="page"><div style="margin-bottom:14px"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button></div><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button></div></div>
 <div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
 <div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Test tahlili</h2></div><div id="review-list"></div></div>
+<div id="page-leaderboard" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('home', document.querySelectorAll('.nav-item')[0])">← Orqaga</button>
+<div class="section-title"><h2>🏆 Reyting</h2><span id="lb-count"></span></div>
+<div id="leaderboard-list"></div>
+</div>
 <div id="page-profile" class="page">
-<div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p><div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div><div id="profile-sub-info" class="sub-info green" style="display:none"></div></div>
+<div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p><div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div><div id="profile-sub-info" class="sub-info green" style="display:none"></div><div id="profile-streak" class="streak-pill" style="display:none">🔥 <span id="streak-count">0</span> kun ketma-ket</div></div>
+<div class="profile-menu-card" onclick="openLeaderboard()"><div class="profile-menu-icon">🏆</div><div class="profile-menu-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar</p></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
 <div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
 <div class="profile-menu-card" onclick="openSupport()"><div class="profile-menu-icon">💬</div><div class="profile-menu-text"><h4>Qo‘llab quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
@@ -786,28 +900,119 @@ function showReview(){
   });
   if(!box.innerHTML)box.innerHTML='<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
 }
-var currentUserStatus={status:'FREE',expires:0,days_left:0};
+var currentUserStatus={status:'FREE',expires:0,days_left:0,streak:0,best_streak:0};
 function updateProfileStatus(){
   var pill=document.getElementById('profile-status-pill'),subInfo=document.getElementById('profile-sub-info');
   var st=currentUserStatus.status,days=currentUserStatus.days_left;
   isGold=(st==='GOLD');
   if(pill){if(st==='GOLD'){pill.className='status-pill gold';pill.textContent='STATUS: 👑 GOLD';}else{pill.className='status-pill free';pill.textContent='STATUS: 🔓 FREE';}}
   if(subInfo){if(st==='GOLD'&&days>0){subInfo.style.display='inline-flex';if(days>=30){subInfo.className='sub-info green';subInfo.textContent='📅 Obuna: '+days+' kun qoldi';}else if(days>3){subInfo.className='sub-info gold';subInfo.textContent='📅 Obuna: '+days+' kun qoldi';}else{subInfo.className='sub-info red';subInfo.textContent='⚠️ Obuna: '+days+' kun qoldi!';}}else subInfo.style.display='none';}
+  var streakPill=document.getElementById('profile-streak');
+  if(streakPill){var s=currentUserStatus.streak||0;if(s>0){streakPill.style.display='inline-flex';document.getElementById('streak-count').textContent=s;}else streakPill.style.display='none';}
   renderFolders('guides-grid',guidesData,false);
   renderFolders('tests-grid',testsData,true);
   renderTestFolderStats();
 }
 function updateExpireBanner(){var banner=document.getElementById('expire-banner'),text=document.getElementById('expire-banner-text');if(!banner)return;var st=currentUserStatus.status,days=currentUserStatus.days_left;if(st==='GOLD'&&days>0&&days<=3){banner.classList.add('show');if(text)text.textContent='Obunangiz tugashiga '+days+' kun qoldi! Statusni yangilang.';}else banner.classList.remove('show');}
-function refreshUserStatus(){fetch('/get-user-status?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(data=>{if(data){currentUserStatus={status:data.status||'FREE',expires:data.expires||0,days_left:data.days_left||0};updateProfileStatus();updateExpireBanner();}}).catch(()=>{});}
+function checkStreakMilestone(streak){
+  if(!streak)return;
+  var milestones=[3,7,14,30,60,100];
+  if(milestones.indexOf(streak)===-1)return;
+  var key='tarxon_streak_shown_'+streak;
+  try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');}catch(e){return;}
+  showCopyToast('🔥 '+streak+' kun ketma-ket o\'qidingiz!');
+}
+function refreshUserStatus(){
+  fetch('/get-user-status?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json()).then(data=>{
+      if(data){
+        currentUserStatus={status:data.status||'FREE',expires:data.expires||0,days_left:data.days_left||0,streak:data.streak||0,best_streak:data.best_streak||0};
+        updateProfileStatus();updateExpireBanner();checkStreakMilestone(currentUserStatus.streak);
+      }
+    }).catch(()=>{});
+}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshUserStatus();loadAttemptsFromServer();}});
 window.addEventListener('focus',refreshUserStatus);
 function openSupport(){try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}}
 function shareApp(){var url='https://t.me/tarixonbot';var text='Buyuk o‘tmish, yorqin kelajak!';var shareUrl='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank');}catch(e){}}
 var copyToastTimer=null;
-function showCopyToast(text){var toast=document.getElementById('copy-toast');if(!toast)return;toast.textContent=text||'✅ Nusxa olindi!';toast.classList.add('show');if(copyToastTimer)clearTimeout(copyToastTimer);copyToastTimer=setTimeout(()=>toast.classList.remove('show'),1800);}
+function showCopyToast(text){var toast=document.getElementById('copy-toast');if(!toast)return;toast.textContent=text||'✅ Nusxa olindi!';toast.classList.add('show');if(copyToastTimer)clearTimeout(copyToastTimer);copyToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
 function fallbackCopy(text,cb){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(cb)cb(ok);}catch(e){if(cb)cb(false);}}
 function copyCardNumber(){var num='4073420083937080';function onCopied(){showCopyToast('✅ Nusxa olindi!');try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');}catch(e){}}try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(num).then(onCopied).catch(()=>fallbackCopy(num,onCopied));else fallbackCopy(num,onCopied);}catch(e){fallbackCopy(num,onCopied);}}
 function openReceiptUpload(){var text=encodeURIComponent("Salom! 👑 GOLD status (100 000 so'm) uchun chek yubormoqchiman.\nID: "+ui+"\nIsm: "+un);var url="https://t.me/TARIXON_BEK?text="+text;try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(url);else window.open(url,'_blank');}catch(e){}}
+
+/* BUGUN TARIXDA */
+var todayHistoryCache=null;
+function loadTodayHistory(){
+  if(todayHistoryCache){renderTodayHistory(todayHistoryCache);return;}
+  fetch('/today-history').then(r=>r.json()).then(d=>{todayHistoryCache=d;renderTodayHistory(d);}).catch(()=>{});
+}
+function renderTodayHistory(d){
+  var card=document.getElementById('home-history-card');
+  if(!card)return;
+  var events=d&&d.events?d.events:[];
+  var fact=d?d.fact:null;
+  var quote=d?d.quote:null;
+  if(!events.length&&!fact){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('hdc-date').textContent=formatDateUz(d.date||'');
+  var box=document.getElementById('hdc-events');box.innerHTML='';
+  if(events.length){
+    events.forEach(e=>{
+      var row=document.createElement('div');row.className='hdc-event';
+      var y=document.createElement('span');y.className='year';y.textContent=e.year?e.year:'—';
+      var t=document.createElement('span');t.textContent=e.text;
+      row.appendChild(y);row.appendChild(t);box.appendChild(row);
+    });
+  }else if(fact){
+    var f=document.createElement('div');f.className='hdc-fact';f.textContent='💡 '+fact;box.appendChild(f);
+    if(quote){var q=document.createElement('div');q.className='hdc-quote';q.textContent='“'+quote+'”';box.appendChild(q);}
+  }
+}
+function formatDateUz(md){
+  if(!md)return '';
+  var parts=md.split('-');if(parts.length!==2)return md;
+  var m=parseInt(parts[0],10),d=parseInt(parts[1],10);
+  var months=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+  return d+' '+months[m-1];
+}
+
+/* LEADERBOARD */
+function escapeHtml(text){if(!text)return '';var div=document.createElement('div');div.textContent=text;return div.innerHTML;}
+function openLeaderboard(){
+  showPage('leaderboard',document.querySelectorAll('.nav-item')[0]);
+  var box=document.getElementById('leaderboard-list');
+  box.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-gray)">Yuklanmoqda...</div>';
+  fetch('/get-leaderboard?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json()).then(d=>{renderLeaderboard(d.leaderboard||[],d.my_rank,d.my_score);})
+    .catch(()=>{box.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-gray)">Yuklab bo\'lmadi</div>';});
+}
+function renderLeaderboard(list,myRank,myScore){
+  var box=document.getElementById('leaderboard-list');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-gray)">Hozircha reyting bo\'sh. Kamida 3 ta test ishlang!</div>';return;}
+  list.forEach((u,idx)=>{
+    var isMe=String(u.uid)===String(ui);
+    var medal=idx===0?'🥇':idx===1?'🥈':idx===2?'🥉':(idx+1)+'.';
+    var div=document.createElement('div');
+    div.className='lb-item'+(isMe?' me':'');
+    div.innerHTML='<div class="lb-rank">'+medal+'</div>'+
+      '<div class="lb-info"><div class="lb-name">'+escapeHtml(u.name)+(isMe?' <span class="lb-you">(siz)</span>':'')+'</div>'+
+      '<div class="lb-stats">'+u.attempts+' ta test · o\'rtacha '+u.avg+'%</div></div>'+
+      '<div class="lb-avg">'+u.avg+'%</div>';
+    box.appendChild(div);
+  });
+  if(myRank&&myRank>10&&myScore){
+    var sep=document.createElement('div');sep.style.cssText='text-align:center;color:var(--text-gray);font-size:12px;margin:10px 0';sep.textContent='...';box.appendChild(sep);
+    var meDiv=document.createElement('div');meDiv.className='lb-item me';
+    meDiv.innerHTML='<div class="lb-rank">'+myRank+'.</div>'+
+      '<div class="lb-info"><div class="lb-name">'+escapeHtml(myScore.name)+' <span class="lb-you">(siz)</span></div>'+
+      '<div class="lb-stats">'+myScore.attempts+' ta test · o\'rtacha '+myScore.avg+'%</div></div>'+
+      '<div class="lb-avg">'+myScore.avg+'%</div>';
+    box.appendChild(meDiv);
+  }
+  var countEl=document.getElementById('lb-count');if(countEl)countEl.textContent=list.length+' o\'quvchi';
+}
+
 function updateHomePage(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
   var agt=document.getElementById('home-active-guide-title');
@@ -828,6 +1033,7 @@ function updateHomePage(){
   selected.forEach(it=>{var card=document.createElement('div');card.className='rec-card';card.innerHTML='<div class="badge-open">'+it.pct+'%</div><div class="rec-title">'+it.title+'</div><div class="icon-big">📜</div>';card.onclick=()=>{currentBook=it.book;openIntro(it.idx);};recBox.appendChild(card);});
   if(!selected.length)recBox.innerHTML='<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
   updateExpireBanner();
+  loadTodayHistory();
 }
 function continueLastPdf(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
@@ -839,6 +1045,7 @@ function continueLastPdf(){
 renderFolders('guides-grid',guidesData,false);
 renderFolders('tests-grid',testsData,true);
 loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();refreshUserStatus();loadAttemptsFromServer();
+loadTodayHistory();
 restoreTestBookFromServer(bookName=>{if(bookName&&testBooks[bookName]){activeTestBook=bookName;testIsOpen=true;}});
 </script>
 </body></html>
@@ -913,9 +1120,15 @@ async def handle_get_book(request: web.Request) -> web.Response:
 
 async def handle_get_user_status(request: web.Request) -> web.Response:
     try:
-        return web.json_response(get_user_status_data(request.query.get("user_id", "0")))
+        uid = str(request.query.get("user_id", "0"))
+        data = get_user_status_data(uid)
+        u_info = users.get(uid, {})
+        if not isinstance(u_info, dict): u_info = {}
+        data["streak"] = int(u_info.get("streak", 0))
+        data["best_streak"] = int(u_info.get("best_streak", 0))
+        return web.json_response(data)
     except Exception:
-        return web.json_response({"status": "FREE", "expires": 0, "days_left": 0}, status=400)
+        return web.json_response({"status": "FREE", "expires": 0, "days_left": 0, "streak": 0, "best_streak": 0}, status=400)
 
 async def handle_register_user(request: web.Request) -> web.Response:
     try:
@@ -960,6 +1173,68 @@ async def handle_get_attempts(request: web.Request) -> web.Response:
     except Exception:
         return web.json_response({"attempts": {}})
 
+async def handle_today_history(request: web.Request) -> web.Response:
+    try:
+        uzb_now = datetime.now(UZB_TZ)
+        key = uzb_now.strftime("%m-%d")
+        events = HISTORY_DATES.get(key, [])
+        if not events:
+            day_of_year = uzb_now.timetuple().tm_yday
+            fact_idx = day_of_year % len(HISTORY_FACTS)
+            quote_idx = day_of_year % len(HISTORY_QUOTES)
+            return web.json_response({
+                "date": key,
+                "events": [],
+                "fact": HISTORY_FACTS[fact_idx],
+                "quote": HISTORY_QUOTES[quote_idx],
+            })
+        return web.json_response({"date": key, "events": events})
+    except Exception as e:
+        return web.json_response({"date": "", "events": [], "error": str(e)}, status=400)
+
+async def handle_get_leaderboard(request: web.Request) -> web.Response:
+    try:
+        my_uid = str(request.query.get("user_id", "0"))
+        now_ts = int(time.time())
+        cutoff = now_ts - 30 * 86400
+        scores = []
+        for uid, u_att in attempts.items():
+            if not isinstance(u_att, dict): continue
+            u_info = users.get(str(uid), {})
+            if not isinstance(u_info, dict): u_info = {}
+            if u_info.get("blocked"): continue
+            total = 0
+            total_pct = 0
+            for key, lst in u_att.items():
+                if not isinstance(lst, list): continue
+                for a in lst:
+                    if not isinstance(a, dict): continue
+                    ts = attempt_ts(a)
+                    if ts < cutoff: continue
+                    if isinstance(a.get("pct"), (int, float)):
+                        total += 1
+                        total_pct += a["pct"]
+            if total < 3: continue
+            avg = round(total_pct / total)
+            scores.append({
+                "uid": str(uid),
+                "name": u_info.get("name", "Foydalanuvchi"),
+                "attempts": total,
+                "avg": avg,
+            })
+        scores.sort(key=lambda x: (-x["avg"], -x["attempts"]))
+        my_rank = None
+        my_score = None
+        for i, s in enumerate(scores):
+            if s["uid"] == my_uid:
+                my_rank = i + 1
+                my_score = s
+                break
+        top = scores[:10]
+        return web.json_response({"leaderboard": top, "my_rank": my_rank, "my_score": my_score})
+    except Exception as e:
+        return web.json_response({"leaderboard": [], "error": str(e)}, status=400)
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
@@ -973,6 +1248,8 @@ async def start_web_server():
     app.router.add_get("/register-user", handle_register_user)
     app.router.add_post("/save-attempt", handle_save_attempt)
     app.router.add_get("/get-attempts", handle_get_attempts)
+    app.router.add_get("/today-history", handle_today_history)
+    app.router.add_get("/get-leaderboard", handle_get_leaderboard)
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
@@ -1037,11 +1314,6 @@ DAILY_REMINDERS = [
 ]
 
 async def background_status_task():
-    """Har 10 daqiqada tekshiradi:
-    1) Muddati tugagan GOLD larni FREE ga o'tkazadi
-    2) Har kuni 08:00 da GOLD tugashiga <=3 kun qolganlarga ogohlantirish yuboradi
-    3) Har kuni 08:00 va 20:00 da barcha foydalanuvchilarga motivatsion eslatma yuboradi
-    """
     while True:
         try:
             now_ts = int(time.time())
@@ -1201,9 +1473,19 @@ async def status_cmd(message: types.Message):
         await message.answer("❌ Foydalanish: <code>/status 1070302014</code>")
         return
     st = get_user_status_data(target_id)
+    u_info = users.get(str(target_id), {})
+    if not isinstance(u_info, dict): u_info = {}
     blocked = " ⛔BLOCKED" if is_blocked(target_id) else ""
     att_count = user_attempts_count(target_id)
-    await message.answer(f"👤 ID: <code>{target_id}</code>\nStatus: <b>{st['status']}</b>\nQolgan kun: <b>{st['days_left']}</b>\nTest urinishlari: <b>{att_count}</b>{blocked}")
+    streak = int(u_info.get("streak", 0))
+    best = int(u_info.get("best_streak", 0))
+    await message.answer(
+        f"👤 ID: <code>{target_id}</code>\n"
+        f"Status: <b>{st['status']}</b>\n"
+        f"Qolgan kun: <b>{st['days_left']}</b>\n"
+        f"🔥 Streak: <b>{streak} kun</b> (rekord: {best})\n"
+        f"Test urinishlari: <b>{att_count}</b>{blocked}"
+    )
 
 @dp.message(Command("users"))
 async def users_cmd(message: types.Message):
@@ -1221,7 +1503,9 @@ async def users_cmd(message: types.Message):
         blk = " ⛔BLOCKED" if u.get("blocked") else ""
         name = u.get("name", "Foydalanuvchi")
         att_count = user_attempts_count(uid)
-        lines.append(f"{idx}. <code>{uid}</code> — {name} — {st_txt}{days} — 🎯{att_count}{blk}")
+        streak = int(u.get("streak", 0))
+        streak_txt = f" — 🔥{streak}" if streak >= 2 else ""
+        lines.append(f"{idx}. <code>{uid}</code> — {name} — {st_txt}{days} — 🎯{att_count}{streak_txt}{blk}")
     chunks, cur = [], ""
     for line in lines:
         if len(cur) + len(line) + 1 > 3500:
@@ -1245,6 +1529,9 @@ async def stats_cmd(message: types.Message):
     active_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= day_ago)
     active_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= week_ago)
     blocked_count = sum(1 for u in users.values() if isinstance(u, dict) and u.get("blocked"))
+
+    active_streak = sum(1 for u in users.values() if isinstance(u, dict) and int(u.get("streak", 0)) >= 2)
+    max_streak = max((int(u.get("streak", 0)) for u in users.values() if isinstance(u, dict)), default=0)
 
     gold_count = 0
     for uid in users:
@@ -1283,6 +1570,9 @@ async def stats_cmd(message: types.Message):
         f"• Bu hafta: <b>{joined_week}</b>\n"
         f"• Faol (bugun): <b>{active_today}</b>\n"
         f"• Faol (hafta): <b>{active_week}</b>\n\n"
+        f"🔥 <b>Faollik</b>\n"
+        f"• Streak ≥ 2 kun: <b>{active_streak}</b>\n"
+        f"• Eng uzun streak: <b>{max_streak} kun</b>\n\n"
         f"👑 <b>Statuslar</b>\n"
         f"• GOLD: <b>{gold_count}</b>\n"
         f"• FREE: <b>{free_count}</b>\n"
