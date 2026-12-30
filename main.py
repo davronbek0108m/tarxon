@@ -884,25 +884,29 @@ var timelineData = __TIMELINE_DATA__;
 
 var userBookmarks = {};
 function loadBookmarks(){
-  fetch('/get-bookmarks?user_id='+encodeURIComponent(ui))
-    .then(r=>r.json())
-    .then(d=>{ userBookmarks = d.bookmarks || {}; refreshBookmarkIcons(); })
-    .catch(()=>{});
+  return fetch('/get-bookmarks?user_id='+encodeURIComponent(ui))
+    .then(r=>{if(!r.ok)throw new Error('Saqlanganlarni yuklab bo\'lmadi');return r.json();})
+    .then(d=>{ userBookmarks = d.bookmarks && typeof d.bookmarks==='object' ? d.bookmarks : {}; refreshBookmarkIcons(); return userBookmarks; })
+    .catch(()=>userBookmarks);
 }
 function toggleBookmark(type, key, name, data){
+  if(!key || !ui || ui==='0'){showCopyToast('❌ Foydalanuvchi aniqlanmadi');return Promise.resolve(false);}
   var existing = userBookmarks[key];
   var action = existing ? 'remove' : 'add';
-  fetch('/bookmark', {
+  return fetch('/bookmark', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ user_id: ui, action: action, type: type, key: key, name: name, data: data || {} })
   }).then(r=>r.json()).then(d=>{
     if(d.ok){
-      userBookmarks = d.bookmarks || {};
+      userBookmarks = d.bookmarks && typeof d.bookmarks==='object' ? d.bookmarks : {};
       refreshBookmarkIcons();
       showCopyToast(existing ? '🗑 O\'chirildi' : '❤️ Saqlandi');
+      if(document.getElementById('page-bookmarks').classList.contains('active')) renderBookmarks();
+      return true;
     }
-  }).catch(()=>{});
+    showCopyToast('❌ Saqlash amalga oshmadi'); return false;
+  }).catch(()=>{showCopyToast('❌ Saqlashda xatolik');return false;});
 }
 function refreshBookmarkIcons(){
   document.querySelectorAll('.bm-btn[data-bm-key]').forEach(btn=>{
@@ -996,23 +1000,47 @@ function openTopicSearch(book, idx){
   setTimeout(()=>openIntro(idx), 50);
 }
 
-function openBookmarks(){ showPage('bookmarks'); renderBookmarks(); }
+function openBookmarks(){
+  showPage('bookmarks');
+  var box=document.getElementById('bookmarks-list');
+  box.innerHTML='<div class="search-empty">🔄 Saqlanganlar yuklanmoqda...</div>';
+  loadBookmarks().then(renderBookmarks);
+}
 function renderBookmarks(){
   var box = document.getElementById('bookmarks-list');
-  var keys = Object.keys(userBookmarks);
-  if(!keys.length){ box.innerHTML = '<div class="search-empty">🔖 Hali saqlangan narsalar yo\'q<br><br>Mavzu yoki PDF yonidagi ❤️ tugmasini bosing</div>'; return; }
+  if(!box)return;
+  var keys = Object.keys(userBookmarks||{}).filter(k=>userBookmarks[k]&&typeof userBookmarks[k]==='object');
+  if(!keys.length){ box.innerHTML = '<div class="search-empty">🔖 Hali saqlangan narsalar yo\'q<br><br>Papkadagi mavzu yonidagi 🤍 tugmasini bosing</div>'; return; }
   keys.sort((a,b)=>((userBookmarks[b].ts||0)-(userBookmarks[a].ts||0)));
-  var html = '';
+  box.innerHTML='';
   keys.forEach(k=>{
-    var b = userBookmarks[k];
-    var icon = b.type === 'pdf' ? '📜' : '📝';
-    var sub = b.type === 'pdf' ? 'PDF qo\'llanma' : (b.data && b.data.book ? b.data.book : 'Mavzu');
-    html += '<div class="search-item" onclick="openBookmarkItem(\''+escapeHtml(k).replace(/'/g,"\\'")+'\')"><div class="search-item-icon">'+icon+'</div><div class="search-item-info"><div class="search-item-title">'+escapeHtml(b.name||'')+'</div><div class="search-item-sub">'+escapeHtml(sub)+'</div></div><button class="bm-btn saved" onclick="event.stopPropagation();removeBookmark(\''+escapeHtml(k).replace(/'/g,"\\'")+'\')">❤️</button></div>';
+    var b=userBookmarks[k]||{}, isPdf=b.type==='pdf';
+    var item=document.createElement('div'); item.className='search-item';
+    var ico=document.createElement('div');ico.className='search-item-icon';ico.textContent=isPdf?'📜':'📝';
+    var info=document.createElement('div');info.className='search-item-info';
+    var title=document.createElement('div');title.className='search-item-title';title.textContent=b.name||'Nomsiz test';
+    var sub=document.createElement('div');sub.className='search-item-sub';sub.textContent=isPdf?'PDF qo\'llanma':(b.data&&b.data.book?b.data.book:'Mavzu');
+    info.appendChild(title);info.appendChild(sub);
+    var btn=document.createElement('button');btn.className='bm-btn saved';btn.type='button';btn.textContent='❤️';
+    btn.onclick=function(e){e.stopPropagation();removeBookmark(k);};
+    item.appendChild(ico);item.appendChild(info);item.appendChild(btn);
+    item.onclick=function(){openBookmarkItem(k);};
+    box.appendChild(item);
   });
-  box.innerHTML = html;
 }
-function removeBookmark(k){ var b = userBookmarks[k]; if(!b) return; toggleBookmark(b.type, k, b.name, b.data); setTimeout(renderBookmarks, 300); }
-function openBookmarkItem(k){ var b = userBookmarks[k]; if(!b) return; if(b.type==='pdf') openPdfSearch(b.name); else { var d = b.data||{}; openTopicSearch(d.book||b.name, d.idx||0); } }
+function removeBookmark(k){
+  var b=userBookmarks[k];if(!b)return;
+  toggleBookmark(b.type||'topic',k,b.name||'',b.data||{});
+}
+function openBookmarkItem(k){
+  var b=userBookmarks[k];if(!b)return;
+  if(b.type==='pdf'){openPdfSearch(b.name);return;}
+  var d=b.data||{}, book=d.book||b.name, idx=Number(d.idx);
+  if(!book || !Number.isInteger(idx) || !testBooks[book] || !testBooks[book][idx]){
+    showCopyToast('❌ Test topilmadi');return;
+  }
+  openTopicSearch(book,idx);
+}
 
 function openUserStats(){
   showPage('user-stats', document.querySelectorAll('.nav-item')[3]);
@@ -1384,8 +1412,24 @@ function openBook(bookName){
     var color=pct>=70?'#22C55E':pct>=40?'#E5B84B':'#EF4444';
     var bmKey=bookmarkKeyForTopic(bookName,idx), isSaved=!!userBookmarks[bmKey];
     var div=document.createElement('div');div.className='topic-item';
-    div.innerHTML='<div class="topic-top"><span class="topic-icon">📝</span><div style="flex:1;min-width:0"><div class="topic-name">'+escapeHtml(topic.title)+'</div><div class="topic-count">'+topic.questions.length+' savol</div></div><button class="bm-btn '+(isSaved?'saved':'')+'" data-bm-key="'+escapeHtml(bmKey)+'" onclick="event.stopPropagation();toggleBookmark(\'topic\',\''+escapeHtml(bmKey)+'\',\''+escapeHtml(topic.title).replace(/'/g,"\\'")+'\',{book:\''+escapeHtml(bookName).replace(/'/g,"\\'")+'\',idx:'+idx+'})">'+(isSaved?'❤️':'🤍')+'</button></div><div class="topic-progress"><div class="topic-progress-top"><div class="topic-progress-pct" style="color:'+color+'">'+pct+'%</div></div><div class="topic-progress-bar"><div class="topic-progress-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
-    div.onclick=()=>openIntro(idx); list.appendChild(div);
+    var top=document.createElement('div');top.className='topic-top';
+    var ico=document.createElement('span');ico.className='topic-icon';ico.textContent='📝';
+    var info=document.createElement('div');info.style.cssText='flex:1;min-width:0';
+    var title=document.createElement('div');title.className='topic-name';title.textContent=topic.title||'Nomsiz mavzu';
+    var count=document.createElement('div');count.className='topic-count';count.textContent=(topic.questions||[]).length+' savol';
+    info.appendChild(title);info.appendChild(count);
+    var save=document.createElement('button');save.type='button';save.className='bm-btn'+(isSaved?' saved':'');save.setAttribute('data-bm-key',bmKey);save.textContent=isSaved?'❤️':'🤍';
+    save.title=isSaved?'Saqlanganlardan olib tashlash':'Saqlanganlarga qo\'shish';
+    save.onclick=function(e){e.stopPropagation();toggleBookmark('topic',bmKey,topic.title||'Nomsiz mavzu',{book:bookName,idx:idx});};
+    top.appendChild(ico);top.appendChild(info);top.appendChild(save);
+    var progress=document.createElement('div');progress.className='topic-progress';
+    var progressTop=document.createElement('div');progressTop.className='topic-progress-top';
+    var pctEl=document.createElement('div');pctEl.className='topic-progress-pct';pctEl.style.color=color;pctEl.textContent=pct+'%';progressTop.appendChild(pctEl);
+    var bar=document.createElement('div');bar.className='topic-progress-bar';
+    var fill=document.createElement('div');fill.className='topic-progress-fill';fill.style.width=pct+'%';fill.style.background=color;bar.appendChild(fill);
+    progress.appendChild(progressTop);progress.appendChild(bar);
+    div.appendChild(top);div.appendChild(progress);
+    div.onclick=function(){openIntro(idx);};list.appendChild(div);
   });
   switchPage('topics');
 }
