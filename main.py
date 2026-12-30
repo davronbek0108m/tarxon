@@ -6,6 +6,7 @@ import time
 import threading
 import math
 import random
+import hashlib
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, quote
 import aiohttp
@@ -51,16 +52,21 @@ LAST_BOOKS_FILE = "last_books.json"
 USER_STATUS_FILE = "user_status.json"
 USERS_FILE = "users.json"
 ATTEMPTS_FILE = "attempts.json"
+BOOKMARKS_FILE = "bookmarks.json"
+WRONG_ANSWERS_FILE = "wrong_answers.json"
 
 last_pages = {}
 last_books = {}
 user_status = {}
 users = {}
 attempts = {}
+bookmarks = {}
+wrong_answers = {}
 
 SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
 UZB_TZ = timezone(timedelta(hours=5))
+SRS_INTERVALS = [1, 3, 7, 14, 30, 60]
 
 HISTORY_DATES = {
     "01-14": [{"year": 1992, "text": "O'zbekiston Respublikasida Vatan himoyachilari kuni."}],
@@ -105,7 +111,49 @@ HISTORY_QUOTES = [
     "Tarix — bu avlodlar xotirasi.",
     "Buyuk xalqning tarixi — buyuk saboqlar to'plami.",
     "Tarixni unutgan xalq — qayta yoziladi.",
-    "O'tmish — bugunning kaliti, kelajak — bugunning mevasi.",
+    "O'tmish — bugunning kaliti, kelakajak — bugunning mevasi.",
+]
+
+TIMELINE_DATA = [
+    {"id": "baqtriya", "period": "Mil.avv. 3000-327", "title": "Baqtriya va So'g'diyona",
+     "desc": "O'rta Osiyoning ilk davlatlari. Zardushtiylik vatani. Baqtriya poytaxti — Balx, So'g'diyona — Samarqand.",
+     "territory": {"cx": 200, "cy": 160, "rx": 55, "ry": 45, "color": "#8B5CF6"}},
+    {"id": "ahamoniylar", "period": "Mil.avv. 550-330", "title": "Ahamoniylar imperiyasi",
+     "desc": "Buyuk Kir tomonidan asos solingan ulkan imperiya. O'rta Osiyo uning tarkibiga kirgan.",
+     "territory": {"cx": 190, "cy": 150, "rx": 95, "ry": 70, "color": "#F59E0B"}},
+    {"id": "iskandar", "period": "Mil.avv. 330-150", "title": "Iskandar Zulqarnayn davri",
+     "desc": "Makedoniyalik Iskandar O'rta Osiyoni egalladi. Yunon-Baqtriya davlati tashkil topdi.",
+     "territory": {"cx": 185, "cy": 155, "rx": 80, "ry": 65, "color": "#3B82F6"}},
+    {"id": "kushon", "period": "I-III asrlar", "title": "Kushon podsholigi",
+     "desc": "Buyuk ipak yo'li gullagan davr. Budda dini Markaziy Osiyoga tarqaldi. Poytaxt — Qanishka shahri.",
+     "territory": {"cx": 200, "cy": 155, "rx": 85, "ry": 60, "color": "#10B981"}},
+    {"id": "turk", "period": "VI-VIII asrlar", "title": "Turk xoqonligi",
+     "desc": "G'arbiy Turk xoqonligi davrida savdo va madaniyat rivojlandi. So'g'd savdogarlari mashhur edi.",
+     "territory": {"cx": 195, "cy": 145, "rx": 100, "ry": 70, "color": "#EC4899"}},
+    {"id": "somoniylar", "period": "819-999", "title": "Somoniylar davlati",
+     "desc": "O'rta Osiyo va Eronni birlashtirgan buyuk davlat. Buxoro — ilmiy va madaniy markaz. Al-Xorazmiy, Ibn Sino, Beruniy yashagan.",
+     "territory": {"cx": 190, "cy": 145, "rx": 110, "ry": 75, "color": "#E5B84B"}},
+    {"id": "qoraxoniylar", "period": "XI-XII asrlar", "title": "Qoraxoniylar va Saljuqiylar",
+     "desc": "Turkiy sulolalar hukm surdi. O'rta Osiyo islom madaniyati markaziga aylandi.",
+     "territory": {"cx": 195, "cy": 150, "rx": 105, "ry": 70, "color": "#F97316"}},
+    {"id": "mongol", "period": "XIII asr", "title": "Mo'g'ul bosqini",
+     "desc": "Chingizxon qo'shinlari O'rta Osiyoni egalladi. Shaharlar vayron qilindi. Keyinchalik Chig'atoy ulusi tashkil topdi.",
+     "territory": {"cx": 200, "cy": 145, "rx": 130, "ry": 85, "color": "#EF4444"}},
+    {"id": "temur", "period": "1370-1405", "title": "Amir Temur saltanati",
+     "desc": "Buyuk Sohibqiron imperiyasi — Hindiston, Eron, Kichik Osiyodan Xitoy chegaralarigacha cho'zilgan. Poytaxt — Samarqand.",
+     "territory": {"cx": 195, "cy": 145, "rx": 140, "ry": 95, "color": "#E5B84B"}},
+    {"id": "temuriylar", "period": "1405-1507", "title": "Temuriylar davri",
+     "desc": "Mirzo Ulug'bek — astronom, Husayn Boyqaro — madaniyat homiysi. Hirot va Samarqand — ilm markazlari.",
+     "territory": {"cx": 195, "cy": 150, "rx": 100, "ry": 70, "color": "#6366F1"}},
+    {"id": "xonliklar", "period": "1500-1920", "title": "Xiva, Buxoro, Qo'qon xonliklari",
+     "desc": "Uch buyuk xonlik mavjud bo'ldi. XIX asrda Rossiya imperiyasi tomonidan bosib olindi.",
+     "territory": {"cx": 195, "cy": 155, "rx": 90, "ry": 65, "color": "#22C55E"}},
+    {"id": "ssr", "period": "1924-1991", "title": "O'zbekiston SSR",
+     "desc": "Sovet davri. 1924-yilda tashkil topdi. 1991-yil mustaqillik e'lon qilindi.",
+     "territory": {"cx": 200, "cy": 155, "rx": 75, "ry": 55, "color": "#64748B"}},
+    {"id": "mustaqil", "period": "1991-hozir", "title": "Mustaqil O'zbekiston",
+     "desc": "1991-yil 31-avgust — Mustaqillik e'loni. O'zbekiston BMT, SHHT, MDH a'zosi.",
+     "territory": {"cx": 200, "cy": 155, "rx": 70, "ry": 50, "color": "#22C55E"}},
 ]
 
 if FIREBASE_CONFIG and FIREBASE_URL:
@@ -165,31 +213,47 @@ def save_user_attempts(uid):
     save_json(ATTEMPTS_FILE, attempts)
     fb_save_async(f"attempts/{uid}", attempts.get(str(uid), {}))
 
+def save_bookmarks():
+    save_json(BOOKMARKS_FILE, bookmarks)
+    fb_save_async("bookmarks", bookmarks)
+
+def save_wrong():
+    save_json(WRONG_ANSWERS_FILE, wrong_answers)
+    fb_save_async("wrong_answers", wrong_answers)
+
 async def load_all_state():
-    global last_pages, last_books, user_status, users, attempts
-    for fn, key in ((LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"), (USER_STATUS_FILE, "status"), (USERS_FILE, "users"), (ATTEMPTS_FILE, "attempts")):
+    global last_pages, last_books, user_status, users, attempts, bookmarks, wrong_answers
+    files = [
+        (LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"),
+        (USER_STATUS_FILE, "status"), (USERS_FILE, "users"),
+        (ATTEMPTS_FILE, "attempts"), (BOOKMARKS_FILE, "bookmarks"),
+        (WRONG_ANSWERS_FILE, "wrong_answers"),
+    ]
+    for fn, key in files:
         try:
             if os.path.exists(fn):
                 with open(fn, "r", encoding="utf-8") as f:
-                    d = json.load(f)
-                if key == "pages": last_pages = d or {}
-                elif key == "books": last_books = d or {}
-                elif key == "status": user_status = d or {}
-                elif key == "users": users = d or {}
-                elif key == "attempts": attempts = d or {}
+                    d = json.load(f) or {}
+                if key == "pages": last_pages = d
+                elif key == "books": last_books = d
+                elif key == "status": user_status = d
+                elif key == "users": users = d
+                elif key == "attempts": attempts = d
+                elif key == "bookmarks": bookmarks = d
+                elif key == "wrong_answers": wrong_answers = d
         except Exception:
             pass
     if firebase_admin._apps:
-        rp = await asyncio.to_thread(fb_load, "pages", None)
-        rb = await asyncio.to_thread(fb_load, "books", None)
-        rs = await asyncio.to_thread(fb_load, "status", None)
-        ru = await asyncio.to_thread(fb_load, "users", None)
-        ra = await asyncio.to_thread(fb_load, "attempts", None)
-        if isinstance(rp, dict): last_pages = rp
-        if isinstance(rb, dict): last_books = rb
-        if isinstance(rs, dict): user_status = rs
-        if isinstance(ru, dict): users = ru
-        if isinstance(ra, dict): attempts = ra
+        for key in ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers"):
+            r = await asyncio.to_thread(fb_load, key, None)
+            if isinstance(r, dict):
+                if key == "pages": last_pages = r
+                elif key == "books": last_books = r
+                elif key == "status": user_status = r
+                elif key == "users": users = r
+                elif key == "attempts": attempts = r
+                elif key == "bookmarks": bookmarks = r
+                elif key == "wrong_answers": wrong_answers = r
 
 def get_user_status_data(user_id):
     key = str(user_id)
@@ -226,7 +290,6 @@ def register_user(user_id, name, username=None):
         u["joined"] = now_ts
     u["last_seen"] = now_ts
 
-    # Streak logic
     uzb_now = datetime.now(UZB_TZ)
     today_str = uzb_now.strftime("%Y-%m-%d")
     yesterday_str = (uzb_now - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -276,6 +339,10 @@ def user_attempts_count(uid):
         if isinstance(lst, list): total += len(lst)
     return total
 
+def q_hash(book, topic_idx, q_idx, q_text):
+    s = f"{book}|{topic_idx}|{q_idx}|{q_text}"
+    return hashlib.md5(s.encode("utf-8")).hexdigest()[:16]
+
 HTML_PAGE = r'''<!DOCTYPE html>
 <html lang="uz"><head>
 <meta charset="UTF-8">
@@ -289,7 +356,7 @@ HTML_PAGE = r'''<!DOCTYPE html>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none;}
 body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;min-height:100vh;}
 .page{display:none}.page.active{display:block}
-.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px}
+.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
 .header-left .brand{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:8px}
 .header-left h1{font-size:26px;line-height:1.2}
 .avatar{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:#1B2338;display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -311,11 +378,9 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .folder-card{background:#102A1A;border:1px solid #1F4A2D;border-radius:12px;padding:14px 12px;color:#D6F5DF;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
 .f-icon{font-size:20px}.f-name{font-size:13px;font-weight:600;line-height:1.3}
-.f-icon:empty{display:none}
 #tests-grid{grid-template-columns:1fr 1fr;gap:10px}
 #tests-grid .folder-card{padding:12px 10px;gap:8px;align-items:center}
 #tests-grid .f-name{white-space:normal;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;}
-#tests-grid .folder-card.locked .lock-ic{right:6px;top:6px;font-size:12px}
 .folder-card.locked{background:#1A1A1A;border:1px solid #2A2A2A;color:#666;opacity:.75}
 .folder-card.locked .f-name{color:#888}
 .folder-card.locked .lock-ic{position:absolute;right:8px;top:8px;font-size:14px}
@@ -430,8 +495,6 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .tip-icon{font-size:26px;flex-shrink:0;line-height:1}
 .tip-text h4{font-size:15px;font-weight:700;margin-bottom:5px;color:#fff}
 .tip-text p{font-size:13px;color:var(--text-gray);line-height:1.45}
-
-/* BUGUN TARIXDA CARD */
 .history-date-card{background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%);border:1px solid rgba(229,184,75,.25);border-radius:20px;padding:16px 18px;margin-bottom:20px}
 .history-date-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .hdc-icon{font-size:18px}
@@ -442,28 +505,102 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .hdc-event .year{color:var(--gold);font-weight:800;min-width:42px;flex-shrink:0}
 .hdc-quote{font-size:13px;color:var(--text-gray);font-style:italic;line-height:1.5;margin-top:6px}
 .hdc-fact{font-size:13px;color:#D6F5DF;line-height:1.5;margin-bottom:6px}
-
-/* STREAK PILL */
 .streak-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.35);font-size:13px;font-weight:800;margin-top:8px}
-
-/* LEADERBOARD */
 .leaderboard-card{background:linear-gradient(135deg,#2A2208 0%,#1A1405 100%);border:1px solid rgba(229,184,75,.45);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:20px}
-.lb-icon{font-size:28px}
-.lb-text{flex:1}
-.lb-text h4{font-size:16px;font-weight:800;color:var(--gold);margin-bottom:2px}
-.lb-text p{font-size:12px;color:var(--text-gray)}
-.lb-arrow{font-size:20px;color:var(--gold)}
+.lb-icon{font-size:28px}.lb-text{flex:1}.lb-text h4{font-size:16px;font-weight:800;color:var(--gold);margin-bottom:2px}.lb-text p{font-size:12px;color:var(--text-gray)}.lb-arrow{font-size:20px;color:var(--gold)}
 .lb-item{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .lb-item.me{background:linear-gradient(135deg,#2A2208 0%,#1A1405 100%);border-color:rgba(229,184,75,.5)}
 .lb-rank{font-size:20px;font-weight:800;min-width:32px;text-align:center;color:var(--gold)}
-.lb-info{flex:1;min-width:0}
-.lb-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-you{font-size:11px;color:var(--gold);font-weight:600}
-.lb-stats{font-size:11px;color:var(--text-gray);margin-top:2px}
-.lb-avg{font-size:18px;font-weight:800;color:var(--gold)}
+.lb-info{flex:1;min-width:0}.lb-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-you{font-size:11px;color:var(--gold);font-weight:600}.lb-stats{font-size:11px;color:var(--text-gray);margin-top:2px}.lb-avg{font-size:18px;font-weight:800;color:var(--gold)}
+
+/* ============ YANGI: SEARCH ============ */
+.search-bar{display:flex;align-items:center;background:#131A2A;border:1px solid #1F2A3D;border-radius:16px;padding:4px 4px 4px 14px;margin-bottom:20px;gap:8px}
+.search-bar input{flex:1;background:transparent;border:none;color:#fff;font-size:15px;padding:10px 0;outline:none}
+.search-bar input::placeholder{color:#5A6478}
+.search-icon{font-size:16px;color:var(--text-gray)}
+.search-clear{background:rgba(239,68,68,.15);color:#EF4444;border:none;width:36px;height:36px;border-radius:10px;font-size:14px;cursor:pointer;display:none}
+.search-clear.show{display:flex;align-items:center;justify-content:center}
+.search-section-title{font-size:13px;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px}
+.search-item{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.search-item:hover{border-color:rgba(229,184,75,.4)}
+.search-item-icon{font-size:22px;flex-shrink:0}
+.search-item-info{flex:1;min-width:0}
+.search-item-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis}
+.search-item-sub{font-size:12px;color:var(--text-gray)}
+.search-empty{text-align:center;padding:40px 20px;color:var(--text-gray);font-size:14px}
+
+/* ============ YANGI: BOOKMARK ============ */
+.bm-btn{background:transparent;border:none;color:var(--text-gray);font-size:20px;cursor:pointer;padding:4px;flex-shrink:0;transition:transform .15s}
+.bm-btn.saved{color:#EF4444}
+.bm-btn:active{transform:scale(1.2)}
+.topic-top .bm-btn{margin-left:auto}
+.pdf-topbar-bm{position:absolute;top:12px;right:120px;z-index:20;background:rgba(11,15,25,.75);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+
+/* ============ YANGI: USER STATS ============ */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat-box{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:18px;text-align:center}
+.stat-box .val{font-size:26px;font-weight:900;color:var(--gold);line-height:1}
+.stat-box .lbl{font-size:12px;color:var(--text-gray);margin-top:6px;font-weight:600}
+.stat-box.green .val{color:#22C55E}
+.stat-box.red .val{color:#EF4444}
+.chart-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:16px;margin-bottom:18px}
+.chart-title{font-size:13px;font-weight:700;color:var(--text-gray);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
+.chart-svg{width:100%;height:140px}
+.chart-label{font-size:10px;fill:#8A94A6}
+.book-stat-row{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.book-stat-name{font-size:14px;font-weight:700;flex:1;margin-right:10px}
+.book-stat-pct{font-size:18px;font-weight:800;color:var(--gold)}
+.strong-weak{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.sw-box{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:14px;text-align:center}
+.sw-box.strong{border-color:rgba(34,197,94,.4)}
+.sw-box.weak{border-color:rgba(239,68,68,.4)}
+.sw-icon{font-size:24px;margin-bottom:6px}
+.sw-label{font-size:11px;color:var(--text-gray);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.sw-name{font-size:13px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
+.sw-pct{font-size:15px;font-weight:800;color:var(--gold)}
+
+/* ============ YANGI: WRONG ANSWERS ============ */
+.wrong-card{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:16px;margin-bottom:12px}
+.wrong-card.due{border-color:rgba(229,184,75,.5);background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%)}
+.wrong-top{display:flex;justify-content:space-between;margin-bottom:8px;align-items:center}
+.wrong-status{padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.wrong-status.due{background:rgba(229,184,75,.2);color:var(--gold)}
+.wrong-status.wait{background:rgba(138,148,166,.15);color:var(--text-gray)}
+.wrong-q{font-size:14px;font-weight:600;color:#fff;line-height:1.45;margin-bottom:6px}
+.wrong-meta{font-size:12px;color:var(--text-gray)}
+.wrong-btn{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:16px}
+.wrong-btn:disabled{background:#2A3448;color:#5A6478;cursor:not-allowed}
+
+/* ============ YANGI: SHARE ============ */
+.share-btn{width:100%;background:linear-gradient(135deg,#6366F1 0%,#8B5CF6 100%);color:#fff;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ============ YANGI: TIMELINE ============ */
+.timeline-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:20px;padding:16px;margin-bottom:18px}
+.timeline-svg-wrap{background:#0E1320;border-radius:16px;padding:10px;margin-bottom:16px;overflow:hidden}
+.timeline-svg{width:100%;height:280px;display:block}
+.timeline-slider-wrap{margin-bottom:16px}
+.timeline-slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:#1B2338;outline:none}
+.timeline-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 2px 8px rgba(229,184,75,.5)}
+.timeline-slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;border:none}
+.timeline-info{background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%);border-radius:16px;padding:18px;border:1px solid rgba(229,184,75,.25)}
+.tl-period{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.tl-title{font-size:19px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.25}
+.tl-desc{font-size:14px;color:var(--text-gray);line-height:1.55}
+.timeline-dots{display:flex;justify-content:space-between;margin-top:14px;padding:0 4px}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:#2A3448;transition:all .2s;cursor:pointer}
+.tl-dot.active{background:var(--gold);transform:scale(1.4)}
 </style></head><body>
+
 <div id="page-home" class="page active">
 <div class="header"><div class="header-left"><div class="brand">TARIXON · Buyuk o‘tmish, yorqin kelajak!</div><h1>Xush kelibsiz,<br><span id="username">Foydalanuvchi</span></h1></div><div class="avatar">🏛️</div></div>
+
+<div class="search-bar">
+<span class="search-icon">🔍</span>
+<input type="text" id="home-search-input" placeholder="Mavzu, savol yoki kalit so'z..." autocomplete="off">
+<button class="search-clear" id="home-search-clear" onclick="clearSearch()">✕</button>
+</div>
+
 <div id="expire-banner" class="expire-banner"><span>⚠️</span><span id="expire-banner-text"></span></div>
 <div id="home-history-card" class="history-date-card" style="display:none">
 <div class="history-date-head"><span class="hdc-icon">📅</span><span class="hdc-title">Bugun tarixda</span><span class="hdc-date" id="hdc-date"></span></div>
@@ -484,13 +621,23 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
 <div class="recommended-scroll" id="home-recommended"></div>
 </div>
+
+<div id="page-search" class="page">
+<div class="search-bar">
+<span class="search-icon">🔍</span>
+<input type="text" id="search-input" placeholder="Mavzu, savol yoki kalit so'z..." autocomplete="off">
+<button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+</div>
+<div id="search-results"></div>
+</div>
+
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
 <div id="page-pdf" class="page"><div class="test-topbar" id="pdf-topbar"><button class="back-btn" onclick="closePdf()">← Orqaga</button><div class="topbar-right"><span id="pdf-title" style="font-size:12px;color:var(--text-gray);margin-right:4px"></span><button class="mode-btn" id="btn-download" onclick="downloadPdf()" title="Yuklab olish">⬇️</button><button class="mode-btn" id="btn-day" onclick="setPdfMode('day')">☀️</button><button class="mode-btn" id="btn-night" onclick="setPdfMode('night')">🌙</button></div></div><div id="pdf-container" style="height:75vh"><div id="pdf-pages-wrap"></div></div><div id="zoom-info" class="zoom-info">100%</div></div>
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
 <div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta"></div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
 <div id="page-test-run" class="page"><div class="test-topbar"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button><button class="test-finish" onclick="askFinishTest()">✓ Tugatish</button></div><div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div><div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div><div class="test-question-text" id="test-question"></div><div id="test-options"></div><div class="test-nav-row"><button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button><button class="btn-nav btn-next" id="btn-next-q" onclick="nextQuestion()">Keyingi ›</button></div></div>
-<div id="page-result" class="page"><div style="margin-bottom:14px"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button></div><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button></div></div>
+<div id="page-result" class="page"><div style="margin-bottom:14px"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button></div><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button><button class="share-btn" onclick="shareResult()">📤 Natijani ulashish</button></div></div>
 <div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
 <div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Test tahlili</h2></div><div id="review-list"></div></div>
 <div id="page-leaderboard" class="page">
@@ -498,14 +645,20 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="section-title"><h2>🏆 Reyting</h2><span id="lb-count"></span></div>
 <div id="leaderboard-list"></div>
 </div>
+
 <div id="page-profile" class="page">
 <div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p><div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div><div id="profile-sub-info" class="sub-info green" style="display:none"></div><div id="profile-streak" class="streak-pill" style="display:none">🔥 <span id="streak-count">0</span> kun ketma-ket</div></div>
+<div class="profile-menu-card" onclick="openUserStats()"><div class="profile-menu-icon">📊</div><div class="profile-menu-text"><h4>Statistika</h4><p>Batafsil natijalar va grafik</p></div></div>
+<div class="profile-menu-card" onclick="openBookmarks()"><div class="profile-menu-icon">🔖</div><div class="profile-menu-text"><h4>Saqlanganlar</h4><p>Xatcho'pga olingan mavzular</p></div></div>
+<div class="profile-menu-card" onclick="openWrongAnswers()"><div class="profile-menu-icon">📝</div><div class="profile-menu-text"><h4>Xato savollar</h4><p>Takrorlash tizimi (SRS)</p></div></div>
+<div class="profile-menu-card" onclick="openTimeline()"><div class="profile-menu-icon">🗺️</div><div class="profile-menu-text"><h4>Interaktiv xarita</h4><p>Davrlar bo'yicha tarix</p></div></div>
 <div class="profile-menu-card" onclick="openLeaderboard()"><div class="profile-menu-icon">🏆</div><div class="profile-menu-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar</p></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
 <div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
 <div class="profile-menu-card" onclick="openSupport()"><div class="profile-menu-icon">💬</div><div class="profile-menu-text"><h4>Qo‘llab quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
 <div class="profile-menu-card" onclick="shareApp()"><div class="profile-menu-icon">🔗</div><div class="profile-menu-text"><h4>Ilovani ulashish</h4><p>Botni do‘stlaringizga yuboring</p></div></div>
 </div>
+
 <div id="page-buy" class="page">
 <button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
 <div class="section-title"><h2>Status harid qilish</h2></div>
@@ -513,6 +666,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="buy-card"><div class="buy-title">Karta orqali to‘lov qilish:</div><div class="bank-card"><div class="bank-chip"></div><div class="bank-number"><span id="bank-card-number">4073420083937080</span><button class="copy-btn" onclick="copyCardNumber()">⧉</button></div><div class="bank-owner">DAVRONBEK MADRAXIMOV</div></div></div>
 <div class="receipt-card"><div class="receipt-row"><div class="receipt-icon">✈️</div><div class="receipt-text">Chekni <a href="https://t.me/TARIXON_BEK" target="_blank" onclick="event.preventDefault();openReceiptUpload();">@TARIXON_BEK</a> ga yuboring.</div></div><button class="btn-receipt" onclick="openReceiptUpload()">🧾 Chek yuklash</button></div>
 </div>
+
 <div id="page-recommendations" class="page">
 <button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
 <div class="section-title"><h2>💡 Tavsiyalar</h2></div>
@@ -521,23 +675,74 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="tip-item"><div class="tip-icon">✍️</div><div class="tip-text"><h4>Mavzudan keyin darhol test ishlang</h4><p>Har bir mavzuni o‘rganib bo‘lgach, o‘sha mavzuga oid testni yechib, bilimingizni mustahkamlang.</p></div></div>
 <div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text"><h4>70% va undan yuqori natijaga intiling</h4><p>Testdan 70% yuqori ball olish — mavzuni yaxshi o‘zlashtirganingizni bildiradi. Pastroq natija bo‘lsa, mavzuni qayta o‘qing.</p></div></div>
 <div class="tip-item"><div class="tip-icon">🔄</div><div class="tip-text"><h4>Xatolaringizni tahlil qiling</h4><p>Test yakunlangach, "Test tahlili" bo‘limini ochib, xato qilgan savollaringizni va izohlarni ko‘rib chiqing.</p></div></div>
-<div class="tip-item"><div class="tip-icon">📅</div><div class="tip-text"><h4>Muntazam shug‘ullaning</h4><p>Har kuni 20-30 daqiqa vaqt ajratsangiz, tarixni tez va samarali o‘rganishingiz mumkin. Kunlik mashq — muvaffaqiyat kaliti.</p></div></div>
-<div class="tip-item"><div class="tip-icon">🗺️</div><div class="tip-text"><h4>Mavzularni ketma-ket o‘rganing</h4><p>Tarixni davrlar bo‘yicha tartib bilan o‘rganish — bilimlarni mustahkamlashning eng samarali usuli.</p></div></div>
-<div class="tip-item"><div class="tip-icon">📊</div><div class="tip-text"><h4>Natijalaringizni kuzatib boring</h4><p>Bosh sahifada o‘rtacha natijangizni ko‘rib turing. Past natijali mavzularni qayta o‘qib, testni takror ishlang.</p></div></div>
-<div class="tip-item"><div class="tip-icon">🏆</div><div class="tip-text"><h4>GOLD statusga ega bo‘ling</h4><p>Barcha sinf qo‘llanmalari va testlariga cheklovsiz kirish uchun GOLD status oling — barcha mavzular to‘liq ochiladi.</p></div></div>
+<div class="tip-item"><div class="tip-icon">📅</div><div class="tip-text"><h4>Muntazam shug‘ullaning</h4><p>Har kuni 20-30 daqiqa vaqt ajratsangiz, tarixni tez va samarali o‘rganishingiz mumkin.</p></div></div>
+<div class="tip-item"><div class="tip-icon">📝</div><div class="tip-text"><h4>Xato savollarni takrorlang</h4><p>"Xato savollar" bo'limi xato qilgan savollaringizni ilmiy jihatdan eng samarali usul — spaced repetition orqali qayta so'raydi.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🗺️</div><div class="tip-text"><h4>Interaktiv xaritadan foydalaning</h4><p>Tarixiy davrlarni vizual ko'rish — o'rganishni qiziqarli va eslab qolishni osonlashtiradi.</p></div></div>
+<div class="tip-item"><div class="tip-icon">🏆</div><div class="tip-text"><h4>GOLD statusga ega bo‘ling</h4><p>Barcha sinf qo‘llanmalari va testlariga cheklovsiz kirish uchun GOLD status oling.</p></div></div>
 </div>
 </div>
+
+<div id="page-user-stats" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<div class="section-title"><h2>📊 Statistika</h2></div>
+<div id="user-stats-content"><div style="text-align:center;padding:30px;color:var(--text-gray)">Yuklanmoqda...</div></div>
+</div>
+
+<div id="page-bookmarks" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<div class="section-title"><h2>🔖 Saqlanganlar</h2></div>
+<div id="bookmarks-list"></div>
+</div>
+
+<div id="page-wrong-answers" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<div class="section-title"><h2>📝 Xato savollar</h2></div>
+<div id="wrong-info" style="color:var(--text-gray);font-size:13px;margin-bottom:14px"></div>
+<div id="wrong-list"></div>
+</div>
+
+<div id="page-wrong-review" class="page">
+<div class="test-topbar"><button class="back-btn" onclick="exitWrongReview()">← Orqaga</button><button class="test-finish" onclick="exitWrongReview()">✓ Tugatish</button></div>
+<div class="test-progress-bar"><div class="test-progress-fill" id="wr-progress-fill"></div></div>
+<div class="test-question-meta"><span id="wr-progress"></span><span id="wr-info"></span></div>
+<div class="test-question-text" id="wr-question"></div>
+<div id="wr-options"></div>
+<div class="test-nav-row"><button class="btn-nav btn-prev" onclick="wrPrev()">‹ Oldingi</button><button class="btn-nav btn-next" id="wr-next-btn" onclick="wrNext()">Keyingi ›</button></div>
+</div>
+
+<div id="page-timeline" class="page">
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<div class="section-title"><h2>🗺️ Interaktiv xarita</h2></div>
+<div class="timeline-wrap">
+<div class="timeline-svg-wrap">
+<svg class="timeline-svg" viewBox="0 0 400 300">
+<path d="M 40,140 Q 80,90 160,95 Q 240,80 320,110 Q 360,150 340,200 Q 300,240 240,250 Q 180,255 120,230 Q 60,210 40,170 Z" fill="#131A2A" stroke="#2A3448" stroke-width="2"/>
+<ellipse id="tl-territory" cx="200" cy="155" rx="70" ry="50" fill="rgba(229,184,75,0.25)" stroke="#E5B84B" stroke-width="2" style="transition:all .4s ease"/>
+<text x="200" y="290" text-anchor="middle" fill="#8A94A6" font-size="11" font-family="sans-serif">Davr tanlang — hudud o'zgaradi</text>
+</svg>
+</div>
+<div class="timeline-slider-wrap">
+<input type="range" id="tl-slider" class="timeline-slider" min="0" max="12" value="0" oninput="selectTimelinePeriod(this.value)">
+<div class="timeline-dots" id="tl-dots"></div>
+</div>
+<div class="timeline-info" id="tl-info"></div>
+</div>
+</div>
+
 <div id="copy-toast" class="copy-toast">✅ Nusxa olindi!</div>
 <div class="bottom-nav"><div class="nav-item active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><span>Bosh sahifa</span></div><div class="nav-item" onclick="showPage('guides',this)"><div class="nav-icon">📖</div><span>Qo'llanmalar</span></div><div class="nav-item" onclick="showPage('tests',this)"><div class="nav-icon">📝</div><span>Testlar</span></div><div class="nav-item" onclick="showPage('profile',this)"><div class="nav-icon">👤</div><span>Profil</span></div></div>
 <div id="confirm-finish" class="confirm-overlay"><div class="confirm-box"><div class="confirm-title">Testni yakunlamoqchimisiz?</div><div class="confirm-sub">Belgilanmagan savollar hisobga olinmaydi.</div><div class="confirm-actions"><button class="confirm-no" onclick="cancelFinishTest()">Yo'q</button><button class="confirm-yes" onclick="confirmFinishTest()">Ha</button></div></div></div>
+
 <script>
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('copy',e=>{if(e.target&&e.target.tagName==='TEXTAREA')return;e.preventDefault();});
 document.addEventListener('cut',e=>e.preventDefault());
 document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
+
 var pdfIsOpen=false,testIsOpen=false,activeTestBook=null;
 var FREE_BOOK="6-Qadimgi dunyo tarixi 2022",isGold=false;
+
 function showPage(pg,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   var t=document.getElementById('page-'+pg);if(t)t.classList.add('active');
@@ -575,6 +780,593 @@ document.getElementById('profile-id').innerText=ui;
 fetch('/register-user?user_id='+encodeURIComponent(ui)+'&name='+encodeURIComponent(un)).catch(()=>{});
 var folderNames=["6-Qadimgi dunyo tarixi 2022","7-Jahon tarixi 2022","7-O'zbekiston tarixi 2022","8-Jahon tarixi 2024","8-O'zbekiston tarixi 2023","9-Jahon tarixi 2024","9-O'zbekiston tarixi 2024","10-Jahon tarixi 2022","10-O'zbekiston tarixi 2022","11-Jahon tarixi 2025","11-O'zbekiston tarixi 2025"];
 var guidePdfs = ''' + json.dumps(guidePdfs, ensure_ascii=False) + r''';
+var timelineData = ''' + json.dumps(TIMELINE_DATA, ensure_ascii=False) + r''';
+
+/* ============ BOOKMARKS ============ */
+var userBookmarks = {};
+
+function loadBookmarks(){
+  fetch('/get-bookmarks?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json())
+    .then(d=>{ userBookmarks = d.bookmarks || {}; refreshBookmarkIcons(); })
+    .catch(()=>{});
+}
+
+function toggleBookmark(type, key, name, data){
+  var existing = userBookmarks[key];
+  var action = existing ? 'remove' : 'add';
+  fetch('/bookmark', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      user_id: ui, action: action, type: type, key: key, name: name, data: data || {}
+    })
+  }).then(r=>r.json()).then(d=>{
+    if(d.ok){
+      userBookmarks = d.bookmarks || {};
+      refreshBookmarkIcons();
+      showCopyToast(existing ? '🗑 O\'chirildi' : '❤️ Saqlandi');
+    }
+  }).catch(()=>{});
+}
+
+function refreshBookmarkIcons(){
+  document.querySelectorAll('.bm-btn[data-bm-key]').forEach(btn=>{
+    var k = btn.getAttribute('data-bm-key');
+    if(userBookmarks[k]){
+      btn.classList.add('saved');
+      btn.textContent = '❤️';
+    } else {
+      btn.classList.remove('saved');
+      btn.textContent = '🤍';
+    }
+  });
+}
+
+function bookmarkKeyForTopic(book, idx){
+  return 'topic:' + book + ':' + idx;
+}
+
+function bookmarkKeyForPdf(name){
+  return 'pdf:' + name;
+}
+
+/* ============ SEARCH ============ */
+var searchTimer = null;
+function initSearch(){
+  var inp = document.getElementById('home-search-input');
+  var inp2 = document.getElementById('search-input');
+  if(inp) inp.addEventListener('input', function(e){ doSearch(e.target.value); });
+  if(inp2) inp2.addEventListener('input', function(e){ doSearch(e.target.value); });
+}
+
+function clearSearch(){
+  var a = document.getElementById('home-search-input');
+  var b = document.getElementById('search-input');
+  if(a) a.value = '';
+  if(b) b.value = '';
+  document.getElementById('search-results').innerHTML = '';
+  document.getElementById('home-search-clear').classList.remove('show');
+  document.getElementById('search-clear').classList.remove('show');
+  if(document.getElementById('page-search').classList.contains('active')){
+    showPage('home', document.querySelectorAll('.nav-item')[0]);
+  }
+}
+
+function doSearch(q){
+  var trimmed = (q||'').trim();
+  var clearBtn = document.getElementById('home-search-clear');
+  var clearBtn2 = document.getElementById('search-clear');
+  if(clearBtn) clearBtn.classList.toggle('show', trimmed.length > 0);
+  if(clearBtn2) clearBtn2.classList.toggle('show', trimmed.length > 0);
+  if(trimmed.length < 2){
+    if(document.getElementById('search-results')) document.getElementById('search-results').innerHTML = '';
+    return;
+  }
+  if(document.getElementById('home-search-input').value === trimmed){
+    if(document.getElementById('search-input')) document.getElementById('search-input').value = trimmed;
+  }
+  if(searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{
+    showPage('search');
+    var box = document.getElementById('search-results');
+    box.innerHTML = '<div class="search-empty">🔍 Qidirilmoqda...</div>';
+    fetch('/search?q='+encodeURIComponent(trimmed))
+      .then(r=>r.json())
+      .then(d=>renderSearchResults(d, trimmed))
+      .catch(()=>{ box.innerHTML = '<div class="search-empty">❌ Xatolik yuz berdi</div>'; });
+  }, 350);
+}
+
+function highlightText(text, q){
+  if(!q) return escapeHtml(text);
+  var safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  var re = new RegExp('('+safeQ+')', 'gi');
+  return escapeHtml(text).replace(re, '<span style="background:rgba(229,184,75,.25);color:#E5B84B;padding:0 2px;border-radius:3px">$1</span>');
+}
+
+function renderSearchResults(d, q){
+  var box = document.getElementById('search-results');
+  var html = '';
+  var topics = d.topics || [];
+  var questions = d.questions || [];
+  var pdfs = d.pdfs || [];
+  var total = topics.length + questions.length + pdfs.length;
+
+  if(total === 0){
+    box.innerHTML = '<div class="search-empty">😔 "'+escapeHtml(q)+'" bo\'yicha hech narsa topilmadi<br><br>Boshqa kalit so\'z bilan urinib ko\'ring</div>';
+    return;
+  }
+
+  if(pdfs.length){
+    html += '<div class="search-section-title">📜 PDF Qo\'llanmalar ('+pdfs.length+')</div>';
+    pdfs.forEach(p=>{
+      html += '<div class="search-item" onclick="openPdfSearch(\''+escapeHtml(p.name).replace(/'/g,"\\'")+'\')">' +
+        '<div class="search-item-icon">📜</div>' +
+        '<div class="search-item-info"><div class="search-item-title">'+highlightText(p.name, q)+'</div>' +
+        '<div class="search-item-sub">Qo\'llanma · Ochish uchun bosing</div></div>' +
+        '<div style="color:#E5B84B;font-size:18px">›</div></div>';
+    });
+  }
+  if(topics.length){
+    html += '<div class="search-section-title">📝 Mavzular ('+topics.length+')</div>';
+    topics.forEach(t=>{
+      html += '<div class="search-item" onclick="openTopicSearch(\''+escapeHtml(t.book).replace(/'/g,"\\'")+'\','+t.idx+')">' +
+        '<div class="search-item-icon">📝</div>' +
+        '<div class="search-item-info"><div class="search-item-title">'+highlightText(t.title, q)+'</div>' +
+        '<div class="search-item-sub">'+escapeHtml(t.book)+' · '+t.q_count+' savol</div></div>' +
+        '<div style="color:#E5B84B;font-size:18px">›</div></div>';
+    });
+  }
+  if(questions.length){
+    html += '<div class="search-section-title">❓ Savollar ('+questions.length+')</div>';
+    questions.forEach(qq=>{
+      html += '<div class="search-item" onclick="openTopicSearch(\''+escapeHtml(qq.book).replace(/'/g,"\\'")+'\','+qq.topic_idx+')">' +
+        '<div class="search-item-icon">❓</div>' +
+        '<div class="search-item-info"><div class="search-item-title" style="font-size:13px">'+highlightText(qq.q, q)+'</div>' +
+        '<div class="search-item-sub">'+escapeHtml(qq.topic_title)+'</div></div>' +
+        '<div style="color:#E5B84B;font-size:18px">›</div></div>';
+    });
+  }
+  box.innerHTML = html;
+}
+
+function openPdfSearch(name){
+  var pdfFile = guidePdfs[name];
+  if(!pdfFile) return;
+  if(!isGold && name !== FREE_BOOK){ showLockAlert(); return; }
+  openPdfInApp(name, window.location.origin + '/pdf/' + encodeURIComponent(pdfFile));
+}
+
+function openTopicSearch(book, idx){
+  if(!isGold && book !== FREE_BOOK){ showLockAlert(); return; }
+  currentBook = book;
+  testIsOpen = true;
+  saveTestBookToServer(book);
+  openBook(book);
+  setTimeout(()=>openIntro(idx), 50);
+}
+
+/* ============ BOOKMARKS PAGE ============ */
+function openBookmarks(){
+  showPage('bookmarks', document.querySelectorAll('.nav-item')[3]);
+  renderBookmarks();
+}
+
+function renderBookmarks(){
+  var box = document.getElementById('bookmarks-list');
+  var keys = Object.keys(userBookmarks);
+  if(!keys.length){
+    box.innerHTML = '<div class="search-empty">🔖 Hali saqlangan narsalar yo\'q<br><br>Mavzu yoki PDF yonidagi ❤️ tugmasini bosing</div>';
+    return;
+  }
+  var html = '';
+  keys.sort((a,b)=>{
+    var ta = (userBookmarks[a].ts||0), tb = (userBookmarks[b].ts||0);
+    return tb - ta;
+  });
+  keys.forEach(k=>{
+    var b = userBookmarks[k];
+    var icon = b.type === 'pdf' ? '📜' : '📝';
+    var sub = b.type === 'pdf' ? 'PDF qo\'llanma' : (b.data && b.data.book ? b.data.book : 'Mavzu');
+    html += '<div class="search-item" onclick="openBookmarkItem(\''+escapeHtml(k).replace(/'/g,"\\'")+'\')">' +
+      '<div class="search-item-icon">'+icon+'</div>' +
+      '<div class="search-item-info"><div class="search-item-title">'+escapeHtml(b.name||'')+'</div>' +
+      '<div class="search-item-sub">'+escapeHtml(sub)+'</div></div>' +
+      '<button class="bm-btn saved" onclick="event.stopPropagation();removeBookmark(\''+escapeHtml(k).replace(/'/g,"\\'")+'\')">❤️</button></div>';
+  });
+  box.innerHTML = html;
+}
+
+function removeBookmark(k){
+  var b = userBookmarks[k];
+  if(!b) return;
+  toggleBookmark(b.type, k, b.name, b.data);
+  setTimeout(renderBookmarks, 300);
+}
+
+function openBookmarkItem(k){
+  var b = userBookmarks[k];
+  if(!b) return;
+  if(b.type === 'pdf'){
+    openPdfSearch(b.name);
+  } else {
+    var d = b.data || {};
+    openTopicSearch(d.book || b.name, d.idx || 0);
+  }
+}
+
+/* ============ USER STATS ============ */
+function openUserStats(){
+  showPage('user-stats', document.querySelectorAll('.nav-item')[3]);
+  fetch('/user-stats?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json())
+    .then(d=>renderUserStats(d))
+    .catch(()=>{ document.getElementById('user-stats-content').innerHTML = '<div class="search-empty">❌ Xatolik</div>'; });
+}
+
+function renderUserStats(d){
+  var box = document.getElementById('user-stats-content');
+  var html = '';
+
+  html += '<div class="stats-grid">';
+  html += '<div class="stat-box"><div class="val">'+(d.avg_pct||0)+'%</div><div class="lbl">O\'rtacha ball</div></div>';
+  html += '<div class="stat-box green"><div class="val">'+(d.completed_topics||0)+'/'+(d.total_topics||0)+'</div><div class="lbl">Mavzu tugatilgan</div></div>';
+  html += '<div class="stat-box"><div class="val">'+(d.total_attempts||0)+'</div><div class="lbl">Test urinishlari</div></div>';
+  html += '<div class="stat-box red"><div class="val">'+(d.wrong_answers_count||0)+'</div><div class="lbl">Xato savollar</div></div>';
+  html += '</div>';
+
+  if(d.strongest || d.weakest){
+    html += '<div class="strong-weak">';
+    if(d.strongest){
+      html += '<div class="sw-box strong"><div class="sw-icon">💪</div><div class="sw-label">Eng kuchli</div><div class="sw-name">'+escapeHtml(d.strongest.book)+'</div><div class="sw-pct">'+d.strongest.avg_pct+'%</div></div>';
+    }
+    if(d.weakest && (!d.strongest || d.weakest.book !== d.strongest.book)){
+      html += '<div class="sw-box weak"><div class="sw-icon">📚</div><div class="sw-label">Kuchaytirish kerak</div><div class="sw-name">'+escapeHtml(d.weakest.book)+'</div><div class="sw-pct">'+d.weakest.avg_pct+'%</div></div>';
+    }
+    html += '</div>';
+  }
+
+  var last7 = d.last7 || [];
+  if(last7.length){
+    html += '<div class="chart-wrap"><div class="chart-title">📈 Oxirgi 7 kunlik faollik</div>';
+    var maxVal = 100;
+    var w = 320, h = 120, pad = 20;
+    var stepX = (w - pad*2) / Math.max(1, last7.length - 1);
+    var points = [];
+    last7.forEach((day, i) => {
+      var x = pad + stepX * i;
+      var y = h - pad - (day.avg / maxVal) * (h - pad*2);
+      points.push({x: x, y: y, label: day.label, avg: day.avg, count: day.count});
+    });
+    var pathD = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x + ',' + p.y).join(' ');
+    var areaD = pathD + ' L' + points[points.length-1].x + ',' + (h-pad) + ' L' + points[0].x + ',' + (h-pad) + ' Z';
+    html += '<svg viewBox="0 0 '+w+' '+h+'" class="chart-svg" preserveAspectRatio="none">';
+    html += '<defs><linearGradient id="grad1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#E5B84B" stop-opacity="0.4"/><stop offset="100%" stop-color="#E5B84B" stop-opacity="0"/></linearGradient></defs>';
+    html += '<path d="'+areaD+'" fill="url(#grad1)"/>';
+    html += '<path d="'+pathD+'" fill="none" stroke="#E5B84B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    points.forEach(p => {
+      html += '<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#E5B84B" stroke="#0B0F19" stroke-width="1.5"/>';
+    });
+    html += '</svg>';
+    html += '<div style="display:flex;justify-content:space-between;margin-top:6px">';
+    last7.forEach(day => {
+      html += '<div style="text-align:center;font-size:10px;color:#8A94A6;flex:1"><div style="font-weight:700;color:'+(day.count>0?'#E5B84B':'#5A6478')+'">'+(day.count>0?day.avg+'%':'—')+'</div><div>'+day.label+'</div></div>';
+    });
+    html += '</div></div>';
+  }
+
+  if(d.books && d.books.length){
+    html += '<div class="section-title" style="margin-top:20px"><h2 style="font-size:16px">Fanlar bo\'yicha</h2></div>';
+    d.books.forEach(b => {
+      html += '<div class="book-stat-row">' +
+        '<div class="book-stat-name">'+escapeHtml(b.book)+'</div>' +
+        '<div style="text-align:right"><div class="book-stat-pct">'+b.avg_pct+'%</div>' +
+        '<div style="font-size:11px;color:#8A94A6">'+b.attempts+' urinish</div></div></div>';
+    });
+  }
+
+  box.innerHTML = html;
+}
+
+/* ============ WRONG ANSWERS (SRS) ============ */
+var wrongItems = [];
+var wrongReviewState = {list: [], currentIdx: 0, answers: [], results: []};
+
+function openWrongAnswers(){
+  showPage('wrong-answers', document.querySelectorAll('.nav-item')[3]);
+  var box = document.getElementById('wrong-list');
+  box.innerHTML = '<div class="search-empty">Yuklanmoqda...</div>';
+  fetch('/wrong-answers?user_id='+encodeURIComponent(ui))
+    .then(r=>r.json())
+    .then(d=>{
+      wrongItems = d.items || [];
+      var dueCount = d.due_count || 0;
+      document.getElementById('wrong-info').innerHTML = wrongItems.length
+        ? '📊 Jami: <b style="color:#E5B84B">'+wrongItems.length+'</b> xato savol' + (dueCount > 0 ? ' · 🔔 Takrorlashga tayyor: <b style="color:#22C55E">'+dueCount+'</b>' : '')
+        : '';
+      renderWrongList();
+    })
+    .catch(()=>{ box.innerHTML = '<div class="search-empty">❌ Xatolik</div>'; });
+}
+
+function renderWrongList(){
+  var box = document.getElementById('wrong-list');
+  if(!wrongItems.length){
+    box.innerHTML = '<div class="search-empty">🎉 Xato savollar yo\'q!<br><br>Test ishlashda davom eting</div>';
+    return;
+  }
+  var html = '';
+  var dueItems = wrongItems.filter(x=>x.is_due);
+  if(dueItems.length){
+    html += '<button class="wrong-btn" onclick="startWrongReview()">▶️ Takrorlashni boshlash ('+dueItems.length+' savol)</button>';
+  }
+  wrongItems.forEach((item, i)=>{
+    var status = item.is_due ? 'due' : 'wait';
+    var statusText = item.is_due ? '🔔 Bugun takrorlash' : ('⏳ '+item.days_until+' kun qoldi');
+    html += '<div class="wrong-card '+(item.is_due?'due':'')+'">' +
+      '<div class="wrong-top"><div class="wrong-meta">'+escapeHtml(item.topic_title||'')+'</div>' +
+      '<div class="wrong-status '+status+'">'+statusText+'</div></div>' +
+      '<div class="wrong-q">'+escapeHtml(item.q)+'</div>' +
+      '<div class="wrong-meta">❌ '+item.wrong_count+' marta xato · ✅ '+item.correct_count+' marta to\'g\'ri</div>' +
+      '</div>';
+  });
+  box.innerHTML = html;
+}
+
+function startWrongReview(){
+  var due = wrongItems.filter(x=>x.is_due);
+  if(!due.length){ showCopyToast('Hozircha takrorlashga tayyor savol yo\'q'); return; }
+  wrongReviewState.list = due.map(x => ({
+    hash: x.hash,
+    q: x.q,
+    options: x.options,
+    correct: x.correct,
+    explain: x.explain,
+    topic_title: x.topic_title,
+    user_answer: null
+  }));
+  // Shuffle options per question
+  wrongReviewState.list.forEach(item => {
+    var indexed = item.options.map((t, i) => ({t, origIdx: i}));
+    var shuf = shuffleArray(indexed);
+    var newOpts = [], newCorrect = -1;
+    shuf.forEach((o, i) => { newOpts.push(o.t); if(o.origIdx === item.correct) newCorrect = i; });
+    item.options = newOpts;
+    item.correct = newCorrect;
+  });
+  wrongReviewState.currentIdx = 0;
+  wrongReviewState.answers = new Array(wrongReviewState.list.length).fill(null);
+  showPage('wrong-review');
+  renderWrongReview();
+}
+
+function renderWrongReview(){
+  var s = wrongReviewState;
+  var item = s.list[s.currentIdx];
+  if(!item) return;
+  var total = s.list.length;
+  document.getElementById('wr-progress').innerText = 'Savol ' + (s.currentIdx + 1) + ' / ' + total;
+  document.getElementById('wr-info').innerText = item.topic_title || '';
+  document.getElementById('wr-progress-fill').style.width = ((s.currentIdx + 1) / total * 100) + '%';
+  document.getElementById('wr-question').textContent = item.q;
+  var opts = document.getElementById('wr-options');
+  opts.innerHTML = '';
+  var letters = ['A', 'B', 'C', 'D'];
+  item.options.forEach((opt, i) => {
+    var btn = document.createElement('button');
+    btn.className = 'opt-btn' + (s.answers[s.currentIdx] === i ? ' selected' : '');
+    btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + escapeHtml(opt) + '</span>';
+    btn.onclick = () => {
+      s.answers[s.currentIdx] = i;
+      var correct = (i === item.correct);
+      fetch('/review-wrong', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ user_id: ui, hash: item.hash, correct: correct })
+      }).catch(()=>{});
+      showCopyToast(correct ? '✅ To\'g\'ri! Ertaga qayta ko\'rasiz' : '❌ Xato. 1 kundan keyin qayta so\'raladi');
+      // Move to next after short delay
+      setTimeout(() => {
+        if(s.currentIdx < s.list.length - 1){
+          s.currentIdx++;
+          renderWrongReview();
+        } else {
+          showCopyToast('🎉 Takrorlash yakunlandi!');
+          setTimeout(exitWrongReview, 600);
+        }
+      }, 900);
+    };
+    opts.appendChild(btn);
+  });
+  var nextBtn = document.getElementById('wr-next-btn');
+  if(nextBtn) nextBtn.style.display = (s.currentIdx >= total - 1) ? 'none' : 'block';
+}
+
+function wrNext(){
+  var s = wrongReviewState;
+  if(s.currentIdx < s.list.length - 1){
+    s.currentIdx++;
+    renderWrongReview();
+  }
+}
+function wrPrev(){
+  var s = wrongReviewState;
+  if(s.currentIdx > 0){
+    s.currentIdx--;
+    renderWrongReview();
+  }
+}
+function exitWrongReview(){
+  showPage('profile', document.querySelectorAll('.nav-item')[3]);
+  openWrongAnswers();
+}
+
+/* ============ SHARE RESULT ============ */
+function shareResult(){
+  var pctEl = document.getElementById('result-pct');
+  var titleEl = document.getElementById('result-sub');
+  if(!pctEl) return;
+  var pct = parseInt(pctEl.textContent) || 0;
+  var title = titleEl ? titleEl.textContent : '';
+  generateShareCard(pct, title);
+}
+
+function generateShareCard(pct, topicTitle){
+  var canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  var ctx = canvas.getContext('2d');
+
+  var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, '#0B0F19');
+  grad.addColorStop(1, '#1A2332');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  // Decorative circles
+  ctx.fillStyle = 'rgba(229,184,75,.08)';
+  ctx.beginPath(); ctx.arc(950, 150, 200, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(100, 950, 250, 0, Math.PI*2); ctx.fill();
+
+  // Border
+  ctx.strokeStyle = '#E5B84B';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(40, 40, 1000, 1000);
+
+  // Header
+  ctx.fillStyle = '#E5B84B';
+  ctx.font = 'bold 46px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🏛️ TARIXON', 540, 180);
+
+  ctx.fillStyle = '#8A94A6';
+  ctx.font = 'bold 24px -apple-system, sans-serif';
+  ctx.fillText('Buyuk o\'tmish, yorqin kelajak!', 540, 220);
+
+  // Result circle
+  var cx = 540, cy = 520, r = 170;
+  ctx.strokeStyle = '#1B2338';
+  ctx.lineWidth = 18;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+
+  var color = pct >= 70 ? '#22C55E' : (pct >= 40 ? '#E5B84B' : '#EF4444');
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 18;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + (Math.PI*2 * pct / 100));
+  ctx.stroke();
+
+  // Percent text
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 120px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(pct + '%', cx, cy);
+
+  // Title
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 32px -apple-system, sans-serif';
+  var displayTitle = topicTitle || 'Tarix testi';
+  if(displayTitle.length > 40) displayTitle = displayTitle.slice(0, 38) + '...';
+  ctx.fillText(displayTitle, 540, 780);
+
+  // Message
+  var msg = pct >= 70 ? 'Ajoyib natija! 🎉' : (pct >= 40 ? 'Yaxshi natija! 👍' : 'Yana mashq qilamiz! 💪');
+  ctx.fillStyle = '#E5B84B';
+  ctx.font = 'bold 42px -apple-system, sans-serif';
+  ctx.fillText(msg, 540, 850);
+
+  // Footer
+  ctx.fillStyle = '#8A94A6';
+  ctx.font = '24px -apple-system, sans-serif';
+  ctx.fillText('t.me/tarixonbot · ' + un, 540, 950);
+
+  canvas.toBlob(async (blob) => {
+    if(!blob){ showCopyToast('❌ Xatolik'); return; }
+    var file = new File([blob], 'tarixon-natija.png', {type: 'image/png'});
+    var shareText = 'TARIXON\'da men ' + pct + '% natija oldim! 🏆 ' + topicTitle;
+    try {
+      if(navigator.canShare && navigator.canShare({files: [file]})){
+        await navigator.share({
+          files: [file],
+          title: 'TARIXON natijam',
+          text: shareText
+        });
+        showCopyToast('✅ Ulashildi');
+        return;
+      }
+    } catch(e){ /* fallback */ }
+    // Fallback: download
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'tarixon-natija-' + pct + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 3000);
+    showCopyToast('✅ Rasm yuklab olindi');
+  }, 'image/png');
+}
+
+/* ============ TIMELINE / MAPS ============ */
+var currentTimelineIdx = 0;
+
+function openTimeline(){
+  showPage('timeline', document.querySelectorAll('.nav-item')[3]);
+  initTimeline();
+}
+
+function initTimeline(){
+  var dots = document.getElementById('tl-dots');
+  if(dots && dots.children.length === 0){
+    timelineData.forEach((p, i) => {
+      var d = document.createElement('div');
+      d.className = 'tl-dot';
+      d.onclick = () => { document.getElementById('tl-slider').value = i; selectTimelinePeriod(i); };
+      dots.appendChild(d);
+    });
+    var slider = document.getElementById('tl-slider');
+    if(slider) slider.max = timelineData.length - 1;
+  }
+  selectTimelinePeriod(currentTimelineIdx);
+}
+
+function selectTimelinePeriod(idx){
+  idx = parseInt(idx);
+  if(idx < 0 || idx >= timelineData.length) return;
+  currentTimelineIdx = idx;
+  var p = timelineData[idx];
+
+  // Update SVG territory
+  var el = document.getElementById('tl-territory');
+  if(el && p.territory){
+    el.setAttribute('cx', p.territory.cx);
+    el.setAttribute('cy', p.territory.cy);
+    el.setAttribute('rx', p.territory.rx);
+    el.setAttribute('ry', p.territory.ry);
+    el.setAttribute('fill', p.territory.color + '40');
+    el.setAttribute('stroke', p.territory.color);
+  }
+
+  // Update dots
+  document.querySelectorAll('.tl-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+  });
+
+  // Update info
+  var info = document.getElementById('tl-info');
+  if(info){
+    info.innerHTML = '<div class="tl-period">'+escapeHtml(p.period)+'</div>' +
+      '<div class="tl-title">'+escapeHtml(p.title)+'</div>' +
+      '<div class="tl-desc">'+escapeHtml(p.desc)+'</div>';
+  }
+}
+
+/* ============ ASOSIY: PDF ============ */
 function renderFolders(id,data,isTest){
   var grid=document.getElementById(id);if(!grid)return;
   grid.innerHTML='';
@@ -597,6 +1389,7 @@ function renderFolders(id,data,isTest){
   });
 }
 function showLockAlert(){alert('🔒 Bu bo‘lim GOLD status uchun. Statusni "Profil" → "Status harid qilish" orqali oling.');}
+
 function renderTestFolderStats(){
   var grid=document.getElementById('tests-grid');if(!grid)return;
   var cards=grid.querySelectorAll('.folder-card');if(!cards.length)return;
@@ -617,6 +1410,7 @@ function getLastBookPct(bookName){
   for(var i=0;i<topics.length;i++){var list=attempts[bookName+'_'+i]||[];if(list.length){var last=list[list.length-1];if(last&&typeof last.pct==='number'){sum+=last.pct;count++;}}}
   return count>0?Math.round(sum/count):0;
 }
+
 var currentPdfUrl=null,currentZoom=1,currentVisiblePage=0,pageObserver=null;
 function saveLastPageToServer(url,idx){try{var payload=JSON.stringify({user_id:ui,url:url,page:idx});if(navigator.sendBeacon)navigator.sendBeacon('/save-page',new Blob([payload],{type:'application/json'}));else fetch('/save-page',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}).catch(()=>{});}catch(e){}}
 function saveLastPageLocal(url,idx){try{localStorage.setItem('tarxon_lastpage_'+url,String(idx));}catch(e){}}
@@ -646,18 +1440,7 @@ function scrollToPageIndex(pageIdx){
 }
 function setPdfMode(mode){document.body.classList.toggle('pdf-night',mode==='night');var bd=document.getElementById('btn-day'),bn=document.getElementById('btn-night');if(bd)bd.classList.toggle('active',mode!=='night');if(bn)bn.classList.toggle('active',mode==='night');try{localStorage.setItem('tarxon_pdf_mode',mode);}catch(e){}}
 function loadPdfMode(){var m='day';try{m=localStorage.getItem('tarxon_pdf_mode')||'day';}catch(e){}setPdfMode(m);}
-function downloadPdf(){
-  if(!currentPdfUrl){return;}
-  showCopyToast('⬇️ PDF yuklab olinmoqda...');
-  var dlUrl=currentPdfUrl+(currentPdfUrl.indexOf('?')>=0?'&':'?')+'download=1';
-  try{
-    if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openLink){
-      window.Telegram.WebApp.openLink(dlUrl);
-    }else{
-      window.open(dlUrl,'_blank');
-    }
-  }catch(e){}
-}
+function downloadPdf(){if(!currentPdfUrl)return;showCopyToast('⬇️ PDF yuklab olinmoqda...');var dlUrl=currentPdfUrl+(currentPdfUrl.indexOf('?')>=0?'&':'?')+'download=1';try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openLink){window.Telegram.WebApp.openLink(dlUrl);}else{window.open(dlUrl,'_blank');}}catch(e){}}
 async function openPdfInApp(title,url){
   currentPdfUrl=url;currentZoom=1;currentVisiblePage=0;pdfIsOpen=true;
   try{localStorage.setItem('tarxon_lastpdf_name_'+ui,title);}catch(e){}
@@ -723,12 +1506,14 @@ function closePdf(){
   document.body.classList.remove('pdf-fullscreen','pdf-landscape');
   switchPage('guides');
 }
+
 var guidesData=folderNames.map(n=>({name:n,icon:'📜'}));
 var testsData=folderNames.map(n=>({name:n,icon:''}));
 var testBooks = ''' + json.dumps(TEST_BOOKS, ensure_ascii=False) + r''';
 var currentBook=null,currentTopicIndex=0,currentIndex=0,answers=[];
 var attempts={};
 try{attempts=JSON.parse(localStorage.getItem('tarxon_attempts')||'{}');}catch(e){attempts={};}
+
 function loadAttemptsFromServer(){
   fetch('/get-attempts?user_id='+encodeURIComponent(ui))
     .then(r=>r.json())
@@ -758,11 +1543,13 @@ function loadAttemptsFromServer(){
       if(document.getElementById('page-home').classList.contains('active'))updateHomePage();
     }).catch(()=>{});
 }
+
 function shuffleArray(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var currentQuestions=[];
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));var p=document.getElementById('page-'+id);if(p)p.classList.add('active');window.scrollTo(0,0);}
 function saveTestBookToServer(bookName){try{var payload=JSON.stringify({user_id:ui,book:bookName||''});if(navigator.sendBeacon)navigator.sendBeacon('/save-book',new Blob([payload],{type:'application/json'}));else fetch('/save-book',{method:'POST',headers:{'Content-Type':'application/json'},body:payload}).catch(()=>{});}catch(e){}try{localStorage.setItem('tarxon_lastbook_'+ui,bookName||'');}catch(e){}}
 function restoreTestBookFromServer(cb){try{fetch('/get-book?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(d=>cb(d&&d.book?d.book:null)).catch(()=>{try{cb(localStorage.getItem('tarxon_lastbook_'+ui)||null);}catch(e){cb(null);}});}catch(e){try{cb(localStorage.getItem('tarxon_lastbook_'+ui)||null);}catch(err){cb(null);}}}
+
 function openBook(bookName){
   if(!isGold&&bookName!==FREE_BOOK){showLockAlert();return;}
   currentBook=bookName;activeTestBook=bookName;testIsOpen=true;
@@ -776,13 +1563,16 @@ function openBook(bookName){
     var list2=attempts[bookName+'_'+idx]||[];
     var pct=list2.length?list2[list2.length-1].pct:0;
     var color=pct>=70?'#22C55E':pct>=40?'#E5B84B':'#EF4444';
+    var bmKey = bookmarkKeyForTopic(bookName, idx);
+    var isSaved = !!userBookmarks[bmKey];
     var div=document.createElement('div');div.className='topic-item';
-    div.innerHTML='<div class="topic-top"><span class="topic-icon">📝</span><div style="flex:1;min-width:0"><div class="topic-name">'+topic.title+'</div><div class="topic-count">'+topic.questions.length+' savol</div></div></div><div class="topic-progress"><div class="topic-progress-top"><div class="topic-progress-pct" style="color:'+color+'">'+pct+'%</div></div><div class="topic-progress-bar"><div class="topic-progress-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+    div.innerHTML='<div class="topic-top"><span class="topic-icon">📝</span><div style="flex:1;min-width:0"><div class="topic-name">'+escapeHtml(topic.title)+'</div><div class="topic-count">'+topic.questions.length+' savol</div></div><button class="bm-btn '+(isSaved?'saved':'')+'" data-bm-key="'+escapeHtml(bmKey)+'" onclick="event.stopPropagation();toggleBookmark(\'topic\',\''+escapeHtml(bmKey)+'\',\''+escapeHtml(topic.title).replace(/'/g,"\\'")+'\',{book:\''+escapeHtml(bookName).replace(/'/g,"\\'")+'\',idx:'+idx+'})">'+(isSaved?'❤️':'🤍')+'</button></div><div class="topic-progress"><div class="topic-progress-top"><div class="topic-progress-pct" style="color:'+color+'">'+pct+'%</div></div><div class="topic-progress-bar"><div class="topic-progress-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
     div.onclick=()=>openIntro(idx);
     list.appendChild(div);
   });
   switchPage('topics');
 }
+
 function openIntro(idx){
   currentTopicIndex=idx;
   var topic=testBooks[currentBook][idx];
@@ -792,20 +1582,28 @@ function openIntro(idx){
   document.getElementById('start-btn').innerText=prev.length?'↻ Qayta ishlash':'▷ Boshlash';
   switchPage('test-intro');
 }
+
 function startTopic(){
   var qs=testBooks[currentBook][currentTopicIndex].questions;
   if(!qs||!qs.length){alert('Test savollari topilmadi');return;}
-  var shuffled=shuffleArray(qs);
-  currentQuestions=[];
-  shuffled.forEach(q=>{
-    var origCorrect=q.correct,indexed=q.options.map((t,i)=>({text:t,origIndex:i}));
-    var shuf=shuffleArray(indexed),newOpts=[],newCorrect=-1;
-    shuf.forEach((o,i)=>{newOpts.push(o.text);if(o.origIndex===origCorrect)newCorrect=i;});
-    currentQuestions.push({q:q.q,options:newOpts,correct:newCorrect,explain:q.explain||''});
+  // Keep original q indices
+  var indexed = qs.map((q, i) => ({q, origIdx: i}));
+  var shuffled = shuffleArray(indexed);
+  currentQuestions = shuffled.map(({q, origIdx}) => {
+    var origCorrect = q.correct;
+    var optIndexed = q.options.map((t, i) => ({text: t, origIndex: i}));
+    var shuf = shuffleArray(optIndexed);
+    var newOpts = [], newCorrect = -1;
+    shuf.forEach((o, i) => { newOpts.push(o.text); if(o.origIndex === origCorrect) newCorrect = i; });
+    return {
+      q: q.q, options: newOpts, correct: newCorrect, explain: q.explain || '',
+      orig_q_idx: origIdx
+    };
   });
   currentIndex=0;answers=currentQuestions.map(()=>null);
   switchPage('test-run');showQuestion();
 }
+
 function showQuestion(){
   var q=currentQuestions[currentIndex],total=currentQuestions.length;
   document.getElementById('test-progress').innerText='Savol '+(currentIndex+1)+' / '+total;
@@ -818,7 +1616,7 @@ function showQuestion(){
   q.options.forEach((opt,i)=>{
     var btn=document.createElement('button');
     btn.className='opt-btn'+(answers[currentIndex]===i?' selected':'');
-    btn.innerHTML='<span class="opt-letter">'+letters[i]+'</span><span>'+opt+'</span>';
+    btn.innerHTML='<span class="opt-letter">'+letters[i]+'</span><span>'+escapeHtml(opt)+'</span>';
     btn.onclick=()=>{answers[currentIndex]=i;showQuestion();};
     opts.appendChild(btn);
   });
@@ -830,10 +1628,19 @@ function prevQuestion(){if(currentIndex>0){currentIndex--;showQuestion();}}
 function askFinishTest(){document.getElementById('confirm-finish')?.classList.add('show');}
 function cancelFinishTest(){document.getElementById('confirm-finish')?.classList.remove('show');}
 function confirmFinishTest(){document.getElementById('confirm-finish')?.classList.remove('show');finishTest();}
+
 function finishTest(){
   if(!currentQuestions.length)return;
   var correct=0,wrong=0,unanswered=0;
-  currentQuestions.forEach((q,i)=>{if(answers[i]===null)unanswered++;else if(answers[i]===q.correct)correct++;else wrong++;});
+  currentQuestions.forEach((q,i)=>{
+    if(answers[i]===null) unanswered++;
+    else if(answers[i]===q.correct) correct++;
+    else {
+      wrong++;
+      // Save wrong answer for SRS
+      saveWrongAnswer(q.orig_q_idx);
+    }
+  });
   var pct=Math.round(correct/currentQuestions.length*100);
   var key=currentBook+'_'+currentTopicIndex;
   if(!attempts[key])attempts[key]=[];
@@ -852,11 +1659,26 @@ function finishTest(){
   document.getElementById('res-unanswered').innerText=unanswered;
   document.getElementById('result-title').innerText=pct>=70?'Ajoyib natija! 🎉':pct>=40?'Yaxshi, davom eting 👍':'Yana mashq qilish kerak 💪';
 }
+
+function saveWrongAnswer(origQIdx){
+  fetch('/save-wrong', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      user_id: ui,
+      book: currentBook,
+      topic_idx: currentTopicIndex,
+      q_idx: origQIdx
+    })
+  }).catch(()=>{});
+}
+
 function retryTest(){startTopic();}
 function goBackToTests(){activeTestBook=null;testIsOpen=false;saveTestBookToServer('');switchPage('tests');}
 function goBackToTopics(){switchPage('topics');}
 function goBackToIntro(){switchPage('test-intro');}
 function goBackToResult(){switchPage('result');}
+
 function openResultsList(){
   var list=attempts[currentBook+'_'+currentTopicIndex]||[],box=document.getElementById('attempts-list');
   box.innerHTML='';
@@ -871,9 +1693,11 @@ function openResultsList(){
   }
   switchPage('attempts');
 }
+
 var reviewAnswers=null;
 function openReview(){var list=attempts[currentBook+'_'+currentTopicIndex]||[];reviewAnswers=list.length?list[list.length-1].answers:answers;showReview();switchPage('review');}
 function openReviewAttempt(attempt){reviewAnswers=attempt.answers;showReview();switchPage('review');}
+
 function showReview(){
   var qs=currentQuestions,box=document.getElementById('review-list');box.innerHTML='';
   var letters=['A','B','C','D'];
@@ -900,6 +1724,7 @@ function showReview(){
   });
   if(!box.innerHTML)box.innerHTML='<div style="color:#8A94A6;text-align:center;padding:30px">Savollar yo‘q!</div>';
 }
+
 var currentUserStatus={status:'FREE',expires:0,days_left:0,streak:0,best_streak:0};
 function updateProfileStatus(){
   var pill=document.getElementById('profile-status-pill'),subInfo=document.getElementById('profile-sub-info');
@@ -913,7 +1738,9 @@ function updateProfileStatus(){
   renderFolders('tests-grid',testsData,true);
   renderTestFolderStats();
 }
+
 function updateExpireBanner(){var banner=document.getElementById('expire-banner'),text=document.getElementById('expire-banner-text');if(!banner)return;var st=currentUserStatus.status,days=currentUserStatus.days_left;if(st==='GOLD'&&days>0&&days<=3){banner.classList.add('show');if(text)text.textContent='Obunangiz tugashiga '+days+' kun qoldi! Statusni yangilang.';}else banner.classList.remove('show');}
+
 function checkStreakMilestone(streak){
   if(!streak)return;
   var milestones=[3,7,14,30,60,100];
@@ -922,6 +1749,7 @@ function checkStreakMilestone(streak){
   try{if(localStorage.getItem(key)==='1')return;localStorage.setItem(key,'1');}catch(e){return;}
   showCopyToast('🔥 '+streak+' kun ketma-ket o\'qidingiz!');
 }
+
 function refreshUserStatus(){
   fetch('/get-user-status?user_id='+encodeURIComponent(ui))
     .then(r=>r.json()).then(data=>{
@@ -931,17 +1759,19 @@ function refreshUserStatus(){
       }
     }).catch(()=>{});
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshUserStatus();loadAttemptsFromServer();}});
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshUserStatus();loadAttemptsFromServer();loadBookmarks();}});
 window.addEventListener('focus',refreshUserStatus);
+
 function openSupport(){try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink('https://t.me/TARIXON_BEK');else window.open('https://t.me/TARIXON_BEK','_blank');}catch(e){}}
 function shareApp(){var url='https://t.me/tarixonbot';var text='Buyuk o‘tmish, yorqin kelajak!';var shareUrl='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(shareUrl);else window.open(shareUrl,'_blank');}catch(e){}}
+
 var copyToastTimer=null;
 function showCopyToast(text){var toast=document.getElementById('copy-toast');if(!toast)return;toast.textContent=text||'✅ Nusxa olindi!';toast.classList.add('show');if(copyToastTimer)clearTimeout(copyToastTimer);copyToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
 function fallbackCopy(text,cb){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(cb)cb(ok);}catch(e){if(cb)cb(false);}}
 function copyCardNumber(){var num='4073420083937080';function onCopied(){showCopyToast('✅ Nusxa olindi!');try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');}catch(e){}}try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(num).then(onCopied).catch(()=>fallbackCopy(num,onCopied));else fallbackCopy(num,onCopied);}catch(e){fallbackCopy(num,onCopied);}}
 function openReceiptUpload(){var text=encodeURIComponent("Salom! 👑 GOLD status (100 000 so'm) uchun chek yubormoqchiman.\nID: "+ui+"\nIsm: "+un);var url="https://t.me/TARIXON_BEK?text="+text;try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink)window.Telegram.WebApp.openTelegramLink(url);else window.open(url,'_blank');}catch(e){}}
 
-/* BUGUN TARIXDA */
 var todayHistoryCache=null;
 function loadTodayHistory(){
   if(todayHistoryCache){renderTodayHistory(todayHistoryCache);return;}
@@ -977,8 +1807,8 @@ function formatDateUz(md){
   return d+' '+months[m-1];
 }
 
-/* LEADERBOARD */
-function escapeHtml(text){if(!text)return '';var div=document.createElement('div');div.textContent=text;return div.innerHTML;}
+function escapeHtml(text){if(text===null||text===undefined)return '';var div=document.createElement('div');div.textContent=String(text);return div.innerHTML;}
+
 function openLeaderboard(){
   showPage('leaderboard',document.querySelectorAll('.nav-item')[0]);
   var box=document.getElementById('leaderboard-list');
@@ -1030,11 +1860,12 @@ function updateHomePage(){
   items.sort((a,b)=>a.pct-b.pct);
   var selected=items.slice(0,3);
   if(!selected.length){var ft=testBooks["6-Qadimgi dunyo tarixi 2022"]||[];for(var fi=0;fi<Math.min(3,ft.length);fi++)selected.push({book:"6-Qadimgi dunyo tarixi 2022",idx:fi,title:ft[fi].title,pct:0});}
-  selected.forEach(it=>{var card=document.createElement('div');card.className='rec-card';card.innerHTML='<div class="badge-open">'+it.pct+'%</div><div class="rec-title">'+it.title+'</div><div class="icon-big">📜</div>';card.onclick=()=>{currentBook=it.book;openIntro(it.idx);};recBox.appendChild(card);});
+  selected.forEach(it=>{var card=document.createElement('div');card.className='rec-card';card.innerHTML='<div class="badge-open">'+it.pct+'%</div><div class="rec-title">'+escapeHtml(it.title)+'</div><div class="icon-big">📜</div>';card.onclick=()=>{currentBook=it.book;openIntro(it.idx);};recBox.appendChild(card);});
   if(!selected.length)recBox.innerHTML='<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
   updateExpireBanner();
   loadTodayHistory();
 }
+
 function continueLastPdf(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
   var name=(lastPdfName&&guidePdfs[lastPdfName])?lastPdfName:"6-Qadimgi dunyo tarixi 2022";
@@ -1042,10 +1873,12 @@ function continueLastPdf(){
   if(!pdfFile){showPage('guides',document.querySelectorAll('.nav-item')[1]);return;}
   openPdfInApp(name,window.location.origin+'/pdf/'+encodeURIComponent(pdfFile));
 }
+
+/* Init */
 renderFolders('guides-grid',guidesData,false);
 renderFolders('tests-grid',testsData,true);
 loadPdfMode();updateHomePage();renderTestFolderStats();updateProfileStatus();refreshUserStatus();loadAttemptsFromServer();
-loadTodayHistory();
+loadTodayHistory();loadBookmarks();initSearch();
 restoreTestBookFromServer(bookName=>{if(bookName&&testBooks[bookName]){activeTestBook=bookName;testIsOpen=true;}});
 </script>
 </body></html>
@@ -1183,8 +2016,7 @@ async def handle_today_history(request: web.Request) -> web.Response:
             fact_idx = day_of_year % len(HISTORY_FACTS)
             quote_idx = day_of_year % len(HISTORY_QUOTES)
             return web.json_response({
-                "date": key,
-                "events": [],
+                "date": key, "events": [],
                 "fact": HISTORY_FACTS[fact_idx],
                 "quote": HISTORY_QUOTES[quote_idx],
             })
@@ -1235,6 +2067,289 @@ async def handle_get_leaderboard(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"leaderboard": [], "error": str(e)}, status=400)
 
+# ============ YANGI: SEARCH ============
+async def handle_search(request: web.Request) -> web.Response:
+    try:
+        q = (request.query.get("q") or "").strip().lower()
+        result = {"topics": [], "questions": [], "pdfs": []}
+        if len(q) < 2:
+            return web.json_response(result)
+        for book_name, topics in TEST_BOOKS.items():
+            for t_idx, topic in enumerate(topics):
+                if q in topic.get("title", "").lower():
+                    result["topics"].append({
+                        "book": book_name, "idx": t_idx,
+                        "title": topic["title"],
+                        "q_count": len(topic.get("questions", [])),
+                    })
+                for q_idx, question in enumerate(topic.get("questions", [])):
+                    q_text = question.get("q", "").lower()
+                    opt_match = any(q in opt.lower() for opt in question.get("options", []))
+                    if q in q_text or opt_match:
+                        result["questions"].append({
+                            "book": book_name, "topic_idx": t_idx, "q_idx": q_idx,
+                            "topic_title": topic["title"],
+                            "q": question["q"][:140],
+                        })
+                        if len(result["questions"]) >= 30:
+                            break
+                if len(result["questions"]) >= 30:
+                    break
+            if len(result["questions"]) >= 30:
+                break
+        for name in guidePdfs:
+            if q in name.lower():
+                result["pdfs"].append({"name": name})
+        return web.json_response(result)
+    except Exception as e:
+        return web.json_response({"topics": [], "questions": [], "pdfs": [], "error": str(e)}, status=400)
+
+# ============ YANGI: BOOKMARKS ============
+async def handle_bookmark(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        uid = str(data.get("user_id", "0"))
+        if is_blocked(uid):
+            return web.json_response({"ok": False}, status=403)
+        action = data.get("action", "add")
+        key = data.get("key", "")
+        if not uid or not key:
+            return web.json_response({"ok": False}, status=400)
+        u_bm = bookmarks.get(uid, {})
+        if not isinstance(u_bm, dict): u_bm = {}
+        if action == "add":
+            u_bm[key] = {
+                "type": data.get("type", "topic"),
+                "name": data.get("name", ""),
+                "data": data.get("data", {}),
+                "ts": int(time.time()),
+            }
+        elif action == "remove":
+            u_bm.pop(key, None)
+        bookmarks[uid] = u_bm
+        save_bookmarks()
+        return web.json_response({"ok": True, "bookmarks": u_bm})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_get_bookmarks(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.query.get("user_id", "0"))
+        bm = bookmarks.get(uid, {})
+        if not isinstance(bm, dict): bm = {}
+        return web.json_response({"bookmarks": bm})
+    except Exception:
+        return web.json_response({"bookmarks": {}})
+
+# ============ YANGI: USER STATS ============
+async def handle_user_stats(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.query.get("user_id", "0"))
+        u_att = attempts.get(uid, {})
+        if not isinstance(u_att, dict): u_att = {}
+
+        total_attempts = 0
+        total_correct = 0
+        total_questions = 0
+        all_pcts = []
+        daily = {}
+        book_attempts = {}
+
+        for key, lst in u_att.items():
+            if not isinstance(lst, list): continue
+            book = key.rsplit("_", 1)[0]
+            for a in lst:
+                if not isinstance(a, dict): continue
+                total_attempts += 1
+                total_correct += a.get("correct", 0)
+                total_questions += a.get("total", 0)
+                pct = a.get("pct", 0)
+                all_pcts.append(pct)
+                ts = attempt_ts(a)
+                if ts:
+                    date = datetime.fromtimestamp(ts, UZB_TZ).strftime("%Y-%m-%d")
+                    daily.setdefault(date, []).append(pct)
+                book_attempts.setdefault(book, []).append(pct)
+
+        completed_topics = 0
+        for key, lst in u_att.items():
+            if lst and isinstance(lst[-1], dict) and lst[-1].get("pct", 0) >= 70:
+                completed_topics += 1
+
+        total_topics = sum(len(ts) for ts in TEST_BOOKS.values())
+
+        book_list = []
+        for book, pcts in book_attempts.items():
+            avg = round(sum(pcts) / len(pcts)) if pcts else 0
+            book_completed = 0
+            for key, lst in u_att.items():
+                if key.startswith(book + "_") and lst and isinstance(lst[-1], dict) and lst[-1].get("pct", 0) >= 70:
+                    book_completed += 1
+            book_list.append({
+                "book": book,
+                "attempts": len(pcts),
+                "avg_pct": avg,
+                "topics_completed": book_completed,
+                "total_topics": len(TEST_BOOKS.get(book, [])),
+            })
+
+        book_list.sort(key=lambda x: -x["avg_pct"])
+        strongest = book_list[0] if book_list else None
+        weakest = book_list[-1] if book_list else None
+
+        today = datetime.now(UZB_TZ)
+        last7 = []
+        for i in range(6, -1, -1):
+            d = (today - timedelta(days=i)).strftime("%Y-%m-%d")
+            pcts = daily.get(d, [])
+            last7.append({
+                "date": d,
+                "label": (today - timedelta(days=i)).strftime("%d/%m"),
+                "count": len(pcts),
+                "avg": round(sum(pcts) / len(pcts)) if pcts else 0,
+            })
+
+        u_wrong = wrong_answers.get(uid, {})
+        wrong_count = len(u_wrong) if isinstance(u_wrong, dict) else 0
+
+        return web.json_response({
+            "total_attempts": total_attempts,
+            "total_correct": total_correct,
+            "total_questions": total_questions,
+            "avg_pct": round(sum(all_pcts) / len(all_pcts)) if all_pcts else 0,
+            "completed_topics": completed_topics,
+            "total_topics": total_topics,
+            "strongest": strongest,
+            "weakest": weakest,
+            "last7": last7,
+            "books": book_list,
+            "wrong_answers_count": wrong_count,
+        })
+    except Exception as e:
+        return web.json_response({"error": str(e)}, status=400)
+
+# ============ YANGI: WRONG ANSWERS (SRS) ============
+async def handle_save_wrong(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        uid = str(data.get("user_id", "0"))
+        if is_blocked(uid):
+            return web.json_response({"ok": False}, status=403)
+        book = data.get("book")
+        topic_idx = int(data.get("topic_idx", 0))
+        q_idx = int(data.get("q_idx", 0))
+
+        topics = TEST_BOOKS.get(book, [])
+        if topic_idx >= len(topics):
+            return web.json_response({"ok": False}, status=400)
+        topic = topics[topic_idx]
+        questions = topic.get("questions", [])
+        if q_idx >= len(questions):
+            return web.json_response({"ok": False}, status=400)
+        q = questions[q_idx]
+
+        h = q_hash(book, topic_idx, q_idx, q.get("q", ""))
+        now = int(time.time())
+
+        u_wrong = wrong_answers.get(uid, {})
+        if not isinstance(u_wrong, dict): u_wrong = {}
+
+        if h in u_wrong:
+            u_wrong[h]["wrong_count"] = int(u_wrong[h].get("wrong_count", 0)) + 1
+            u_wrong[h]["interval_idx"] = 0
+            u_wrong[h]["next_due"] = now + SRS_INTERVALS[0] * 86400
+            u_wrong[h]["last_seen"] = now
+        else:
+            u_wrong[h] = {
+                "book": book,
+                "topic_idx": topic_idx,
+                "q_idx": q_idx,
+                "topic_title": topic.get("title", ""),
+                "q": q.get("q", ""),
+                "options": q.get("options", []),
+                "correct": q.get("correct", 0),
+                "explain": q.get("explain", ""),
+                "interval_idx": 0,
+                "next_due": now + SRS_INTERVALS[0] * 86400,
+                "last_seen": now,
+                "wrong_count": 1,
+                "correct_count": 0,
+                "created": now,
+            }
+        wrong_answers[uid] = u_wrong
+        save_wrong()
+        return web.json_response({"ok": True})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_wrong_answers(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.query.get("user_id", "0"))
+        now = int(time.time())
+        u_wrong = wrong_answers.get(uid, {})
+        if not isinstance(u_wrong, dict): u_wrong = {}
+        items = []
+        due_count = 0
+        for h, e in u_wrong.items():
+            if not isinstance(e, dict): continue
+            next_due = int(e.get("next_due", 0))
+            is_due = next_due <= now
+            if is_due: due_count += 1
+            days_until = max(0, (next_due - now) // 86400) if next_due > now else 0
+            items.append({
+                "hash": h,
+                "book": e.get("book", ""),
+                "topic_title": e.get("topic_title", ""),
+                "q": e.get("q", ""),
+                "options": e.get("options", []),
+                "correct": e.get("correct", 0),
+                "explain": e.get("explain", ""),
+                "next_due": next_due,
+                "is_due": is_due,
+                "days_until": days_until,
+                "wrong_count": int(e.get("wrong_count", 0)),
+                "correct_count": int(e.get("correct_count", 0)),
+                "interval_idx": int(e.get("interval_idx", 0)),
+            })
+        items.sort(key=lambda x: x["next_due"])
+        return web.json_response({"items": items, "due_count": due_count})
+    except Exception as e:
+        return web.json_response({"items": [], "due_count": 0, "error": str(e)}, status=400)
+
+async def handle_review_wrong(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        uid = str(data.get("user_id", "0"))
+        h = data.get("hash", "")
+        correct = bool(data.get("correct", False))
+        if is_blocked(uid):
+            return web.json_response({"ok": False}, status=403)
+        u_wrong = wrong_answers.get(uid, {})
+        if not isinstance(u_wrong, dict) or h not in u_wrong:
+            return web.json_response({"ok": False}, status=404)
+        e = u_wrong[h]
+        now = int(time.time())
+        if correct:
+            e["correct_count"] = int(e.get("correct_count", 0)) + 1
+            new_idx = min(int(e.get("interval_idx", 0)) + 1, len(SRS_INTERVALS) - 1)
+            e["interval_idx"] = new_idx
+            e["next_due"] = now + SRS_INTERVALS[new_idx] * 86400
+            next_days = SRS_INTERVALS[new_idx]
+        else:
+            e["wrong_count"] = int(e.get("wrong_count", 0)) + 1
+            e["interval_idx"] = 0
+            e["next_due"] = now + SRS_INTERVALS[0] * 86400
+            next_days = SRS_INTERVALS[0]
+        e["last_seen"] = now
+        wrong_answers[uid] = u_wrong
+        save_wrong()
+        return web.json_response({"ok": True, "next_days": next_days})
+    except Exception as e:
+        return web.json_response({"ok": False, "error": str(e)}, status=400)
+
+async def handle_timeline(request: web.Request) -> web.Response:
+    return web.json_response({"periods": TIMELINE_DATA})
+
 async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
@@ -1250,6 +2365,16 @@ async def start_web_server():
     app.router.add_get("/get-attempts", handle_get_attempts)
     app.router.add_get("/today-history", handle_today_history)
     app.router.add_get("/get-leaderboard", handle_get_leaderboard)
+    # Yangi
+    app.router.add_get("/search", handle_search)
+    app.router.add_post("/bookmark", handle_bookmark)
+    app.router.add_get("/get-bookmarks", handle_get_bookmarks)
+    app.router.add_get("/user-stats", handle_user_stats)
+    app.router.add_post("/save-wrong", handle_save_wrong)
+    app.router.add_get("/wrong-answers", handle_wrong_answers)
+    app.router.add_post("/review-wrong", handle_review_wrong)
+    app.router.add_get("/timeline", handle_timeline)
+
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
     await runner.setup()
@@ -1257,12 +2382,12 @@ async def start_web_server():
     await site.start()
     return runner
 
+# ============ BOT HANDLERS ============
 bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
 def extract_user_id(text):
-    if not text:
-        return None
+    if not text: return None
     m = re.search(r'\b(\d{6,12})\b', text)
     return m.group(1) if m else None
 
@@ -1360,15 +2485,13 @@ async def background_status_task():
                 save_users()
 
             for check_hour, key in ((8, "morning"), (20, "evening")):
-                if uzb_now.hour != check_hour:
-                    continue
+                if uzb_now.hour != check_hour: continue
                 tag_field = f"last_daily_{key}"
                 sent = 0
                 for uid, u in list(users.items()):
                     if not isinstance(u, dict): continue
                     if u.get("blocked"): continue
-                    if u.get(tag_field) == today_str:
-                        continue
+                    if u.get(tag_field) == today_str: continue
                     try:
                         uid_int = int(uid)
                     except Exception:
@@ -1386,12 +2509,36 @@ async def background_status_task():
                         users[str(uid)] = u
                         sent += 1
                         await asyncio.sleep(0.05)
-                    except Exception as e:
+                    except Exception:
                         u[tag_field] = today_str
                         users[str(uid)] = u
                 if sent > 0:
                     save_users()
                     print(f"Daily {key} reminder sent to {sent} users")
+
+            # SRS eslatmalari — har kuni soat 10 da xato savollar borligini eslatish
+            if uzb_now.hour == 10:
+                for uid, u_wrong in list(wrong_answers.items()):
+                    if not isinstance(u_wrong, dict) or not u_wrong: continue
+                    u_info = users.get(str(uid), {})
+                    if not isinstance(u_info, dict): continue
+                    if u_info.get("blocked"): continue
+                    if u_info.get("last_srs_warn") == today_str: continue
+                    due_count = sum(1 for e in u_wrong.values() if isinstance(e, dict) and int(e.get("next_due", 0)) <= now_ts)
+                    if due_count < 3: continue
+                    try:
+                        query = urlencode({"id": uid})
+                        kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📝 Xato savollarni takrorlash", web_app=WebAppInfo(url=f"{WEBAPP_URL}?{query}"))]])
+                        await bot.send_message(
+                            int(uid),
+                            f"📝 <b>Xato savollar eslatmasi</b>\n\nSizda <b>{due_count} ta</b> xato savol takrorlashga tayyor!\n\nIlmiy jihatdan eng samarali usul — spaced repetition — orqali bilimingizni mustahkamlang.",
+                            reply_markup=kb
+                        )
+                        u_info["last_srs_warn"] = today_str
+                        users[str(uid)] = u_info
+                    except Exception as e:
+                        print(f"SRS reminder error {uid}:", e)
+                save_users()
         except Exception as e:
             print("Background task error:", e)
         await asyncio.sleep(600)
@@ -1430,10 +2577,8 @@ async def check_sub_callback(callback: types.CallbackQuery):
         query = urlencode({"id": user_id, "name": username})
         web_app = WebAppInfo(url=f"{WEBAPP_URL}?{query}")
         keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🏛️ TARIXON ilovasini ochish", web_app=web_app)]])
-        try:
-            await callback.message.delete()
-        except Exception:
-            pass
+        try: await callback.message.delete()
+        except Exception: pass
         await callback.message.answer(
             f"Salom, <b>{username}</b>!\n\n<b>TARIXON</b> — Buyuk o‘tmish, yorqin kelajak!\n\nID: <code>{user_id}</code>\nTarix kurslarini boshlash uchun pastdagi tugmani bosing:",
             reply_markup=keyboard
@@ -1450,7 +2595,7 @@ async def gold_cmd(message: types.Message):
         text += " " + (message.reply_to_message.text or message.reply_to_message.caption or "")
     target_id = extract_user_id(text)
     if not target_id:
-        await message.answer("❌ Foydalanish: <code>/gold 1070302014</code> yoki ID bor xabarga javoban yozing.")
+        await message.answer("❌ Foydalanish: <code>/gold 1070302014</code>")
         return
     await message.answer(f"👤 ID: <code>{target_id}</code>\nStatusni 👑 GOLD ga o'tkazamizmi?", reply_markup=admin_confirm_kb(target_id))
 
@@ -1479,12 +2624,18 @@ async def status_cmd(message: types.Message):
     att_count = user_attempts_count(target_id)
     streak = int(u_info.get("streak", 0))
     best = int(u_info.get("best_streak", 0))
+    u_bm = bookmarks.get(str(target_id), {})
+    bm_count = len(u_bm) if isinstance(u_bm, dict) else 0
+    u_wrong = wrong_answers.get(str(target_id), {})
+    wr_count = len(u_wrong) if isinstance(u_wrong, dict) else 0
     await message.answer(
         f"👤 ID: <code>{target_id}</code>\n"
         f"Status: <b>{st['status']}</b>\n"
         f"Qolgan kun: <b>{st['days_left']}</b>\n"
         f"🔥 Streak: <b>{streak} kun</b> (rekord: {best})\n"
-        f"Test urinishlari: <b>{att_count}</b>{blocked}"
+        f"Test urinishlari: <b>{att_count}</b>\n"
+        f"🔖 Saqlangan: <b>{bm_count}</b>\n"
+        f"📝 Xato savollar: <b>{wr_count}</b>{blocked}"
     )
 
 @dp.message(Command("users"))
@@ -1522,29 +2673,21 @@ async def stats_cmd(message: types.Message):
     now = int(time.time())
     day_ago = now - 86400
     week_ago = now - 7 * 86400
-
     total_users = len(users)
     joined_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= day_ago)
     joined_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("joined", 0) >= week_ago)
     active_today = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= day_ago)
     active_week = sum(1 for u in users.values() if isinstance(u, dict) and u.get("last_seen", 0) >= week_ago)
     blocked_count = sum(1 for u in users.values() if isinstance(u, dict) and u.get("blocked"))
-
     active_streak = sum(1 for u in users.values() if isinstance(u, dict) and int(u.get("streak", 0)) >= 2)
     max_streak = max((int(u.get("streak", 0)) for u in users.values() if isinstance(u, dict)), default=0)
-
-    gold_count = 0
-    for uid in users:
-        st = get_user_status_data(uid)
-        if st["status"] == "GOLD": gold_count += 1
+    gold_count = sum(1 for uid in users if get_user_status_data(uid)["status"] == "GOLD")
     free_count = total_users - gold_count
-
     total_attempts = 0
     today_attempts = 0
     week_attempts = 0
     today_scores = []
     week_scores = []
-
     for uid, u_att in attempts.items():
         if not isinstance(u_att, dict): continue
         for key, lst in u_att.items():
@@ -1558,21 +2701,27 @@ async def stats_cmd(message: types.Message):
                 if ts >= week_ago:
                     week_attempts += 1
                     if isinstance(a.get("pct"), (int, float)): week_scores.append(a["pct"])
-
     avg_today = round(sum(today_scores) / len(today_scores)) if today_scores else 0
     avg_week = round(sum(week_scores) / len(week_scores)) if week_scores else 0
-
+    total_bookmarks = sum(len(v) for v in bookmarks.values() if isinstance(v, dict))
+    total_wrong = sum(len(v) for v in wrong_answers.values() if isinstance(v, dict))
+    due_wrong = 0
+    for v in wrong_answers.values():
+        if not isinstance(v, dict): continue
+        for e in v.values():
+            if isinstance(e, dict) and int(e.get("next_due", 0)) <= now:
+                due_wrong += 1
     text = (
         f"📊 <b>TARIXON statistikasi</b>\n\n"
         f"👥 <b>Foydalanuvchilar</b>\n"
         f"• Jami: <b>{total_users}</b>\n"
-        f"• Bugun qo'shilgan: <b>{joined_today}</b>\n"
-        f"• Bu hafta: <b>{joined_week}</b>\n"
+        f"• Bugun: <b>{joined_today}</b>\n"
+        f"• Hafta: <b>{joined_week}</b>\n"
         f"• Faol (bugun): <b>{active_today}</b>\n"
         f"• Faol (hafta): <b>{active_week}</b>\n\n"
         f"🔥 <b>Faollik</b>\n"
-        f"• Streak ≥ 2 kun: <b>{active_streak}</b>\n"
-        f"• Eng uzun streak: <b>{max_streak} kun</b>\n\n"
+        f"• Streak ≥ 2: <b>{active_streak}</b>\n"
+        f"• Eng uzun: <b>{max_streak} kun</b>\n\n"
         f"👑 <b>Statuslar</b>\n"
         f"• GOLD: <b>{gold_count}</b>\n"
         f"• FREE: <b>{free_count}</b>\n"
@@ -1580,9 +2729,11 @@ async def stats_cmd(message: types.Message):
         f"📝 <b>Test urinishlari</b>\n"
         f"• Jami: <b>{total_attempts}</b>\n"
         f"• Bugun: <b>{today_attempts}</b>\n"
-        f"• Bu hafta: <b>{week_attempts}</b>\n"
-        f"• O'rtacha ball (bugun): <b>{avg_today}%</b>\n"
-        f"• O'rtacha ball (hafta): <b>{avg_week}%</b>"
+        f"• Hafta: <b>{week_attempts}</b>\n"
+        f"• O'rtacha (bugun): <b>{avg_today}%</b>\n"
+        f"• O'rtacha (hafta): <b>{avg_week}%</b>\n\n"
+        f"🔖 <b>Saqlanganlar</b>: <b>{total_bookmarks}</b>\n"
+        f"📝 <b>Xato savollar</b>: <b>{total_wrong}</b> (due: <b>{due_wrong}</b>)"
     )
     await message.answer(text)
 
