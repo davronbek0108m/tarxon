@@ -111,7 +111,7 @@ HISTORY_QUOTES = [
     "Tarix — bu avlodlar xotirasi.",
     "Buyuk xalqning tarixi — buyuk saboqlar to'plami.",
     "Tarixni unutgan xalq — qayta yoziladi.",
-    "O'tmish — bugunning kaliti, kelakajak — bugunning mevasi.",
+    "O'tmish — bugunning kaliti, kelajak — bugunning mevasi.",
 ]
 
 # Haqiqiy geografik xarita (TopoJSON/GeoJSON) uchun davlatlar, markaz va markerlar
@@ -625,8 +625,6 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .wrong-btn{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:16px}
 .wrong-btn:disabled{background:#2A3448;color:#5A6478;cursor:not-allowed}
 
-
-
 /* ============ TIMELINE / GEO MAP ============ */
 .timeline-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:20px;padding:16px;margin-bottom:18px}
 .timeline-map-wrap{position:relative;background:#091120;border:1px solid #1E2C44;border-radius:16px;margin-bottom:14px;overflow:hidden;height:300px}
@@ -639,6 +637,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .map-graticule{fill:none;stroke:rgba(138,148,166,.12);stroke-width:.5}
 .map-marker-dot{stroke:#0B0F19;stroke-width:1.4}
 .map-marker-lbl{fill:#fff;font-size:10px;font-weight:700;paint-order:stroke;stroke:#0B0F19;stroke-width:3px}
+.map-country-lbl{fill:rgba(255,255,255,.88);font-size:7.5px;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#091120;stroke-width:2.2px}
 .timeline-slider-wrap{margin-bottom:16px}
 .timeline-slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:#1B2338;outline:none}
 .timeline-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 2px 8px rgba(229,184,75,.5)}
@@ -713,9 +712,6 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div id="page-profile" class="page">
 <div class="profile-hero"><div class="avatar-big">🏛️</div><h3 id="profile-name">Foydalanuvchi</h3><p>ID: <span id="profile-id">0</span></p><div id="profile-status-pill" class="status-pill free">STATUS: 🔓 FREE</div><div id="profile-sub-info" class="sub-info green" style="display:none"></div><div id="profile-streak" class="streak-pill" style="display:none">🔥 <span id="streak-count">0</span> kun ketma-ket</div></div>
 <div class="profile-menu-card" onclick="openUserStats()"><div class="profile-menu-icon">📊</div><div class="profile-menu-text"><h4>Statistika</h4><p>Batafsil natijalar va grafik</p></div></div>
-<div class="profile-menu-card" onclick="openBookmarks()"><div class="profile-menu-icon">🔖</div><div class="profile-menu-text"><h4>Saqlanganlar</h4><p>Xatcho'pga olingan mavzular</p></div></div>
-<div class="profile-menu-card" onclick="openWrongAnswers()"><div class="profile-menu-icon">📝</div><div class="profile-menu-text"><h4>Xato savollar</h4><p>Takrorlash tizimi (SRS)</p></div></div>
-<div class="profile-menu-card" onclick="openTimeline()"><div class="profile-menu-icon">🗺️</div><div class="profile-menu-text"><h4>Interaktiv xarita</h4><p>Davrlar bo'yicha tarix</p></div></div>
 <div class="profile-menu-card" onclick="openLeaderboard()"><div class="profile-menu-icon">🏆</div><div class="profile-menu-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar</p></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
 <div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
@@ -1294,10 +1290,58 @@ var COUNTRY_ALIASES = {
   "Dem. Rep. Korea": "North Korea"
 };
 
+var COUNTRY_LABELS_UZ = {
+  "Uzbekistan": "Oʻzbekiston",
+  "Kazakhstan": "Qozogʻiston",
+  "Kyrgyzstan": "Qirgʻiziston",
+  "Kyrgyz Republic": "Qirgʻiziston",
+  "Tajikistan": "Tojikiston",
+  "Turkmenistan": "Turkmaniston",
+  "Afghanistan": "Afgʻoniston",
+  "Iran": "Eron",
+  "Iraq": "Iroq",
+  "Turkey": "Turkiya",
+  "Syria": "Suriya",
+  "Saudi Arabia": "Saudiya Arabistoni",
+  "Egypt": "Misr",
+  "India": "Hindiston",
+  "Pakistan": "Pokiston",
+  "China": "Xitoy",
+  "Mongolia": "Moʻgʻuliston",
+  "Russia": "Rossiya",
+  "Ukraine": "Ukraina",
+  "Germany": "Germaniya",
+  "France": "Fransiya",
+  "United Kingdom": "Buyuk Britaniya",
+  "Italy": "Italiya",
+  "Spain": "Ispaniya",
+  "Poland": "Polsha",
+  "Japan": "Yaponiya",
+  "South Korea": "Janubiy Koreya",
+  "North Korea": "Shimoliy Koreya",
+  "United States": "AQSh",
+  "Canada": "Kanada",
+  "Brazil": "Braziliya",
+  "Argentina": "Argentina",
+  "Australia": "Avstraliya",
+  "Algeria": "Jazoir",
+  "Libya": "Liviya",
+  "Sudan": "Sudan",
+  "Ethiopia": "Efiopiya",
+  "South Africa": "JAR",
+  "Nigeria": "Nigeriya",
+  "Indonesia": "Indoneziya"
+};
+
 function normalizeCountryName(name){
   if(!name) return '';
   var s = String(name).trim();
   return COUNTRY_ALIASES[s] || s;
+}
+
+function getCountryLabel(rawName){
+  var norm = normalizeCountryName(rawName);
+  return COUNTRY_LABELS_UZ[norm] || COUNTRY_LABELS_UZ[rawName] || norm;
 }
 
 function setMapStatus(msg){
@@ -1306,7 +1350,6 @@ function setMapStatus(msg){
 }
 
 async function fetchGeoJsonWorld(){
-  // 1) TopoJSON (world-atlas) -> GeoJSON
   var topoUrls = [
     '/geojson/countries-110m.json',
     'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
@@ -1325,7 +1368,6 @@ async function fetchGeoJsonWorld(){
       }
     }catch(e){}
   }
-  // 2) To'g'ridan-to'g'ri GeoJSON fallback
   var geoUrls = [
     'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson',
     'https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_110m_admin_0_countries.geojson'
@@ -1344,7 +1386,6 @@ async function fetchGeoJsonWorld(){
 }
 
 function buildFallbackGeoJson(){
-  // Offline/CDN bloklangan holat uchun minimal GeoJSON (Markaziy Osiyo va qo'shni davlatlar)
   var box = function(name, lon1, lat1, lon2, lat2){
     return {
       type: "Feature",
@@ -1406,7 +1447,6 @@ function initGeoSvg(){
   var path = d3.geoPath().projection(projection);
   var gRoot = svg.append('g').attr('class', 'geo-root');
 
-  // Graticule (parallel/meridian to'ri)
   var graticule = d3.geoGraticule10();
   gRoot.append('path')
     .datum(graticule)
@@ -1423,12 +1463,13 @@ function initGeoSvg(){
     .attr('d', path)
     .on('click', function(event, d){
       var rawName = (d.properties && (d.properties.name || d.properties.NAME || d.properties.ADMIN)) || 'Davlat';
-      var name = normalizeCountryName(rawName);
+      var name = getCountryLabel(rawName);
       geoMapState.selectedCountry = name;
-      setMapStatus('📍 '+name+' (GeoJSON)');
+      setMapStatus('📍 '+name);
       showCopyToast('🗺️ '+name);
     });
 
+  gRoot.append('g').attr('class', 'labels-layer');
   gRoot.append('g').attr('class', 'markers-layer');
 
   var zoom = d3.zoom()
@@ -1449,6 +1490,7 @@ function renderGeoMapPeriod(p){
   if(!p || !geoMapState.loaded || !geoMapState.gRoot) return;
   var activeSet = new Set((p.countries || []).map(normalizeCountryName));
   var color = p.color || '#E5B84B';
+  var isCurrentEra = p.id === 'mustaqil';
 
   geoMapState.gRoot.selectAll('path.map-country')
     .classed('active-territory', function(d){
@@ -1460,6 +1502,31 @@ function renderGeoMapPeriod(p){
       if(activeSet.has(normalizeCountryName(rawName))) return color + 'AA';
       return '#192438';
     });
+
+  // Hozirgi davr bosilganda qolgan davlatlar hududida davlat nomlarini chiqarish
+  var labelsLayer = geoMapState.gRoot.select('g.labels-layer');
+  labelsLayer.selectAll('*').remove();
+  if(isCurrentEra && geoMapState.path && geoMapState.geojson){
+    var seenLabels = new Set();
+    var pathGen = geoMapState.path;
+    geoMapState.geojson.features.forEach(function(d){
+      var rawName = (d.properties && (d.properties.name || d.properties.NAME || d.properties.ADMIN)) || '';
+      var norm = normalizeCountryName(rawName);
+      if(!norm || activeSet.has(norm)) return;
+      var labelText = getCountryLabel(rawName);
+      if(!labelText || seenLabels.has(labelText)) return;
+      var area = pathGen.area(d);
+      if(!area || area < 18) return;
+      var centroid = pathGen.centroid(d);
+      if(!centroid || isNaN(centroid[0]) || isNaN(centroid[1])) return;
+      seenLabels.add(labelText);
+      labelsLayer.append('text')
+        .attr('class', 'map-country-lbl')
+        .attr('x', centroid[0])
+        .attr('y', centroid[1])
+        .text(labelText);
+    });
+  }
 
   // Shahar markerlari
   var markersLayer = geoMapState.gRoot.select('g.markers-layer');
@@ -1483,9 +1550,9 @@ function renderGeoMapPeriod(p){
   if(p.center && geoMapState.svg && geoMapState.zoom){
     var targetPt = proj(p.center);
     if(targetPt){
-      var k = p.id === 'mustaqil' || p.id === 'ssr' ? 3.4 : (p.id === 'mongol' ? 1.45 : 2.15);
-      var tx = geoMapState.width / 2 - targetPt[0] * k;
-      var ty = geoMapState.height / 2 - targetPt[1] * k;
+      var k = isCurrentEra ? 1.05 : (p.id === 'ssr' ? 3.4 : (p.id === 'mongol' ? 1.45 : 2.15));
+      var tx = isCurrentEra ? 0 : (geoMapState.width / 2 - targetPt[0] * k);
+      var ty = isCurrentEra ? 0 : (geoMapState.height / 2 - targetPt[1] * k);
       geoMapState.svg.transition().duration(550).call(
         geoMapState.zoom.transform,
         d3.zoomIdentity.translate(tx, ty).scale(k)
@@ -2073,7 +2140,6 @@ async def handle_health(request: web.Request) -> web.Response:
     return web.Response(text="OK", content_type="text/plain")
 
 async def handle_geojson_map(request: web.Request) -> web.Response:
-    # Loyiha papkasida lokal countries-110m.json bo'lsa, shu orqali beradi
     local_topo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "countries-110m.json")
     if os.path.exists(local_topo):
         try:
