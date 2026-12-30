@@ -114,46 +114,99 @@ HISTORY_QUOTES = [
     "O'tmish — bugunning kaliti, kelakajak — bugunning mevasi.",
 ]
 
+# Haqiqiy geografik xarita (TopoJSON/GeoJSON) uchun davlatlar, markaz va markerlar
 TIMELINE_DATA = [
-    {"id": "baqtriya", "period": "Mil.avv. 3000-327", "title": "Baqtriya va So'g'diyona",
-     "desc": "O'rta Osiyoning ilk davlatlari. Zardushtiylik vatani. Baqtriya poytaxti — Balx, So'g'diyona — Samarqand.",
-     "territory": {"cx": 200, "cy": 160, "rx": 55, "ry": 45, "color": "#8B5CF6"}},
-    {"id": "ahamoniylar", "period": "Mil.avv. 550-330", "title": "Ahamoniylar imperiyasi",
-     "desc": "Buyuk Kir tomonidan asos solingan ulkan imperiya. O'rta Osiyo uning tarkibiga kirgan.",
-     "territory": {"cx": 190, "cy": 150, "rx": 95, "ry": 70, "color": "#F59E0B"}},
-    {"id": "iskandar", "period": "Mil.avv. 330-150", "title": "Iskandar Zulqarnayn davri",
-     "desc": "Makedoniyalik Iskandar O'rta Osiyoni egalladi. Yunon-Baqtriya davlati tashkil topdi.",
-     "territory": {"cx": 185, "cy": 155, "rx": 80, "ry": 65, "color": "#3B82F6"}},
-    {"id": "kushon", "period": "I-III asrlar", "title": "Kushon podsholigi",
-     "desc": "Buyuk ipak yo'li gullagan davr. Budda dini Markaziy Osiyoga tarqaldi. Poytaxt — Qanishka shahri.",
-     "territory": {"cx": 200, "cy": 155, "rx": 85, "ry": 60, "color": "#10B981"}},
-    {"id": "turk", "period": "VI-VIII asrlar", "title": "Turk xoqonligi",
-     "desc": "G'arbiy Turk xoqonligi davrida savdo va madaniyat rivojlandi. So'g'd savdogarlari mashhur edi.",
-     "territory": {"cx": 195, "cy": 145, "rx": 100, "ry": 70, "color": "#EC4899"}},
-    {"id": "somoniylar", "period": "819-999", "title": "Somoniylar davlati",
-     "desc": "O'rta Osiyo va Eronni birlashtirgan buyuk davlat. Buxoro — ilmiy va madaniy markaz. Al-Xorazmiy, Ibn Sino, Beruniy yashagan.",
-     "territory": {"cx": 190, "cy": 145, "rx": 110, "ry": 75, "color": "#E5B84B"}},
-    {"id": "qoraxoniylar", "period": "XI-XII asrlar", "title": "Qoraxoniylar va Saljuqiylar",
-     "desc": "Turkiy sulolalar hukm surdi. O'rta Osiyo islom madaniyati markaziga aylandi.",
-     "territory": {"cx": 195, "cy": 150, "rx": 105, "ry": 70, "color": "#F97316"}},
-    {"id": "mongol", "period": "XIII asr", "title": "Mo'g'ul bosqini",
-     "desc": "Chingizxon qo'shinlari O'rta Osiyoni egalladi. Shaharlar vayron qilindi. Keyinchalik Chig'atoy ulusi tashkil topdi.",
-     "territory": {"cx": 200, "cy": 145, "rx": 130, "ry": 85, "color": "#EF4444"}},
-    {"id": "temur", "period": "1370-1405", "title": "Amir Temur saltanati",
-     "desc": "Buyuk Sohibqiron imperiyasi — Hindiston, Eron, Kichik Osiyodan Xitoy chegaralarigacha cho'zilgan. Poytaxt — Samarqand.",
-     "territory": {"cx": 195, "cy": 145, "rx": 140, "ry": 95, "color": "#E5B84B"}},
-    {"id": "temuriylar", "period": "1405-1507", "title": "Temuriylar davri",
-     "desc": "Mirzo Ulug'bek — astronom, Husayn Boyqaro — madaniyat homiysi. Hirot va Samarqand — ilm markazlari.",
-     "territory": {"cx": 195, "cy": 150, "rx": 100, "ry": 70, "color": "#6366F1"}},
-    {"id": "xonliklar", "period": "1500-1920", "title": "Xiva, Buxoro, Qo'qon xonliklari",
-     "desc": "Uch buyuk xonlik mavjud bo'ldi. XIX asrda Rossiya imperiyasi tomonidan bosib olindi.",
-     "territory": {"cx": 195, "cy": 155, "rx": 90, "ry": 65, "color": "#22C55E"}},
-    {"id": "ssr", "period": "1924-1991", "title": "O'zbekiston SSR",
-     "desc": "Sovet davri. 1924-yilda tashkil topdi. 1991-yil mustaqillik e'lon qilindi.",
-     "territory": {"cx": 200, "cy": 155, "rx": 75, "ry": 55, "color": "#64748B"}},
-    {"id": "mustaqil", "period": "1991-hozir", "title": "Mustaqil O'zbekiston",
-     "desc": "1991-yil 31-avgust — Mustaqillik e'loni. O'zbekiston BMT, SHHT, MDH a'zosi.",
-     "territory": {"cx": 200, "cy": 155, "rx": 70, "ry": 50, "color": "#22C55E"}},
+    {
+        "id": "baqtriya", "period": "Mil.avv. 3000-327", "title": "Baqtriya va So'g'diyona",
+        "desc": "O'rta Osiyoning ilk davlatlari. Zardushtiylik vatani. Baqtriya poytaxti — Balx, So'g'diyona — Samarqand.",
+        "color": "#8B5CF6", "center": [66.5, 39.5], "scale": 780,
+        "countries": ["Uzbekistan", "Tajikistan", "Afghanistan", "Turkmenistan"],
+        "markers": [{"name": "Samarqand", "coords": [66.96, 39.65]}, {"name": "Balx", "coords": [66.90, 36.75]}],
+    },
+    {
+        "id": "ahamoniylar", "period": "Mil.avv. 550-330", "title": "Ahamoniylar imperiyasi",
+        "desc": "Buyuk Kir tomonidan asos solingan ulkan imperiya. O'rta Osiyo uning tarkibiga kirgan.",
+        "color": "#F59E0B", "center": [55.0, 32.0], "scale": 520,
+        "countries": ["Iran", "Iraq", "Turkey", "Syria", "Jordan", "Lebanon", "Israel", "Egypt", "Afghanistan", "Pakistan", "Uzbekistan", "Tajikistan", "Turkmenistan", "Armenia", "Azerbaijan", "Georgia"],
+        "markers": [{"name": "Persepolis", "coords": [52.89, 29.93]}, {"name": "Samarqand", "coords": [66.96, 39.65]}],
+    },
+    {
+        "id": "iskandar", "period": "Mil.avv. 330-150", "title": "Iskandar Zulqarnayn davri",
+        "desc": "Makedoniyalik Iskandar O'rta Osiyoni egalladi. Yunon-Baqtriya davlati tashkil topdi.",
+        "color": "#3B82F6", "center": [48.0, 35.0], "scale": 480,
+        "countries": ["Greece", "Bulgaria", "Turkey", "Egypt", "Iraq", "Iran", "Afghanistan", "Pakistan", "Uzbekistan", "Tajikistan", "Turkmenistan"],
+        "markers": [{"name": "Afina", "coords": [23.72, 37.98]}, {"name": "Maroqanda", "coords": [66.96, 39.65]}],
+    },
+    {
+        "id": "kushon", "period": "I-III asrlar", "title": "Kushon podsholigi",
+        "desc": "Buyuk ipak yo'li gullagan davr. Budda dini Markaziy Osiyoga tarqaldi. Poytaxt — Qanishka shahri.",
+        "color": "#10B981", "center": [71.0, 33.0], "scale": 620,
+        "countries": ["Uzbekistan", "Tajikistan", "Afghanistan", "Pakistan", "India"],
+        "markers": [{"name": "Termiz", "coords": [67.28, 37.22]}, {"name": "Peshovar", "coords": [71.52, 34.01]}],
+    },
+    {
+        "id": "turk", "period": "VI-VIII asrlar", "title": "Turk xoqonligi",
+        "desc": "G'arbiy Turk xoqonligi davrida savdo va madaniyat rivojlandi. So'g'd savdogarlari mashhur edi.",
+        "color": "#EC4899", "center": [82.0, 44.0], "scale": 430,
+        "countries": ["Mongolia", "Kazakhstan", "Kyrgyzstan", "Uzbekistan", "Tajikistan", "Turkmenistan", "China"],
+        "markers": [{"name": "O'rxun", "coords": [102.8, 47.0]}, {"name": "Suyob", "coords": [75.2, 42.8]}],
+    },
+    {
+        "id": "somoniylar", "period": "819-999", "title": "Somoniylar davlati",
+        "desc": "O'rta Osiyo va Eronni birlashtirgan buyuk davlat. Buxoro — ilmiy va madaniy markaz. Al-Xorazmiy, Ibn Sino, Beruniy yashagan.",
+        "color": "#E5B84B", "center": [62.0, 35.0], "scale": 580,
+        "countries": ["Uzbekistan", "Tajikistan", "Iran", "Afghanistan", "Turkmenistan", "Kyrgyzstan"],
+        "markers": [{"name": "Buxoro", "coords": [64.42, 39.77]}, {"name": "Samarqand", "coords": [66.96, 39.65]}],
+    },
+    {
+        "id": "qoraxoniylar", "period": "XI-XII asrlar", "title": "Qoraxoniylar va Saljuqiylar",
+        "desc": "Turkiy sulolalar hukm surdi. O'rta Osiyo islom madaniyati markaziga aylandi.",
+        "color": "#F97316", "center": [60.0, 37.0], "scale": 520,
+        "countries": ["Uzbekistan", "Kyrgyzstan", "Kazakhstan", "Tajikistan", "Turkmenistan", "Iran", "Iraq", "Turkey"],
+        "markers": [{"name": "Bolosog'un", "coords": [75.25, 42.75]}, {"name": "Marv", "coords": [62.18, 37.66]}],
+    },
+    {
+        "id": "mongol", "period": "XIII asr", "title": "Mo'g'ul bosqini",
+        "desc": "Chingizxon qo'shinlari O'rta Osiyoni egalladi. Shaharlar vayron qilindi. Keyinchalik Chig'atoy ulusi tashkil topdi.",
+        "color": "#EF4444", "center": [85.0, 45.0], "scale": 340,
+        "countries": ["Mongolia", "China", "Russia", "Kazakhstan", "Uzbekistan", "Kyrgyzstan", "Tajikistan", "Turkmenistan", "Iran", "Iraq", "Afghanistan"],
+        "markers": [{"name": "Qoraqurum", "coords": [102.85, 47.20]}, {"name": "Buxoro", "coords": [64.42, 39.77]}],
+    },
+    {
+        "id": "temur", "period": "1370-1405", "title": "Amir Temur saltanati",
+        "desc": "Buyuk Sohibqiron imperiyasi — Hindiston, Eron, Kichik Osiyodan Xitoy chegaralarigacha cho'zilgan. Poytaxt — Samarqand.",
+        "color": "#E5B84B", "center": [63.0, 34.0], "scale": 470,
+        "countries": ["Uzbekistan", "Tajikistan", "Turkmenistan", "Kyrgyzstan", "Kazakhstan", "Afghanistan", "Iran", "Iraq", "Syria", "Turkey", "Azerbaijan", "Armenia", "Georgia", "India", "Pakistan"],
+        "markers": [{"name": "Samarqand", "coords": [66.96, 39.65]}, {"name": "Shahrisabz", "coords": [66.83, 39.06]}],
+    },
+    {
+        "id": "temuriylar", "period": "1405-1507", "title": "Temuriylar davri",
+        "desc": "Mirzo Ulug'bek — astronom, Husayn Boyqaro — madaniyat homiysi. Hirot va Samarqand — ilm markazlari.",
+        "color": "#6366F1", "center": [65.0, 36.5], "scale": 620,
+        "countries": ["Uzbekistan", "Tajikistan", "Turkmenistan", "Afghanistan", "Iran"],
+        "markers": [{"name": "Samarqand", "coords": [66.96, 39.65]}, {"name": "Hirot", "coords": [62.20, 34.35]}],
+    },
+    {
+        "id": "xonliklar", "period": "1500-1920", "title": "Xiva, Buxoro, Qo'qon xonliklari",
+        "desc": "Uch buyuk xonlik mavjud bo'ldi. XIX asrda Rossiya imperiyasi tomonidan bosib olindi.",
+        "color": "#22C55E", "center": [65.0, 40.5], "scale": 760,
+        "countries": ["Uzbekistan", "Turkmenistan", "Tajikistan", "Kyrgyzstan", "Kazakhstan"],
+        "markers": [{"name": "Xiva", "coords": [60.36, 41.38]}, {"name": "Buxoro", "coords": [64.42, 39.77]}, {"name": "Qo'qon", "coords": [70.94, 40.53]}],
+    },
+    {
+        "id": "ssr", "period": "1924-1991", "title": "O'zbekiston SSR",
+        "desc": "Sovet davri. 1924-yilda tashkil topdi. 1991-yil mustaqillik e'lon qilindi.",
+        "color": "#64748B", "center": [64.5, 41.3], "scale": 880,
+        "countries": ["Uzbekistan"],
+        "markers": [{"name": "Toshkent", "coords": [69.24, 41.31]}],
+    },
+    {
+        "id": "mustaqil", "period": "1991-hozir", "title": "Mustaqil O'zbekiston",
+        "desc": "1991-yil 31-avgust — Mustaqillik e'loni. O'zbekiston BMT, SHHT, MDH a'zosi.",
+        "color": "#22C55E", "center": [64.5, 41.3], "scale": 920,
+        "countries": ["Uzbekistan"],
+        "markers": [{"name": "Toshkent", "coords": [69.24, 41.31]}, {"name": "Samarqand", "coords": [66.96, 39.65]}],
+    },
 ]
 
 if FIREBASE_CONFIG and FIREBASE_URL:
@@ -351,6 +404,8 @@ HTML_PAGE = r'''<!DOCTYPE html>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
 :root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);--green:#22C55E;--red:#EF4444;--purple:#6366F1;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none;}
@@ -514,7 +569,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .lb-info{flex:1;min-width:0}.lb-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-you{font-size:11px;color:var(--gold);font-weight:600}.lb-stats{font-size:11px;color:var(--text-gray);margin-top:2px}.lb-avg{font-size:18px;font-weight:800;color:var(--gold)}
 
-/* ============ YANGI: SEARCH ============ */
+/* ============ SEARCH ============ */
 .search-bar{display:flex;align-items:center;background:#131A2A;border:1px solid #1F2A3D;border-radius:16px;padding:4px 4px 4px 14px;margin-bottom:20px;gap:8px}
 .search-bar input{flex:1;background:transparent;border:none;color:#fff;font-size:15px;padding:10px 0;outline:none}
 .search-bar input::placeholder{color:#5A6478}
@@ -530,14 +585,13 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .search-item-sub{font-size:12px;color:var(--text-gray)}
 .search-empty{text-align:center;padding:40px 20px;color:var(--text-gray);font-size:14px}
 
-/* ============ YANGI: BOOKMARK ============ */
+/* ============ BOOKMARK ============ */
 .bm-btn{background:transparent;border:none;color:var(--text-gray);font-size:20px;cursor:pointer;padding:4px;flex-shrink:0;transition:transform .15s}
 .bm-btn.saved{color:#EF4444}
 .bm-btn:active{transform:scale(1.2)}
 .topic-top .bm-btn{margin-left:auto}
-.pdf-topbar-bm{position:absolute;top:12px;right:120px;z-index:20;background:rgba(11,15,25,.75);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
 
-/* ============ YANGI: USER STATS ============ */
+/* ============ USER STATS ============ */
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
 .stat-box{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:18px;text-align:center}
 .stat-box .val{font-size:26px;font-weight:900;color:var(--gold);line-height:1}
@@ -547,7 +601,6 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .chart-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:16px;padding:16px;margin-bottom:18px}
 .chart-title{font-size:13px;font-weight:700;color:var(--text-gray);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
 .chart-svg{width:100%;height:140px}
-.chart-label{font-size:10px;fill:#8A94A6}
 .book-stat-row{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .book-stat-name{font-size:14px;font-weight:700;flex:1;margin-right:10px}
 .book-stat-pct{font-size:18px;font-weight:800;color:var(--gold)}
@@ -560,7 +613,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .sw-name{font-size:13px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
 .sw-pct{font-size:15px;font-weight:800;color:var(--gold)}
 
-/* ============ YANGI: WRONG ANSWERS ============ */
+/* ============ WRONG ANSWERS ============ */
 .wrong-card{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:14px;padding:16px;margin-bottom:12px}
 .wrong-card.due{border-color:rgba(229,184,75,.5);background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%)}
 .wrong-top{display:flex;justify-content:space-between;margin-bottom:8px;align-items:center}
@@ -572,21 +625,30 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .wrong-btn{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:16px}
 .wrong-btn:disabled{background:#2A3448;color:#5A6478;cursor:not-allowed}
 
-/* ============ YANGI: SHARE ============ */
+/* ============ SHARE ============ */
 .share-btn{width:100%;background:linear-gradient(135deg,#6366F1 0%,#8B5CF6 100%);color:#fff;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
 
-/* ============ YANGI: TIMELINE ============ */
+/* ============ TIMELINE / GEO MAP ============ */
 .timeline-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:20px;padding:16px;margin-bottom:18px}
-.timeline-svg-wrap{background:#0E1320;border-radius:16px;padding:10px;margin-bottom:16px;overflow:hidden}
-.timeline-svg{width:100%;height:280px;display:block}
+.timeline-map-wrap{position:relative;background:#091120;border:1px solid #1E2C44;border-radius:16px;margin-bottom:14px;overflow:hidden;height:300px}
+.timeline-svg{width:100%;height:100%;display:block;touch-action:none}
+.map-controls{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.map-btn{width:34px;height:34px;border-radius:10px;background:rgba(19,26,42,.92);color:#fff;border:1px solid #2C3B56;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.map-status{position:absolute;left:10px;bottom:10px;background:rgba(11,15,25,.85);border:1px solid rgba(229,184,75,.3);color:#D6F5DF;padding:5px 10px;border-radius:10px;font-size:11px;z-index:5;max-width:78%}
+.map-country{fill:#192438;stroke:#334563;stroke-width:.6;transition:fill .35s ease;cursor:pointer}
+.map-country.active-territory{stroke:#fff;stroke-width:.9}
+.map-graticule{fill:none;stroke:rgba(138,148,166,.12);stroke-width:.5}
+.map-marker-dot{stroke:#0B0F19;stroke-width:1.4}
+.map-marker-lbl{fill:#fff;font-size:10px;font-weight:700;paint-order:stroke;stroke:#0B0F19;stroke-width:3px}
 .timeline-slider-wrap{margin-bottom:16px}
 .timeline-slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:#1B2338;outline:none}
 .timeline-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 2px 8px rgba(229,184,75,.5)}
 .timeline-slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);cursor:pointer;border:none}
-.timeline-info{background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%);border-radius:16px;padding:18px;border:1px solid rgba(229,184,75,.25)}
+.timeline-info{background:linear-gradient(135deg,#1E2A3D 0%,#131A2A 100%);border:1px solid rgba(229,184,75,.25);border-radius:16px;padding:18px}
 .tl-period{font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .tl-title{font-size:19px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.25}
 .tl-desc{font-size:14px;color:var(--text-gray);line-height:1.55}
+.tl-countries{margin-top:10px;font-size:12px;color:#D6F5DF}
 .timeline-dots{display:flex;justify-content:space-between;margin-top:14px;padding:0 4px}
 .tl-dot{width:8px;height:8px;border-radius:50%;background:#2A3448;transition:all .2s;cursor:pointer}
 .tl-dot.active{background:var(--gold);transform:scale(1.4)}
@@ -714,12 +776,14 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
 <div class="section-title"><h2>🗺️ Interaktiv xarita</h2></div>
 <div class="timeline-wrap">
-<div class="timeline-svg-wrap">
-<svg class="timeline-svg" viewBox="0 0 400 300">
-<path d="M 40,140 Q 80,90 160,95 Q 240,80 320,110 Q 360,150 340,200 Q 300,240 240,250 Q 180,255 120,230 Q 60,210 40,170 Z" fill="#131A2A" stroke="#2A3448" stroke-width="2"/>
-<ellipse id="tl-territory" cx="200" cy="155" rx="70" ry="50" fill="rgba(229,184,75,0.25)" stroke="#E5B84B" stroke-width="2" style="transition:all .4s ease"/>
-<text x="200" y="290" text-anchor="middle" fill="#8A94A6" font-size="11" font-family="sans-serif">Davr tanlang — hudud o'zgaradi</text>
-</svg>
+<div class="timeline-map-wrap">
+<svg id="tl-geo-svg" class="timeline-svg" viewBox="0 0 420 300"></svg>
+<div class="map-controls">
+<button class="map-btn" onclick="zoomGeoMap(1.35)" title="Yaqinlashtirish">+</button>
+<button class="map-btn" onclick="zoomGeoMap(0.74)" title="Uzoqlashtirish">−</button>
+<button class="map-btn" onclick="resetGeoMap()" title="Markazlash">⌖</button>
+</div>
+<div id="tl-map-status" class="map-status">TopoJSON/GeoJSON xarita yuklanmoqda...</div>
 </div>
 <div class="timeline-slider-wrap">
 <input type="range" id="tl-slider" class="timeline-slider" min="0" max="12" value="0" oninput="selectTimelinePeriod(this.value)">
@@ -1126,7 +1190,6 @@ function startWrongReview(){
     topic_title: x.topic_title,
     user_answer: null
   }));
-  // Shuffle options per question
   wrongReviewState.list.forEach(item => {
     var indexed = item.options.map((t, i) => ({t, origIdx: i}));
     var shuf = shuffleArray(indexed);
@@ -1166,7 +1229,6 @@ function renderWrongReview(){
         body: JSON.stringify({ user_id: ui, hash: item.hash, correct: correct })
       }).catch(()=>{});
       showCopyToast(correct ? '✅ To\'g\'ri! Ertaga qayta ko\'rasiz' : '❌ Xato. 1 kundan keyin qayta so\'raladi');
-      // Move to next after short delay
       setTimeout(() => {
         if(s.currentIdx < s.list.length - 1){
           s.currentIdx++;
@@ -1224,17 +1286,14 @@ function generateShareCard(pct, topicTitle){
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1080);
 
-  // Decorative circles
   ctx.fillStyle = 'rgba(229,184,75,.08)';
   ctx.beginPath(); ctx.arc(950, 150, 200, 0, Math.PI*2); ctx.fill();
   ctx.beginPath(); ctx.arc(100, 950, 250, 0, Math.PI*2); ctx.fill();
 
-  // Border
   ctx.strokeStyle = '#E5B84B';
   ctx.lineWidth = 5;
   ctx.strokeRect(40, 40, 1000, 1000);
 
-  // Header
   ctx.fillStyle = '#E5B84B';
   ctx.font = 'bold 46px -apple-system, sans-serif';
   ctx.textAlign = 'center';
@@ -1244,7 +1303,6 @@ function generateShareCard(pct, topicTitle){
   ctx.font = 'bold 24px -apple-system, sans-serif';
   ctx.fillText('Buyuk o\'tmish, yorqin kelajak!', 540, 220);
 
-  // Result circle
   var cx = 540, cy = 520, r = 170;
   ctx.strokeStyle = '#1B2338';
   ctx.lineWidth = 18;
@@ -1258,14 +1316,12 @@ function generateShareCard(pct, topicTitle){
   ctx.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + (Math.PI*2 * pct / 100));
   ctx.stroke();
 
-  // Percent text
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 120px -apple-system, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(pct + '%', cx, cy);
 
-  // Title
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 32px -apple-system, sans-serif';
@@ -1273,13 +1329,11 @@ function generateShareCard(pct, topicTitle){
   if(displayTitle.length > 40) displayTitle = displayTitle.slice(0, 38) + '...';
   ctx.fillText(displayTitle, 540, 780);
 
-  // Message
   var msg = pct >= 70 ? 'Ajoyib natija! 🎉' : (pct >= 40 ? 'Yaxshi natija! 👍' : 'Yana mashq qilamiz! 💪');
   ctx.fillStyle = '#E5B84B';
   ctx.font = 'bold 42px -apple-system, sans-serif';
   ctx.fillText(msg, 540, 850);
 
-  // Footer
   ctx.fillStyle = '#8A94A6';
   ctx.font = '24px -apple-system, sans-serif';
   ctx.fillText('t.me/tarixonbot · ' + un, 540, 950);
@@ -1299,7 +1353,6 @@ function generateShareCard(pct, topicTitle){
         return;
       }
     } catch(e){ /* fallback */ }
-    // Fallback: download
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -1312,8 +1365,243 @@ function generateShareCard(pct, topicTitle){
   }, 'image/png');
 }
 
-/* ============ TIMELINE / MAPS ============ */
+/* ============ TIMELINE / GEOJSON + TOPOJSON MAP ============ */
 var currentTimelineIdx = 0;
+var geoMapState = {
+  loaded: false,
+  loading: false,
+  geojson: null,
+  svg: null,
+  gRoot: null,
+  zoom: null,
+  projection: null,
+  path: null,
+  width: 420,
+  height: 300,
+  selectedCountry: null
+};
+
+var COUNTRY_ALIASES = {
+  "United States of America": "United States",
+  "Russian Federation": "Russia",
+  "Syrian Arab Republic": "Syria",
+  "Iran (Islamic Republic of)": "Iran",
+  "Kyrgyzstan": "Kyrgyz Republic",
+  "Lao People's Democratic Republic": "Laos",
+  "Viet Nam": "Vietnam",
+  "Republic of Korea": "South Korea",
+  "Dem. Rep. Korea": "North Korea"
+};
+
+function normalizeCountryName(name){
+  if(!name) return '';
+  var s = String(name).trim();
+  return COUNTRY_ALIASES[s] || s;
+}
+
+function setMapStatus(msg){
+  var el = document.getElementById('tl-map-status');
+  if(el) el.textContent = msg;
+}
+
+async function fetchGeoJsonWorld(){
+  // 1) TopoJSON (world-atlas) -> GeoJSON
+  var topoUrls = [
+    '/geojson/countries-110m.json',
+    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+    'https://unpkg.com/world-atlas@2/countries-110m.json'
+  ];
+  for(var i=0;i<topoUrls.length;i++){
+    try{
+      var r = await fetch(topoUrls[i], {cache:'force-cache'});
+      if(!r.ok) continue;
+      var topo = await r.json();
+      if(topo && topo.type === 'Topology' && topo.objects && topo.objects.countries && window.topojson){
+        return { fc: topojson.feature(topo, topo.objects.countries), source: 'TopoJSON' };
+      }
+      if(topo && topo.type === 'FeatureCollection'){
+        return { fc: topo, source: 'GeoJSON' };
+      }
+    }catch(e){}
+  }
+  // 2) To'g'ridan-to'g'ri GeoJSON fallback
+  var geoUrls = [
+    'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson',
+    'https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_110m_admin_0_countries.geojson'
+  ];
+  for(var j=0;j<geoUrls.length;j++){
+    try{
+      var r2 = await fetch(geoUrls[j], {cache:'force-cache'});
+      if(!r2.ok) continue;
+      var fc = await r2.json();
+      if(fc && fc.type === 'FeatureCollection'){
+        return { fc: fc, source: 'GeoJSON' };
+      }
+    }catch(e){}
+  }
+  return null;
+}
+
+function buildFallbackGeoJson(){
+  // Offline/CDN bloklangan holat uchun minimal GeoJSON (Markaziy Osiyo va qo'shni davlatlar)
+  var box = function(name, lon1, lat1, lon2, lat2){
+    return {
+      type: "Feature",
+      properties: { name: name },
+      geometry: {
+        type: "Polygon",
+        coordinates: [[[lon1, lat1],[lon2, lat1],[lon2, lat2],[lon1, lat2],[lon1, lat1]]]
+      }
+    };
+  };
+  return {
+    type: "FeatureCollection",
+    features: [
+      box("Uzbekistan", 56, 37, 73, 45.5),
+      box("Kazakhstan", 50, 41, 87, 55),
+      box("Turkmenistan", 52.5, 35, 66.5, 42.8),
+      box("Kyrgyzstan", 69, 39, 80.2, 43.3),
+      box("Tajikistan", 67.5, 36.7, 75, 41),
+      box("Afghanistan", 60.5, 29.4, 74.8, 38.4),
+      box("Iran", 44, 25, 63.3, 39.8),
+      box("Turkey", 26, 36, 44.8, 42.1),
+      box("India", 68, 8, 97, 35.5),
+      box("China", 73.5, 21, 134, 53),
+      box("Mongolia", 87.8, 41.6, 119.9, 52.1),
+      box("Russia", 28, 44, 179, 75)
+    ]
+  };
+}
+
+async function ensureGeoMapLoaded(){
+  if(geoMapState.loaded || geoMapState.loading) return;
+  geoMapState.loading = true;
+  setMapStatus('TopoJSON/GeoJSON yuklanmoqda...');
+  var res = await fetchGeoJsonWorld();
+  if(res && res.fc){
+    geoMapState.geojson = res.fc;
+    setMapStatus('Haqiqiy xarita ('+res.source+') · Bosib ko\'ring');
+  } else {
+    geoMapState.geojson = buildFallbackGeoJson();
+    setMapStatus('Zaxira GeoJSON xarita (offline)');
+  }
+  initGeoSvg();
+  geoMapState.loaded = true;
+  geoMapState.loading = false;
+  renderGeoMapPeriod(timelineData[currentTimelineIdx] || timelineData[0]);
+}
+
+function initGeoSvg(){
+  if(!window.d3 || !geoMapState.geojson) return;
+  var svg = d3.select('#tl-geo-svg');
+  svg.selectAll('*').remove();
+
+  var w = geoMapState.width, h = geoMapState.height;
+  var projection = d3.geoNaturalEarth1()
+    .center([64, 38])
+    .scale(150)
+    .translate([w / 2, h / 2]);
+
+  var path = d3.geoPath().projection(projection);
+  var gRoot = svg.append('g').attr('class', 'geo-root');
+
+  // Graticule (parallel/meridian to'ri)
+  var graticule = d3.geoGraticule10();
+  gRoot.append('path')
+    .datum(graticule)
+    .attr('class', 'map-graticule')
+    .attr('d', path);
+
+  gRoot.append('g')
+    .attr('class', 'countries-layer')
+    .selectAll('path')
+    .data(geoMapState.geojson.features)
+    .enter()
+    .append('path')
+    .attr('class', 'map-country')
+    .attr('d', path)
+    .on('click', function(event, d){
+      var rawName = (d.properties && (d.properties.name || d.properties.NAME || d.properties.ADMIN)) || 'Davlat';
+      var name = normalizeCountryName(rawName);
+      geoMapState.selectedCountry = name;
+      setMapStatus('📍 '+name+' (GeoJSON)');
+      showCopyToast('🗺️ '+name);
+    });
+
+  gRoot.append('g').attr('class', 'markers-layer');
+
+  var zoom = d3.zoom()
+    .scaleExtent([0.85, 9])
+    .on('zoom', function(event){
+      gRoot.attr('transform', event.transform);
+    });
+
+  svg.call(zoom);
+  geoMapState.svg = svg;
+  geoMapState.gRoot = gRoot;
+  geoMapState.zoom = zoom;
+  geoMapState.projection = projection;
+  geoMapState.path = path;
+}
+
+function renderGeoMapPeriod(p){
+  if(!p || !geoMapState.loaded || !geoMapState.gRoot) return;
+  var activeSet = new Set((p.countries || []).map(normalizeCountryName));
+  var color = p.color || '#E5B84B';
+
+  geoMapState.gRoot.selectAll('path.map-country')
+    .classed('active-territory', function(d){
+      var rawName = (d.properties && (d.properties.name || d.properties.NAME || d.properties.ADMIN)) || '';
+      return activeSet.has(normalizeCountryName(rawName));
+    })
+    .style('fill', function(d){
+      var rawName = (d.properties && (d.properties.name || d.properties.NAME || d.properties.ADMIN)) || '';
+      if(activeSet.has(normalizeCountryName(rawName))) return color + 'AA';
+      return '#192438';
+    });
+
+  // Shahar markerlari
+  var markersLayer = geoMapState.gRoot.select('g.markers-layer');
+  markersLayer.selectAll('*').remove();
+  var markers = p.markers || [];
+  var proj = geoMapState.projection;
+  markers.forEach(function(m){
+    var pt = proj(m.coords);
+    if(!pt) return;
+    markersLayer.append('circle')
+      .attr('class', 'map-marker-dot')
+      .attr('cx', pt[0]).attr('cy', pt[1]).attr('r', 4.2)
+      .attr('fill', color);
+    markersLayer.append('text')
+      .attr('class', 'map-marker-lbl')
+      .attr('x', pt[0] + 6).attr('y', pt[1] + 3)
+      .text(m.name);
+  });
+
+  // Davr markaziga silliq yaqinlashish
+  if(p.center && geoMapState.svg && geoMapState.zoom){
+    var targetPt = proj(p.center);
+    if(targetPt){
+      var k = p.id === 'mustaqil' || p.id === 'ssr' ? 3.4 : (p.id === 'mongol' ? 1.45 : 2.15);
+      var tx = geoMapState.width / 2 - targetPt[0] * k;
+      var ty = geoMapState.height / 2 - targetPt[1] * k;
+      geoMapState.svg.transition().duration(550).call(
+        geoMapState.zoom.transform,
+        d3.zoomIdentity.translate(tx, ty).scale(k)
+      );
+    }
+  }
+}
+
+function zoomGeoMap(factor){
+  if(!geoMapState.svg || !geoMapState.zoom) return;
+  geoMapState.svg.transition().duration(250).call(geoMapState.zoom.scaleBy, factor);
+}
+
+function resetGeoMap(){
+  if(!geoMapState.svg || !geoMapState.zoom) return;
+  geoMapState.svg.transition().duration(350).call(geoMapState.zoom.transform, d3.zoomIdentity);
+}
 
 function openTimeline(){
   showPage('timeline', document.querySelectorAll('.nav-item')[3]);
@@ -1332,6 +1620,7 @@ function initTimeline(){
     var slider = document.getElementById('tl-slider');
     if(slider) slider.max = timelineData.length - 1;
   }
+  ensureGeoMapLoaded();
   selectTimelinePeriod(currentTimelineIdx);
 }
 
@@ -1341,28 +1630,23 @@ function selectTimelinePeriod(idx){
   currentTimelineIdx = idx;
   var p = timelineData[idx];
 
-  // Update SVG territory
-  var el = document.getElementById('tl-territory');
-  if(el && p.territory){
-    el.setAttribute('cx', p.territory.cx);
-    el.setAttribute('cy', p.territory.cy);
-    el.setAttribute('rx', p.territory.rx);
-    el.setAttribute('ry', p.territory.ry);
-    el.setAttribute('fill', p.territory.color + '40');
-    el.setAttribute('stroke', p.territory.color);
-  }
-
-  // Update dots
   document.querySelectorAll('.tl-dot').forEach((d, i) => {
     d.classList.toggle('active', i === idx);
   });
 
-  // Update info
   var info = document.getElementById('tl-info');
   if(info){
+    var cList = (p.countries || []).join(', ');
     info.innerHTML = '<div class="tl-period">'+escapeHtml(p.period)+'</div>' +
       '<div class="tl-title">'+escapeHtml(p.title)+'</div>' +
-      '<div class="tl-desc">'+escapeHtml(p.desc)+'</div>';
+      '<div class="tl-desc">'+escapeHtml(p.desc)+'</div>' +
+      (cList ? '<div class="tl-countries">🌍 Hududlar: '+escapeHtml(cList)+'</div>' : '');
+  }
+
+  if(geoMapState.loaded){
+    renderGeoMapPeriod(p);
+  } else {
+    ensureGeoMapLoaded();
   }
 }
 
@@ -1586,7 +1870,6 @@ function openIntro(idx){
 function startTopic(){
   var qs=testBooks[currentBook][currentTopicIndex].questions;
   if(!qs||!qs.length){alert('Test savollari topilmadi');return;}
-  // Keep original q indices
   var indexed = qs.map((q, i) => ({q, origIdx: i}));
   var shuffled = shuffleArray(indexed);
   currentQuestions = shuffled.map(({q, origIdx}) => {
@@ -1637,7 +1920,6 @@ function finishTest(){
     else if(answers[i]===q.correct) correct++;
     else {
       wrong++;
-      // Save wrong answer for SRS
       saveWrongAnswer(q.orig_q_idx);
     }
   });
@@ -1895,6 +2177,17 @@ async def handle_page(request: web.Request) -> web.Response:
 async def handle_health(request: web.Request) -> web.Response:
     return web.Response(text="OK", content_type="text/plain")
 
+async def handle_geojson_map(request: web.Request) -> web.Response:
+    # Loyiha papkasida lokal countries-110m.json bo'lsa, shu orqali beradi
+    local_topo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "countries-110m.json")
+    if os.path.exists(local_topo):
+        try:
+            with open(local_topo, "r", encoding="utf-8") as f:
+                return web.Response(text=f.read(), content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
+        except Exception:
+            pass
+    return web.Response(status=404, text="Local TopoJSON not found")
+
 async def handle_pdf(request: web.Request) -> web.Response:
     filename = request.match_info['filename']
     download = request.query.get("download") == "1"
@@ -2067,7 +2360,6 @@ async def handle_get_leaderboard(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"leaderboard": [], "error": str(e)}, status=400)
 
-# ============ YANGI: SEARCH ============
 async def handle_search(request: web.Request) -> web.Response:
     try:
         q = (request.query.get("q") or "").strip().lower()
@@ -2104,7 +2396,6 @@ async def handle_search(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"topics": [], "questions": [], "pdfs": [], "error": str(e)}, status=400)
 
-# ============ YANGI: BOOKMARKS ============
 async def handle_bookmark(request: web.Request) -> web.Response:
     try:
         data = await request.json()
@@ -2141,7 +2432,6 @@ async def handle_get_bookmarks(request: web.Request) -> web.Response:
     except Exception:
         return web.json_response({"bookmarks": {}})
 
-# ============ YANGI: USER STATS ============
 async def handle_user_stats(request: web.Request) -> web.Response:
     try:
         uid = str(request.query.get("user_id", "0"))
@@ -2228,7 +2518,6 @@ async def handle_user_stats(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"error": str(e)}, status=400)
 
-# ============ YANGI: WRONG ANSWERS (SRS) ============
 async def handle_save_wrong(request: web.Request) -> web.Response:
     try:
         data = await request.json()
@@ -2354,6 +2643,7 @@ async def start_web_server():
     app = web.Application()
     app.router.add_get("/", handle_page)
     app.router.add_get("/health", handle_health)
+    app.router.add_get("/geojson/countries-110m.json", handle_geojson_map)
     app.router.add_get("/pdf/{filename}", handle_pdf)
     app.router.add_post("/save-page", handle_save_page)
     app.router.add_get("/get-page", handle_get_page)
@@ -2365,7 +2655,6 @@ async def start_web_server():
     app.router.add_get("/get-attempts", handle_get_attempts)
     app.router.add_get("/today-history", handle_today_history)
     app.router.add_get("/get-leaderboard", handle_get_leaderboard)
-    # Yangi
     app.router.add_get("/search", handle_search)
     app.router.add_post("/bookmark", handle_bookmark)
     app.router.add_get("/get-bookmarks", handle_get_bookmarks)
@@ -2516,7 +2805,6 @@ async def background_status_task():
                     save_users()
                     print(f"Daily {key} reminder sent to {sent} users")
 
-            # SRS eslatmalari — har kuni soat 10 da xato savollar borligini eslatish
             if uzb_now.hour == 10:
                 for uid, u_wrong in list(wrong_answers.items()):
                     if not isinstance(u_wrong, dict) or not u_wrong: continue
