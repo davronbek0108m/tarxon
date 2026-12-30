@@ -1633,8 +1633,19 @@ BLOCKED_HTML = "<html><body style='background:#0B0F19;color:#fff;font-family:san
 async def get_http_session() -> aiohttp.ClientSession:
     global _http_session
     if _http_session is None or _http_session.closed:
-        timeout = aiohttp.ClientTimeout(total=25, connect=5)
-        _http_session = aiohttp.ClientSession(timeout=timeout)
+        timeout = aiohttp.ClientTimeout(total=25, connect=5, sock_read=20)
+        connector = aiohttp.TCPConnector(
+            limit=100,
+            limit_per_host=20,
+            keepalive_timeout=30,
+            ttl_dns_cache=300,
+            enable_cleanup_closed=True,
+        )
+        _http_session = aiohttp.ClientSession(
+            timeout=timeout,
+            connector=connector,
+            headers={"User-Agent": "TARIXON/1.0"},
+        )
     return _http_session
 
 async def handle_page(request: web.Request) -> web.Response:
@@ -1652,14 +1663,27 @@ async def handle_page(request: web.Request) -> web.Response:
 async def handle_health(request: web.Request) -> web.Response:
     return web.Response(text="OK", content_type="text/plain")
 
+_geojson_cache = None
+
 async def handle_geojson_map(request: web.Request) -> web.Response:
-    local_topo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "countries-110m.json")
-    if os.path.exists(local_topo):
-        try:
-            with open(local_topo, "r", encoding="utf-8") as f:
-                return web.Response(text=f.read(), content_type="application/json", headers={"Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=86400"})
-        except Exception:
-            pass
+    global _geojson_cache
+    if _geojson_cache is None:
+        local_topo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "countries-110m.json")
+        if os.path.exists(local_topo):
+            try:
+                with open(local_topo, "r", encoding="utf-8") as f:
+                    _geojson_cache = f.read()
+            except OSError:
+                _geojson_cache = None
+    if _geojson_cache is not None:
+        return web.Response(
+            text=_geojson_cache,
+            content_type="application/json",
+            headers={
+                "Access-Control-Allow-Origin": "*",
+                "Cache-Control": "public, max-age=86400",
+            },
+        )
     return web.Response(status=404, text="Local TopoJSON not found")
 
 async def handle_pdf(request: web.Request) -> web.Response:
@@ -1679,7 +1703,7 @@ async def handle_pdf(request: web.Request) -> web.Response:
         if len(_pdf_cache) >= 6:
             oldest_key = next(iter(_pdf_cache))
             _pdf_cache.pop(oldest_key, None)
-        _pdf_cache[filename] = (now + 1800, data)
+        _pdf_cache[filename] = (time.time() + 1800, data)
     disposition = "attachment" if download else "inline"
     return web.Response(
         body=data,
@@ -1687,7 +1711,7 @@ async def handle_pdf(request: web.Request) -> web.Response:
         headers={
             "Content-Disposition": f'{disposition}; filename="{filename}"',
             "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "public, max-age=1800",
+            "Cache-Control": "public, max-age=1800, stale-while-revalidate=300",
         },
     )
 
@@ -1912,7 +1936,17 @@ async def handle_user_stats(request: web.Request) -> web.Response:
             book_list.append({"book": book, "attempts": len(pcts), "avg_pct": round(sum(pcts) / len(pcts)) if pcts else 0, "topics_completed": book_completed, "total_topics": len(TEST_BOOKS.get(book, []))})
         book_list.sort(key=lambda x: -x["avg_pct"])
         today = datetime.now(UZB_TZ)
-        last7 = [{"date": (today - timedelta(days=i)).strftime("%Y-%m-%d"), "label": (today - timedelta(days=i)).strftime("%d/%m"), "count": len(daily.get((today - timedelta(days=i)).strftime("%Y-%m-%d"), [])), "avg": round(sum(daily.get((today - timedelta(days=i)).strftime("%Y-%m-%d"), [])) / len(daily.get((today - timedelta(days=i)).strftime("%Y-%m-%d"), []))) if daily.get((today - timedelta(days=i)).strftime("%Y-%m-%d"), []) else 0} for i in range(6, -1, -1)]
+        last7 = []
+        for i in range(6, -1, -1):
+            day = today - timedelta(days=i)
+            date_key = day.strftime("%Y-%m-%d")
+            values = daily.get(date_key, [])
+            last7.append({
+                "date": date_key,
+                "label": day.strftime("%d/%m"),
+                "count": len(values),
+                "avg": round(sum(values) / len(values)) if values else 0,
+            })
         u_wrong = wrong_answers.get(uid, {})
         return web.json_response({"total_attempts": total_attempts, "total_correct": total_correct, "total_questions": total_questions, "avg_pct": round(sum(all_pcts) / len(all_pcts)) if all_pcts else 0, "completed_topics": completed_topics, "total_topics": total_topics, "strongest": book_list[0] if book_list else None, "weakest": book_list[-1] if book_list else None, "last7": last7, "books": book_list, "wrong_answers_count": len(u_wrong) if isinstance(u_wrong, dict) else 0})
     except Exception as e:
