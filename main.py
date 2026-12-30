@@ -625,8 +625,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .wrong-btn{width:100%;background:var(--gold);color:#0B0F19;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:16px}
 .wrong-btn:disabled{background:#2A3448;color:#5A6478;cursor:not-allowed}
 
-/* ============ SHARE ============ */
-.share-btn{width:100%;background:linear-gradient(135deg,#6366F1 0%,#8B5CF6 100%);color:#fff;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+
 
 /* ============ TIMELINE / GEO MAP ============ */
 .timeline-wrap{background:var(--bg-card);border:1px solid #1F2A3D;border-radius:20px;padding:16px;margin-bottom:18px}
@@ -652,6 +651,10 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .timeline-dots{display:flex;justify-content:space-between;margin-top:14px;padding:0 4px}
 .tl-dot{width:8px;height:8px;border-radius:50%;background:#2A3448;transition:all .2s;cursor:pointer}
 .tl-dot.active{background:var(--gold);transform:scale(1.4)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.home-shortcut{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 4px;border:1px solid rgba(229,184,75,.22);border-radius:16px;background:var(--bg-card);color:var(--text-white);font-size:11px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
+.home-shortcut span:first-child{font-size:25px}.home-shortcut span:last-child{overflow-wrap:anywhere}
+.map-status:empty{display:none}
 </style></head><body>
 
 <div id="page-home" class="page active">
@@ -674,11 +677,10 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="course-info"><h3 id="home-active-guide-title">6-Qadimgi dunyo tarixi 2022</h3><p>So‘nggi ochilgan qo‘llanma</p></div>
 <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
 </div>
-<div id="home-average-box" class="average-box"><div class="average-left"><div class="average-label">Barcha testlar o‘rtacha natijasi</div><div class="average-value" id="home-average-pct">0%</div></div><div class="average-bar"><div class="average-bar-fill" id="home-average-bar"></div></div></div>
-<div class="leaderboard-card" onclick="openLeaderboard()">
-<div class="lb-icon">🏆</div>
-<div class="lb-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar bilan tanishing</p></div>
-<div class="lb-arrow">›</div>
+<div class="home-shortcuts">
+<button type="button" class="home-shortcut" onclick="openBookmarks()"><span>🔖</span><span>Saqlanganlar</span></button>
+<button type="button" class="home-shortcut" onclick="openWrongAnswers()"><span>📝</span><span>Xato savollar</span></button>
+<button type="button" class="home-shortcut" onclick="openTimeline()"><span>🗺️</span><span>Interaktiv xarita</span></button>
 </div>
 <div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
 <div class="recommended-scroll" id="home-recommended"></div>
@@ -699,7 +701,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
 <div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta"></div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
 <div id="page-test-run" class="page"><div class="test-topbar"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button><button class="test-finish" onclick="askFinishTest()">✓ Tugatish</button></div><div class="test-progress-bar"><div class="test-progress-fill" id="test-progress-fill"></div></div><div class="test-question-meta"><span id="test-progress"></span><span id="test-marked"></span></div><div class="test-question-text" id="test-question"></div><div id="test-options"></div><div class="test-nav-row"><button class="btn-nav btn-prev" onclick="prevQuestion()">‹ Oldingi</button><button class="btn-nav btn-next" id="btn-next-q" onclick="nextQuestion()">Keyingi ›</button></div></div>
-<div id="page-result" class="page"><div style="margin-bottom:14px"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button></div><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button><button class="share-btn" onclick="shareResult()">📤 Natijani ulashish</button></div></div>
+<div id="page-result" class="page"><div style="margin-bottom:14px"><button class="back-btn" onclick="goBackToIntro()">← Orqaga</button></div><div class="result-wrap"><div class="result-circle"><svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="68"/><circle class="fill" id="result-fill" cx="80" cy="80" r="68"/></svg><div class="result-pct" id="result-pct">0%</div></div><div class="result-title" id="result-title"></div><div class="result-sub" id="result-sub"></div><div class="result-stats"><div class="res-box"><div class="num" style="color:var(--green)" id="res-correct">0</div><div class="lbl">To'g'ri</div></div><div class="res-box"><div class="num" style="color:var(--red)" id="res-wrong">0</div><div class="lbl">Xato</div></div><div class="res-box"><div class="num" id="res-unanswered">0</div><div class="lbl">Javobsiz</div></div></div><button class="btn-retry" onclick="retryTest()">↻ Qayta ishlash</button><button class="btn-nav btn-next" style="margin-top:12px;width:100%" onclick="openReview()">📋 Test tahlili</button></div></div>
 <div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
 <div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Test tahlili</h2></div><div id="review-list"></div></div>
 <div id="page-leaderboard" class="page">
@@ -751,13 +753,13 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 </div>
 
 <div id="page-bookmarks" class="page">
-<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('home',document.querySelectorAll('.nav-item')[0])">← Orqaga</button>
 <div class="section-title"><h2>🔖 Saqlanganlar</h2></div>
 <div id="bookmarks-list"></div>
 </div>
 
 <div id="page-wrong-answers" class="page">
-<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('home',document.querySelectorAll('.nav-item')[0])">← Orqaga</button>
 <div class="section-title"><h2>📝 Xato savollar</h2></div>
 <div id="wrong-info" style="color:var(--text-gray);font-size:13px;margin-bottom:14px"></div>
 <div id="wrong-list"></div>
@@ -773,7 +775,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 </div>
 
 <div id="page-timeline" class="page">
-<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile',document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('home',document.querySelectorAll('.nav-item')[0])">← Orqaga</button>
 <div class="section-title"><h2>🗺️ Interaktiv xarita</h2></div>
 <div class="timeline-wrap">
 <div class="timeline-map-wrap">
@@ -783,7 +785,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button class="map-btn" onclick="zoomGeoMap(0.74)" title="Uzoqlashtirish">−</button>
 <button class="map-btn" onclick="resetGeoMap()" title="Markazlash">⌖</button>
 </div>
-<div id="tl-map-status" class="map-status">TopoJSON/GeoJSON xarita yuklanmoqda...</div>
+<div id="tl-map-status" class="map-status"></div>
 </div>
 <div class="timeline-slider-wrap">
 <input type="range" id="tl-slider" class="timeline-slider" min="0" max="12" value="0" oninput="selectTimelinePeriod(this.value)">
@@ -1013,7 +1015,7 @@ function openTopicSearch(book, idx){
 
 /* ============ BOOKMARKS PAGE ============ */
 function openBookmarks(){
-  showPage('bookmarks', document.querySelectorAll('.nav-item')[3]);
+  showPage('bookmarks');
   renderBookmarks();
 }
 
@@ -1138,7 +1140,7 @@ var wrongItems = [];
 var wrongReviewState = {list: [], currentIdx: 0, answers: [], results: []};
 
 function openWrongAnswers(){
-  showPage('wrong-answers', document.querySelectorAll('.nav-item')[3]);
+  showPage('wrong-answers');
   var box = document.getElementById('wrong-list');
   box.innerHTML = '<div class="search-empty">Yuklanmoqda...</div>';
   fetch('/wrong-answers?user_id='+encodeURIComponent(ui))
@@ -1260,109 +1262,8 @@ function wrPrev(){
   }
 }
 function exitWrongReview(){
-  showPage('profile', document.querySelectorAll('.nav-item')[3]);
+  showPage('wrong-answers');
   openWrongAnswers();
-}
-
-/* ============ SHARE RESULT ============ */
-function shareResult(){
-  var pctEl = document.getElementById('result-pct');
-  var titleEl = document.getElementById('result-sub');
-  if(!pctEl) return;
-  var pct = parseInt(pctEl.textContent) || 0;
-  var title = titleEl ? titleEl.textContent : '';
-  generateShareCard(pct, title);
-}
-
-function generateShareCard(pct, topicTitle){
-  var canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  canvas.height = 1080;
-  var ctx = canvas.getContext('2d');
-
-  var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-  grad.addColorStop(0, '#0B0F19');
-  grad.addColorStop(1, '#1A2332');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1080, 1080);
-
-  ctx.fillStyle = 'rgba(229,184,75,.08)';
-  ctx.beginPath(); ctx.arc(950, 150, 200, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(100, 950, 250, 0, Math.PI*2); ctx.fill();
-
-  ctx.strokeStyle = '#E5B84B';
-  ctx.lineWidth = 5;
-  ctx.strokeRect(40, 40, 1000, 1000);
-
-  ctx.fillStyle = '#E5B84B';
-  ctx.font = 'bold 46px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('🏛️ TARIXON', 540, 180);
-
-  ctx.fillStyle = '#8A94A6';
-  ctx.font = 'bold 24px -apple-system, sans-serif';
-  ctx.fillText('Buyuk o\'tmish, yorqin kelajak!', 540, 220);
-
-  var cx = 540, cy = 520, r = 170;
-  ctx.strokeStyle = '#1B2338';
-  ctx.lineWidth = 18;
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
-
-  var color = pct >= 70 ? '#22C55E' : (pct >= 40 ? '#E5B84B' : '#EF4444');
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 18;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + (Math.PI*2 * pct / 100));
-  ctx.stroke();
-
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 120px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(pct + '%', cx, cy);
-
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 32px -apple-system, sans-serif';
-  var displayTitle = topicTitle || 'Tarix testi';
-  if(displayTitle.length > 40) displayTitle = displayTitle.slice(0, 38) + '...';
-  ctx.fillText(displayTitle, 540, 780);
-
-  var msg = pct >= 70 ? 'Ajoyib natija! 🎉' : (pct >= 40 ? 'Yaxshi natija! 👍' : 'Yana mashq qilamiz! 💪');
-  ctx.fillStyle = '#E5B84B';
-  ctx.font = 'bold 42px -apple-system, sans-serif';
-  ctx.fillText(msg, 540, 850);
-
-  ctx.fillStyle = '#8A94A6';
-  ctx.font = '24px -apple-system, sans-serif';
-  ctx.fillText('t.me/tarixonbot · ' + un, 540, 950);
-
-  canvas.toBlob(async (blob) => {
-    if(!blob){ showCopyToast('❌ Xatolik'); return; }
-    var file = new File([blob], 'tarixon-natija.png', {type: 'image/png'});
-    var shareText = 'TARIXON\'da men ' + pct + '% natija oldim! 🏆 ' + topicTitle;
-    try {
-      if(navigator.canShare && navigator.canShare({files: [file]})){
-        await navigator.share({
-          files: [file],
-          title: 'TARIXON natijam',
-          text: shareText
-        });
-        showCopyToast('✅ Ulashildi');
-        return;
-      }
-    } catch(e){ /* fallback */ }
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'tarixon-natija-' + pct + '.png';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url), 3000);
-    showCopyToast('✅ Rasm yuklab olindi');
-  }, 'image/png');
 }
 
 /* ============ TIMELINE / GEOJSON + TOPOJSON MAP ============ */
@@ -1476,11 +1377,11 @@ function buildFallbackGeoJson(){
 async function ensureGeoMapLoaded(){
   if(geoMapState.loaded || geoMapState.loading) return;
   geoMapState.loading = true;
-  setMapStatus('TopoJSON/GeoJSON yuklanmoqda...');
+  setMapStatus('');
   var res = await fetchGeoJsonWorld();
   if(res && res.fc){
     geoMapState.geojson = res.fc;
-    setMapStatus('Haqiqiy xarita ('+res.source+') · Bosib ko\'ring');
+    setMapStatus('');
   } else {
     geoMapState.geojson = buildFallbackGeoJson();
     setMapStatus('Zaxira GeoJSON xarita (offline)');
@@ -1604,7 +1505,7 @@ function resetGeoMap(){
 }
 
 function openTimeline(){
-  showPage('timeline', document.querySelectorAll('.nav-item')[3]);
+  showPage('timeline');
   initTimeline();
 }
 
@@ -2129,12 +2030,6 @@ function updateHomePage(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
   var agt=document.getElementById('home-active-guide-title');
   if(agt)agt.innerText=(lastPdfName&&guidePdfs[lastPdfName])?lastPdfName:"6-Qadimgi dunyo tarixi 2022";
-  var sum=0,count=0;
-  for(var key in attempts){if(!attempts.hasOwnProperty(key))continue;var list=attempts[key];if(list&&list.length){var last=list[list.length-1];if(last&&typeof last.pct==='number'){sum+=last.pct;count++;}}}
-  var avg=count>0?Math.round(sum/count):0;
-  var avgPctEl=document.getElementById('home-average-pct'),avgBarEl=document.getElementById('home-average-bar');
-  if(avgPctEl)avgPctEl.innerText=count>0?(avg+'%'):'0%';
-  if(avgBarEl){avgBarEl.style.width=avg+'%';avgBarEl.style.background=avg>=70?'#22C55E':avg>=40?'#E5B84B':'#EF4444';}
   var recBox=document.getElementById('home-recommended');if(!recBox)return;
   recBox.innerHTML='';
   var items=[];
