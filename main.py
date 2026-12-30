@@ -377,7 +377,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="recommended-scroll" id="home-recommended"></div>
 </div>
 <div id="page-guides" class="page"><div class="section-title"><h2>Qo'llanmalar</h2></div><div class="folder-grid" id="guides-grid"></div></div>
-<div id="page-pdf" class="page"><div class="test-topbar" id="pdf-topbar"><button class="back-btn" onclick="closePdf()">← Orqaga</button><div class="topbar-right"><span id="pdf-title" style="font-size:12px;color:var(--text-gray);margin-right:4px"></span><button class="mode-btn" id="btn-day" onclick="setPdfMode('day')">☀️</button><button class="mode-btn" id="btn-night" onclick="setPdfMode('night')">🌙</button></div></div><div id="pdf-container" style="height:75vh"><div id="pdf-pages-wrap"></div></div><div id="zoom-info" class="zoom-info">100%</div></div>
+<div id="page-pdf" class="page"><div class="test-topbar" id="pdf-topbar"><button class="back-btn" onclick="closePdf()">← Orqaga</button><div class="topbar-right"><span id="pdf-title" style="font-size:12px;color:var(--text-gray);margin-right:4px"></span><button class="mode-btn" id="btn-download" onclick="downloadPdf()" title="Yuklab olish">⬇️</button><button class="mode-btn" id="btn-day" onclick="setPdfMode('day')">☀️</button><button class="mode-btn" id="btn-night" onclick="setPdfMode('night')">🌙</button></div></div><div id="pdf-container" style="height:75vh"><div id="pdf-pages-wrap"></div></div><div id="zoom-info" class="zoom-info">100%</div></div>
 <div id="page-tests" class="page"><div class="section-title"><h2>Testlar</h2></div><div class="folder-grid" id="tests-grid"></div></div>
 <div id="page-topics" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTests()">← Orqaga</button><div class="section-title"><h2 id="topics-title">Mavzular</h2><span id="topics-count"></span></div><div id="topics-list"></div></div>
 <div id="page-test-intro" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToTopics()">← Orqaga</button><div class="test-intro"><h2 id="intro-title">Test nomi</h2><div class="meta" id="intro-meta"></div><div class="action-row"><button class="btn-outline" onclick="openResultsList()">⏱ Natijalarim</button><button class="btn-start" id="start-btn" onclick="startTopic()">▷ Boshlash</button></div></div></div>
@@ -532,6 +532,18 @@ function scrollToPageIndex(pageIdx){
 }
 function setPdfMode(mode){document.body.classList.toggle('pdf-night',mode==='night');var bd=document.getElementById('btn-day'),bn=document.getElementById('btn-night');if(bd)bd.classList.toggle('active',mode!=='night');if(bn)bn.classList.toggle('active',mode==='night');try{localStorage.setItem('tarxon_pdf_mode',mode);}catch(e){}}
 function loadPdfMode(){var m='day';try{m=localStorage.getItem('tarxon_pdf_mode')||'day';}catch(e){}setPdfMode(m);}
+function downloadPdf(){
+  if(!currentPdfUrl){return;}
+  showCopyToast('⬇️ PDF yuklab olinmoqda...');
+  var dlUrl=currentPdfUrl+(currentPdfUrl.indexOf('?')>=0?'&':'?')+'download=1';
+  try{
+    if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openLink){
+      window.Telegram.WebApp.openLink(dlUrl);
+    }else{
+      window.open(dlUrl,'_blank');
+    }
+  }catch(e){}
+}
 async function openPdfInApp(title,url){
   currentPdfUrl=url;currentZoom=1;currentVisiblePage=0;pdfIsOpen=true;
   try{localStorage.setItem('tarxon_lastpdf_name_'+ui,title);}catch(e){}
@@ -845,13 +857,22 @@ async def handle_health(request: web.Request) -> web.Response:
 
 async def handle_pdf(request: web.Request) -> web.Response:
     filename = request.match_info['filename']
+    download = request.query.get("download") == "1"
     url = f"{GUIDES_BASE_URL}/{quote(filename)}"
     async with aiohttp.ClientSession() as session:
         async with session.get(url) as resp:
             if resp.status != 200:
                 return web.Response(status=404, text="PDF topilmadi")
             data = await resp.read()
-    return web.Response(body=data, content_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{filename}"', "Access-Control-Allow-Origin": "*"})
+    disposition = "attachment" if download else "inline"
+    return web.Response(
+        body=data,
+        content_type="application/pdf",
+        headers={
+            "Content-Disposition": f'{disposition}; filename="{filename}"',
+            "Access-Control-Allow-Origin": "*",
+        },
+    )
 
 async def handle_save_page(request: web.Request) -> web.Response:
     try:
@@ -1027,7 +1048,6 @@ async def background_status_task():
             uzb_now = datetime.now(UZB_TZ)
             today_str = uzb_now.strftime("%Y-%m-%d")
 
-            # 1. Auto-FREE for expired GOLD
             changed = False
             for uid, data in list(user_status.items()):
                 if not isinstance(data, dict): continue
@@ -1039,7 +1059,6 @@ async def background_status_task():
             if changed:
                 save_status()
 
-            # 2. Daily GOLD expiration warning at 08:00
             if uzb_now.hour == 8:
                 for uid, data in list(user_status.items()):
                     if not isinstance(data, dict): continue
@@ -1068,7 +1087,6 @@ async def background_status_task():
                             print(f"Expire reminder error {uid}:", e)
                 save_users()
 
-            # 3. Daily motivational reminders at 08:00 and 20:00 to ALL users
             for check_hour, key in ((8, "morning"), (20, "evening")):
                 if uzb_now.hour != check_hour:
                     continue
