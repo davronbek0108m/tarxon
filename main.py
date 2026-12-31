@@ -523,9 +523,6 @@ body{background:var(--bg-dark);color:var(--text-white);padding:20px 18px 100px;m
 .history-visual svg{width:220px;height:140px}
 .course-info h3{font-size:20px;margin-bottom:4px}.course-info p{color:var(--text-gray);font-size:13px}
 .btn-continue{background:var(--gold);color:#0B0F19;border:none;padding:12px 20px;border-radius:14px;font-weight:700;margin-top:10px;cursor:pointer}
-.recommended-scroll{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px}
-.rec-card{min-width:200px;height:150px;border-radius:20px;background:var(--history-gradient);padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-.badge-open{align-self:flex-end;color:var(--gold);font-size:11px}.icon-big{font-size:55px;text-align:center}.rec-title{font-size:13px;font-weight:600}
 .profile-hero{background:var(--history-gradient);border-radius:24px;padding:25px;text-align:center;margin-bottom:20px}
 .avatar-big{width:80px;height:80px;border-radius:50%;background:var(--bg-card-light);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--gold)}
 .profile-hero p{color:var(--text-gray);font-size:13px;margin-top:4px}
@@ -775,8 +772,6 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button type="button" class="home-shortcut" onclick="openWrongAnswers()"><span>📝</span><span>Xato savollar</span></button>
 <button type="button" class="home-shortcut" onclick="openTimeline()"><span>🗺️</span><span>Interaktiv xarita</span></button>
 </div>
-<div class="section-title"><h2>Tavsiya etilgan mavzular</h2></div>
-<div class="recommended-scroll" id="home-recommended"></div>
 </div>
 
 <div id="page-search" class="page">
@@ -1380,17 +1375,36 @@ async function openPdfInApp(title,url){
     var first=await pdf.getPage(1);
     var bv=first.getViewport({scale:1});
     var cssScale=(cw-20)/bv.width,renderScale=cssScale*dpr;
+    var pageSlots=new Array(pdf.numPages);
+    var firstViewport=first.getViewport({scale:renderScale});
     for(var n=1;n<=pdf.numPages;n++){
-      var page=await pdf.getPage(n);
-      var vp=page.getViewport({scale:renderScale});
-      var canvas=document.createElement('canvas');canvas.className='pdf-canvas-el';
-      canvas.width=vp.width;canvas.height=vp.height;
-      canvas.style.width=(vp.width/dpr)+'px';canvas.style.height=(vp.height/dpr)+'px';
-      canvas.setAttribute('data-base-width',vp.width/dpr);
-      canvas.setAttribute('data-base-height',vp.height/dpr);
-      wrap.appendChild(canvas);
-      await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+      var slot=document.createElement('div');
+      slot.style.width=(firstViewport.width/dpr)+'px';
+      slot.style.height=(firstViewport.height/dpr)+'px';
+      slot.style.margin='0 auto 12px';
+      pageSlots[n-1]=slot;
+      wrap.appendChild(slot);
     }
+    var nextPage=1;
+    async function renderWorker(){
+      while(true){
+        var pageNumber=nextPage++;
+        if(pageNumber>pdf.numPages)return;
+        var page=pageNumber===1?first:await pdf.getPage(pageNumber);
+        var viewport=page.getViewport({scale:renderScale});
+        var canvas=document.createElement('canvas');canvas.className='pdf-canvas-el';
+        canvas.width=viewport.width;canvas.height=viewport.height;
+        canvas.style.width=(viewport.width/dpr)+'px';canvas.style.height=(viewport.height/dpr)+'px';
+        canvas.setAttribute('data-base-width',viewport.width/dpr);
+        canvas.setAttribute('data-base-height',viewport.height/dpr);
+        canvas.setAttribute('data-page-index',pageNumber-1);
+        pageSlots[pageNumber-1].replaceWith(canvas);
+        await page.render({canvasContext:canvas.getContext('2d'),viewport:viewport}).promise;
+        if(page!==first&&page.cleanup)page.cleanup();
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(3,pdf.numPages)},()=>renderWorker()));
+    if(first.cleanup)first.cleanup();
     setupZoom();setupPageObserver();
     restoreLastPageFromServer(p=>{if(p>0)scrollToPageIndex(p);});
   }catch(e){wrap.innerHTML='<div style="color:#8A94A6;padding:20px;text-align:center">PDF yuklab bo‘lmadi</div>';}
@@ -1729,14 +1743,6 @@ function openAdminPanel(){
 function updateHomePage(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
   var agt=document.getElementById('home-active-guide-title');if(agt)agt.innerText=(lastPdfName&&guidePdfs[lastPdfName])?lastPdfName:"6-Qadimgi dunyo tarixi 2022";
-  var recBox=document.getElementById('home-recommended');if(!recBox)return;recBox.innerHTML='';
-  var items=[];
-  for(var bk in testBooks){if(!testBooks.hasOwnProperty(bk))continue;var topics=testBooks[bk]||[];for(var ti=0;ti<topics.length;ti++){var list2=attempts[bk+'_'+ti]||[];items.push({book:bk,idx:ti,title:topics[ti].title,pct:list2.length?list2[list2.length-1].pct:0});}}
-  items.sort((a,b)=>a.pct-b.pct);
-  var selected=items.slice(0,3);
-  if(!selected.length){var ft=testBooks["6-Qadimgi dunyo tarixi 2022"]||[];for(var fi=0;fi<Math.min(3,ft.length);fi++)selected.push({book:"6-Qadimgi dunyo tarixi 2022",idx:fi,title:ft[fi].title,pct:0});}
-  selected.forEach(it=>{var card=document.createElement('div');card.className='rec-card';card.innerHTML='<div class="badge-open">'+it.pct+'%</div><div class="rec-title">'+escapeHtml(it.title)+'</div><div class="icon-big">📜</div>';card.onclick=()=>{currentBook=it.book;openIntro(it.idx);};recBox.appendChild(card);});
-  if(!selected.length)recBox.innerHTML='<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
   updateExpireBanner(); loadTodayHistory(); loadPersonalPlan();
 }
 function continueLastPdf(){
@@ -2227,12 +2233,13 @@ async def handle_learning_plan(request: web.Request) -> web.Response:
             if seen >= 500: break
         ranked.sort(key=lambda x: (x["avg"], x["latest"]))
         tasks = []
+        ranked_keys = {(item["book"], item["idx"]) for item in ranked}
         for item in ranked[:3]:
             tasks.append({"kind": "weak", "book": item["book"], "idx": item["idx"], "title": item["title"], "reason": f"so‘nggi natija {round(item['latest'])}% · o‘rtacha {round(item['avg'])}%"})
         if len(tasks) < 3:
             for book, topics in TEST_BOOKS.items():
                 for idx, topic in enumerate(topics):
-                    if not any(x["book"] == book and x["idx"] == idx for x in ranked):
+                    if (book, idx) not in ranked_keys:
                         tasks.append({"kind": "next", "book": book, "idx": idx, "title": str(topic.get("title", "Mavzu"))[:120], "reason": "hali yetarli natija yo‘q — bilimni tekshiring"})
                         if len(tasks) >= 3: break
                 if len(tasks) >= 3: break
