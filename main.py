@@ -8,6 +8,8 @@ import threading
 import math
 import random
 import hashlib
+import hmac
+from urllib.parse import parse_qsl
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode, quote
 import aiohttp
@@ -444,6 +446,50 @@ def q_hash(book, topic_idx, q_idx, q_text):
     s = f"{book}|{topic_idx}|{q_idx}|{q_text}"
     return hashlib.md5(s.encode("utf-8")).hexdigest()[:16]
 
+def verify_telegram_webapp_init_data(init_data: str, max_age: int = 86400):
+    """Telegram WebApp initData HMAC tekshiruvi; token hech qachon klientga berilmaydi."""
+    if not init_data or not BOT_TOKEN:
+        return None
+    try:
+        pairs = dict(parse_qsl(init_data, keep_blank_values=True))
+        received_hash = pairs.pop("hash", "")
+        if not received_hash:
+            return None
+        check_string = "\n".join(f"{k}={v}" for k, v in sorted(pairs.items()))
+        secret_key = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
+        expected = hmac.new(secret_key, check_string.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(expected, received_hash):
+            return None
+        auth_date = int(pairs.get("auth_date", "0"))
+        if not auth_date or abs(int(time.time()) - auth_date) > max_age:
+            return None
+        user = json.loads(pairs.get("user", "{}"))
+        return str(user.get("id")) if user.get("id") else None
+    except Exception:
+        return None
+
+
+@web.middleware
+async def telegram_auth_middleware(request, handler):
+    verified_uid = None
+    if request.path in ("/", "/health", "/geojson/countries-110m.json") or request.path.startswith("/pdf/"):
+        return await handler(request)
+    if os.environ.get("REQUIRE_TG_AUTH", "1").lower() not in ("0", "false", "no"):
+        verified_uid = verify_telegram_webapp_init_data(request.headers.get("X-Telegram-Init-Data", ""))
+        if not verified_uid:
+            return web.json_response({"ok": False, "error": "Telegram sessiyasi tasdiqlanmadi. Bot ichidan qayta oching."}, status=401)
+        requested_uid = request.query.get("user_id")
+        if request.can_read_body and request.content_type == "application/json":
+            try:
+                payload = await request.json()
+                requested_uid = payload.get("user_id", requested_uid) if isinstance(payload, dict) else requested_uid
+            except Exception:
+                pass
+        if requested_uid and str(requested_uid) not in ("0", verified_uid):
+            return web.json_response({"ok": False, "error": "Foydalanuvchi identifikatori mos emas."}, status=403)
+        request["verified_telegram_uid"] = verified_uid
+    return await handler(request)
+
 HTML_PAGE_TEMPLATE = r'''<!DOCTYPE html>
 <html lang="uz"><head>
 <meta charset="UTF-8">
@@ -692,6 +738,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 .home-shortcut{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 4px;border:1px solid rgba(229,184,75,.22);border-radius:16px;background:var(--bg-card);color:var(--text-white);font-size:11px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
 .home-shortcut span:first-child{font-size:25px}.home-shortcut span:last-child{overflow-wrap:anywhere}
 .map-status:empty{display:none}
+.daily-plan-task{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid rgba(138,148,166,.14);font-size:13px;line-height:1.4}.daily-plan-task:last-child{border-bottom:0}.plan-tag{font-size:10px;font-weight:800;color:#E5B84B;background:rgba(229,184,75,.12);padding:3px 7px;border-radius:8px;white-space:nowrap}.collection-head{margin:16px 0 8px;color:#E5B84B;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}.admin-metric{background:#131A2A;border:1px solid #26334A;border-radius:14px;padding:14px;margin:7px 0}.admin-metric b{color:#E5B84B;font-size:20px}.premium-card{border:1px solid rgba(229,184,75,.28);box-shadow:0 8px 28px rgba(0,0,0,.16);transition:transform .18s,border-color .18s}.premium-card:active{transform:scale(.985)}
 </style></head><body>
 
 <div id="page-home" class="page active">
@@ -708,6 +755,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="history-date-head"><span class="hdc-icon">📅</span><span class="hdc-title">Bugun tarixda</span><span class="hdc-date" id="hdc-date"></span></div>
 <div id="hdc-events"></div>
 </div>
+<div id="daily-plan-card" class="history-date-card" style="display:none"><div class="history-date-head"><span class="hdc-icon">🎯</span><span class="hdc-title">Bugungi shaxsiy reja</span></div><div id="daily-plan-content"></div></div>
 <div class="section-title"><h2>Faol kurs</h2></div>
 <div class="active-course-card">
 <div class="history-visual"><svg viewBox="0 0 220 140" fill="none"><circle cx="110" cy="70" r="62" stroke="#E5B84B" stroke-opacity=".18" stroke-width="2"/><rect x="40" y="118" width="140" height="12" rx="4" fill="#0E1320"/><path d="M86 96 Q110 42 134 96 Z" fill="#E5B84B"/><path d="M98 96 Q110 62 122 96 Z" fill="#C99B2E"/><rect x="92" y="96" width="36" height="22" fill="#E5B84B"/><path d="M102 118 L102 100 Q110 90 118 100 L118 118 Z" fill="#0B0F19" stroke="#E5B84B" stroke-width="1.5"/><rect x="58" y="62" width="12" height="56" rx="2" fill="#E5B84B"/><path d="M58 62 Q64 46 70 62 Z" fill="#F5D061"/><rect x="60" y="74" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="60" y="88" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="150" y="62" width="12" height="56" rx="2" fill="#E5B84B"/><path d="M150 62 Q156 46 162 62 Z" fill="#F5D061"/><rect x="152" y="74" width="8" height="6" rx="1" fill="#0B0F19"/><rect x="152" y="88" width="8" height="6" rx="1" fill="#0B0F19"/><circle cx="110" cy="30" r="4" fill="#F5D061"/></svg></div>
@@ -715,7 +763,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
 </div>
 <div class="home-shortcuts">
-<button type="button" class="home-shortcut" onclick="openBookmarks()"><span>🔖</span><span>Saqlanganlar</span></button>
+<button type="button" class="home-shortcut" onclick="continueLastTest()"><span>▶️</span><span>Testni davom ettirish</span></button><button type="button" class="home-shortcut" onclick="openBookmarks()"><span>🔖</span><span>Saqlanganlar</span></button>
 <button type="button" class="home-shortcut" onclick="openWrongAnswers()"><span>📝</span><span>Xato savollar</span></button>
 <button type="button" class="home-shortcut" onclick="openTimeline()"><span>🗺️</span><span>Interaktiv xarita</span></button>
 </div>
@@ -753,6 +801,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="profile-menu-card" onclick="openLeaderboard()"><div class="profile-menu-icon">🏆</div><div class="profile-menu-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar</p></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
 <div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
+<div class="profile-menu-card" id="admin-panel-shortcut" style="display:none" onclick="openAdminPanel()"><div class="profile-menu-icon">🛠️</div><div class="profile-menu-text"><h4>Admin boshqaruv paneli</h4><p>Bot faolligi va tizim holati</p></div></div>
 <div class="profile-menu-card" onclick="openSupport()"><div class="profile-menu-icon">💬</div><div class="profile-menu-text"><h4>Qo‘llab quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
 <div class="profile-menu-card" onclick="shareApp()"><div class="profile-menu-icon">🔗</div><div class="profile-menu-text"><h4>Ilovani ulashish</h4><p>Botni do‘stlaringizga yuboring</p></div></div>
 </div>
@@ -866,12 +915,14 @@ function showPage(pg,el){
     }else renderTestFolderStats();
   }
   if(pg==='home')updateHomePage();
-  if(pg==='profile')updateProfileStatus();
+  if(pg==='profile'){updateProfileStatus();var ap=document.getElementById('admin-panel-shortcut');if(ap)ap.style.display=(String(ui)==='__ADMIN_ID__'?'flex':'none');}
 }
 function showRecommendations(){showPage('recommendations',document.querySelectorAll('.nav-item')[3]);}
 try{if(window.Telegram&&window.Telegram.WebApp){var tg=window.Telegram.WebApp;tg.ready&&tg.ready();tg.expand&&tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#0B0F19');tg.setBackgroundColor&&tg.setBackgroundColor('#0B0F19');}}catch(e){}
 var params=new URLSearchParams(window.location.search);
-var tgUser=null;try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe)tgUser=window.Telegram.WebApp.initDataUnsafe.user||null;}catch(e){}
+var tgUser=null;var tgInitData='';try{if(window.Telegram&&window.Telegram.WebApp){tgInitData=window.Telegram.WebApp.initData||'';if(window.Telegram.WebApp.initDataUnsafe)tgUser=window.Telegram.WebApp.initDataUnsafe.user||null;}}catch(e){}
+// Har bir API fetch so'roviga Telegram imzolangan initData qo'shiladi.
+(function(){var nativeFetch=window.fetch.bind(window);window.fetch=function(input,init){init=init||{};var headers=new Headers(init.headers||{});if(tgInitData)headers.set('X-Telegram-Init-Data',tgInitData);init.headers=headers;return nativeFetch(input,init);};})();
 var un=params.get('name')||(tgUser&&tgUser.first_name)||'Foydalanuvchi';
 var ui=params.get('id')||(tgUser&&tgUser.id)||'0';
 document.getElementById('username').innerText=un;
@@ -1007,25 +1058,21 @@ function openBookmarks(){
   loadBookmarks().then(renderBookmarks);
 }
 function renderBookmarks(){
-  var box = document.getElementById('bookmarks-list');
-  if(!box)return;
-  var keys = Object.keys(userBookmarks||{}).filter(k=>userBookmarks[k]&&typeof userBookmarks[k]==='object');
-  if(!keys.length){ box.innerHTML = '<div class="search-empty">🔖 Hali saqlangan narsalar yo\'q<br><br>Papkadagi mavzu yonidagi 🤍 tugmasini bosing</div>'; return; }
-  keys.sort((a,b)=>((userBookmarks[b].ts||0)-(userBookmarks[a].ts||0)));
+  var box=document.getElementById('bookmarks-list');if(!box)return;
+  var keys=Object.keys(userBookmarks||{}).filter(k=>userBookmarks[k]&&typeof userBookmarks[k]==='object');
+  if(!keys.length){box.innerHTML='<div class="search-empty">🔖 Hali saqlangan narsalar yo\'q<br><br>Mavzu yoki qo\'llanma yonidagi 🤍 tugmasini bosing</div>';return;}
+  keys.sort((a,b)=>(userBookmarks[b].ts||0)-(userBookmarks[a].ts||0));
+  var groups={"📝 Test mavzulari":[],"📚 Qo\'llanmalar":[]};
+  keys.forEach(k=>{var b=userBookmarks[k]||{};(b.type==='pdf'?groups["📚 Qo\'llanmalar"]:groups["📝 Test mavzulari"]).push(k);});
   box.innerHTML='';
-  keys.forEach(k=>{
-    var b=userBookmarks[k]||{}, isPdf=b.type==='pdf';
-    var item=document.createElement('div'); item.className='search-item';
-    var ico=document.createElement('div');ico.className='search-item-icon';ico.textContent=isPdf?'📜':'📝';
-    var info=document.createElement('div');info.className='search-item-info';
-    var title=document.createElement('div');title.className='search-item-title';title.textContent=b.name||'Nomsiz test';
-    var sub=document.createElement('div');sub.className='search-item-sub';sub.textContent=isPdf?'PDF qo\'llanma':(b.data&&b.data.book?b.data.book:'Mavzu');
-    info.appendChild(title);info.appendChild(sub);
-    var btn=document.createElement('button');btn.className='bm-btn saved';btn.type='button';btn.textContent='❤️';
-    btn.onclick=function(e){e.stopPropagation();removeBookmark(k);};
-    item.appendChild(ico);item.appendChild(info);item.appendChild(btn);
-    item.onclick=function(){openBookmarkItem(k);};
-    box.appendChild(item);
+  Object.keys(groups).forEach(group=>{if(!groups[group].length)return;var h=document.createElement('div');h.className='collection-head';h.textContent=group+' · '+groups[group].length;box.appendChild(h);
+    groups[group].forEach(k=>{var b=userBookmarks[k]||{},isPdf=b.type==='pdf',item=document.createElement('div');item.className='search-item premium-card';
+      var ico=document.createElement('div');ico.className='search-item-icon';ico.textContent=isPdf?'📜':'📝';
+      var info=document.createElement('div');info.className='search-item-info';var title=document.createElement('div');title.className='search-item-title';title.textContent=b.name||'Nomsiz';
+      var sub=document.createElement('div');sub.className='search-item-sub';sub.textContent=isPdf?'PDF qo\'llanma':(b.data&&b.data.book?b.data.book:'Test mavzusi');info.append(title,sub);
+      var btn=document.createElement('button');btn.className='bm-btn saved';btn.type='button';btn.textContent='❤️';btn.onclick=function(e){e.stopPropagation();removeBookmark(k);};
+      item.append(ico,info,btn);item.onclick=function(){openBookmarkItem(k);};box.appendChild(item);
+    });
   });
 }
 function removeBookmark(k){
@@ -1049,6 +1096,7 @@ function openUserStats(){
 function renderUserStats(d){
   var box = document.getElementById('user-stats-content'), html = '';
   html += '<div class="stats-grid"><div class="stat-box"><div class="val">'+(d.avg_pct||0)+'%</div><div class="lbl">O\'rtacha ball</div></div><div class="stat-box green"><div class="val">'+(d.completed_topics||0)+'/'+(d.total_topics||0)+'</div><div class="lbl">Mavzu tugatilgan</div></div><div class="stat-box"><div class="val">'+(d.total_attempts||0)+'</div><div class="lbl">Test urinishlari</div></div><div class="stat-box red"><div class="val">'+(d.wrong_answers_count||0)+'</div><div class="lbl">Xato savollar</div></div></div>';
+  html += '<div class=\"stats-grid\"><div class=\"stat-box\"><div class=\"val\">'+(d.total_correct_rate||0)+'%</div><div class=\"lbl\">Savollar aniqligi</div></div><div class=\"stat-box\"><div class=\"val\">'+(d.active_days_7||0)+'/7</div><div class=\"lbl\">Faol kunlar</div></div></div>';
   if(d.strongest || d.weakest){
     html += '<div class="strong-weak">';
     if(d.strongest) html += '<div class="sw-box strong"><div class="sw-icon">💪</div><div class="sw-label">Eng kuchli</div><div class="sw-name">'+escapeHtml(d.strongest.book)+'</div><div class="sw-pct">'+d.strongest.avg_pct+'%</div></div>';
@@ -1277,7 +1325,7 @@ function getLastBookPct(bookName){
 }
 
 var currentPdfUrl=null,currentZoom=1,currentVisiblePage=0,pageObserver=null;
-function saveLastPageToServer(url,idx){try{var payload=JSON.stringify({user_id:ui,url:url,page:idx});if(navigator.sendBeacon)navigator.sendBeacon('/save-page',new Blob([payload],{type:'application/json'}));else fetch('/save-page',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(()=>{});}catch(e){}}
+function saveLastPageToServer(url,idx){try{var payload=JSON.stringify({user_id:ui,url:url,page:idx});fetch('/save-page',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(()=>{});}catch(e){}}
 function saveLastPageLocal(url,idx){try{localStorage.setItem('tarxon_lastpage_'+url,String(idx));}catch(e){}}
 function saveLastPage(idx){currentVisiblePage=idx;if(currentPdfUrl){saveLastPageLocal(currentPdfUrl,idx);saveLastPageToServer(currentPdfUrl,idx);}}
 function restoreLastPageFromServer(cb){if(!currentPdfUrl){cb(0);return;}try{fetch('/get-page?user_id='+encodeURIComponent(ui)+'&url='+encodeURIComponent(currentPdfUrl)).then(r=>r.json()).then(d=>cb(d&&typeof d.page==='number'?d.page:0)).catch(()=>cb(0));}catch(e){cb(0);}}
@@ -1396,7 +1444,7 @@ function loadAttemptsFromServer(){
 function shuffleArray(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var currentQuestions=[];
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));var p=document.getElementById('page-'+id);if(p)p.classList.add('active');window.scrollTo(0,0);}
-function saveTestBookToServer(bookName){try{var payload=JSON.stringify({user_id:ui,book:bookName||''});if(navigator.sendBeacon)navigator.sendBeacon('/save-book',new Blob([payload],{type:'application/json'}));else fetch('/save-book',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(()=>{});}catch(e){}try{localStorage.setItem('tarxon_lastbook_'+ui,bookName||'');}catch(e){}}
+function saveTestBookToServer(bookName){try{var payload=JSON.stringify({user_id:ui,book:bookName||''});fetch('/save-book',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(()=>{});}catch(e){}try{localStorage.setItem('tarxon_lastbook_'+ui,bookName||'');}catch(e){}}
 function restoreTestBookFromServer(cb){try{fetch('/get-book?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(d=>cb(d&&d.book?d.book:null)).catch(()=>{try{cb(localStorage.getItem('tarxon_lastbook_'+ui)||null);}catch(e){cb(null);}});}catch(e){try{cb(localStorage.getItem('tarxon_lastbook_'+ui)||null);}catch(err){cb(null);}}}
 
 function openBook(bookName){
@@ -1579,6 +1627,7 @@ var HISTORY_DATES_CLIENT = __HISTORY_DATES__;
 var HISTORY_FACTS_CLIENT = __HISTORY_FACTS__;
 var HISTORY_QUOTES_CLIENT = __HISTORY_QUOTES__;
 
+var dailyHistoryQuestionPool=null;
 function loadTodayHistory(){
   var now=new Date(), uzb=new Date(now.getTime()+5*3600*1000);
   var mm=String(uzb.getUTCMonth()+1).padStart(2,'0'), dd=String(uzb.getUTCDate()).padStart(2,'0');
@@ -1598,6 +1647,16 @@ function renderTodayHistory(d){
     var f=document.createElement('div');f.className='hdc-fact';f.textContent='💡 '+fact;box.appendChild(f);
     if(quote){var q=document.createElement('div');q.className='hdc-quote';q.textContent='“'+quote+'”';box.appendChild(q);}
   }
+  // Kunlik mini-savol: mavjud test bankidan sanaga bog'langan bitta savol, random so'rov yo'q.
+  try{
+    if(!dailyHistoryQuestionPool){dailyHistoryQuestionPool=[];Object.keys(testBooks||{}).forEach(function(book){(testBooks[book]||[]).forEach(function(topic,ti){(topic.questions||[]).forEach(function(question){if(question&&Array.isArray(question.options)&&question.options.length)dailyHistoryQuestionPool.push({book:book,idx:ti,q:question});});});});}
+    var pool=dailyHistoryQuestionPool;
+    if(pool.length){var dayNo=Math.floor(Date.now()/86400000),item=pool[dayNo%pool.length];var quiz=document.createElement('div');quiz.style.cssText='margin-top:12px;padding-top:12px;border-top:1px solid rgba(138,148,166,.18)';
+      var head=document.createElement('div');head.className='hdc-title';head.textContent='🧠 KUNLIK MINI-SAVOL';head.style.marginBottom='8px';quiz.appendChild(head);
+      var questionText=document.createElement('div');questionText.style.cssText='font-size:13px;font-weight:700;line-height:1.45;margin-bottom:8px';questionText.textContent=item.q.q||'Savol';quiz.appendChild(questionText);
+      item.q.options.forEach(function(option,index){var btn=document.createElement('button');btn.type='button';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.style.cssText='display:block;width:100%;text-align:left;padding:9px 11px;margin:5px 0;border-radius:10px;border:1px solid #2A3448;background:#1B2338;color:#fff;font-size:12px';btn.onclick=function(){if(btn.dataset.done)return;var correct=Number(item.q.correct)===index;btn.dataset.done='1';btn.style.borderColor=correct?'#22C55E':'#EF4444';btn.style.color=correct?'#22C55E':'#EF4444';var note=document.createElement('div');note.style.cssText='font-size:12px;margin-top:7px;color:'+(correct?'#22C55E':'#E5B84B');note.textContent=correct?'✅ To‘g‘ri javob!':'📖 To‘g‘ri javob: '+(item.q.options[Number(item.q.correct)]||'');quiz.appendChild(note);Array.from(quiz.querySelectorAll('button')).forEach(function(b){b.disabled=true;});};quiz.appendChild(btn);});box.appendChild(quiz);
+    }
+  }catch(e){}
 }
 function formatDateUz(md){
   if(!md)return ''; var parts=md.split('-');if(parts.length!==2)return md;
@@ -1630,6 +1689,26 @@ function renderLeaderboard(list,myRank,myScore){
   var countEl=document.getElementById('lb-count');if(countEl)countEl.textContent=list.length+' o\'quvchi';
 }
 
+var personalPlanCacheAt=0;
+function loadPersonalPlan(){
+  if(Date.now()-personalPlanCacheAt<120000)return;personalPlanCacheAt=Date.now();
+  var card=document.getElementById('daily-plan-card'),box=document.getElementById('daily-plan-content');if(!card||!box||!ui||ui==='0')return;
+  fetch('/learning-plan?user_id='+encodeURIComponent(ui)).then(r=>{if(!r.ok)throw new Error('plan');return r.json();}).then(d=>{
+    var tasks=d.tasks||[];card.style.display='block';box.innerHTML='';
+    if(!tasks.length){box.innerHTML='<div class="daily-plan-task">🌱 Bugun 10 ta savol yeching va yangi mavzu bilan tanishing. Reja natijalaringizga qarab yangilanadi.</div>';return;}
+    tasks.forEach(t=>{var row=document.createElement('div');row.className='daily-plan-task';var tag=document.createElement('span');tag.className='plan-tag';tag.textContent=t.kind==='weak'?'MUSTAHKAMLASH':'DAVOM ETISH';var body=document.createElement('span');body.textContent=t.title+' · '+t.reason;row.append(tag,body);row.onclick=function(){if(t.book&&Number.isInteger(t.idx)){if(!isGold&&t.book!==FREE_BOOK){showLockAlert();return;}currentBook=t.book;openIntro(t.idx);}};box.appendChild(row);});
+  }).catch(()=>{card.style.display='none';});
+}
+function continueLastTest(){
+  restoreTestBookFromServer(function(book){if(book&&testBooks[book]){if(!isGold&&book!==FREE_BOOK){showLockAlert();return;}currentBook=book;activeTestBook=book;testIsOpen=true;openBook(book);}else{showPage('tests',document.querySelectorAll('.nav-item')[2]);}});
+}
+function openAdminPanel(){
+  showPage('profile',document.querySelectorAll('.nav-item')[3]);
+  var old=document.getElementById('admin-panel-content');if(old){old.remove();}
+  var panel=document.createElement('div');panel.id='admin-panel-content';panel.className='history-date-card';panel.innerHTML='<div class="hdc-title">🛠️ ADMIN PANEL</div><div class="search-empty">Ma’lumotlar yuklanmoqda...</div>';
+  document.getElementById('page-profile').appendChild(panel);
+  fetch('/admin-overview?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(d=>{if(!d.ok)throw new Error('admin');panel.innerHTML='<div class="hdc-title">🛠️ ADMIN PANEL · jonli ko‘rsatkichlar</div><div class="admin-metric">👥 Foydalanuvchilar <b>'+d.users+'</b></div><div class="admin-metric">📝 Test urinishlari <b>'+d.attempts+'</b></div><div class="admin-metric">🔖 Saqlangan elementlar <b>'+d.bookmarks+'</b></div><div class="admin-metric">💎 GOLD foydalanuvchilar <b>'+d.gold+'</b></div><div class="hdc-quote">Hisoblash serverda cheklangan hajmda bajariladi.</div>';}).catch(()=>{panel.innerHTML='<div class="hdc-title">🛠️ ADMIN PANEL</div><div class="search-empty">Ruxsat yo‘q yoki ma’lumot olinmadi.</div>';});
+}
 function updateHomePage(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
   var agt=document.getElementById('home-active-guide-title');if(agt)agt.innerText=(lastPdfName&&guidePdfs[lastPdfName])?lastPdfName:"6-Qadimgi dunyo tarixi 2022";
@@ -1641,7 +1720,7 @@ function updateHomePage(){
   if(!selected.length){var ft=testBooks["6-Qadimgi dunyo tarixi 2022"]||[];for(var fi=0;fi<Math.min(3,ft.length);fi++)selected.push({book:"6-Qadimgi dunyo tarixi 2022",idx:fi,title:ft[fi].title,pct:0});}
   selected.forEach(it=>{var card=document.createElement('div');card.className='rec-card';card.innerHTML='<div class="badge-open">'+it.pct+'%</div><div class="rec-title">'+escapeHtml(it.title)+'</div><div class="icon-big">📜</div>';card.onclick=()=>{currentBook=it.book;openIntro(it.idx);};recBox.appendChild(card);});
   if(!selected.length)recBox.innerHTML='<div style="color:#8A94A6;padding:12px">Hozircha mavzular yo‘q</div>';
-  updateExpireBanner(); loadTodayHistory();
+  updateExpireBanner(); loadTodayHistory(); loadPersonalPlan();
 }
 function continueLastPdf(){
   var lastPdfName=null;try{lastPdfName=localStorage.getItem('tarxon_lastpdf_name_'+ui);}catch(e){}
@@ -1667,6 +1746,7 @@ HTML_PAGE = (
     .replace("__HISTORY_DATES__", json.dumps(HISTORY_DATES, ensure_ascii=False, separators=(",", ":")))
     .replace("__HISTORY_FACTS__", json.dumps(HISTORY_FACTS, ensure_ascii=False, separators=(",", ":")))
     .replace("__HISTORY_QUOTES__", json.dumps(HISTORY_QUOTES, ensure_ascii=False, separators=(",", ":")))
+    .replace("__ADMIN_ID__", str(ADMIN_ID))
 )
 HTML_PAGE_BYTES = HTML_PAGE.encode("utf-8")
 HTML_PAGE_GZIP = gzip.compress(HTML_PAGE_BYTES, compresslevel=6)
@@ -1902,21 +1982,23 @@ async def handle_get_leaderboard(request: web.Request) -> web.Response:
 async def handle_search(request: web.Request) -> web.Response:
     try:
         q = (request.query.get("q") or "").strip().lower()
+        q = re.sub(r"\s+", " ", q)
+        tokens = [x for x in q.split(" ") if x]
         result = {"topics": [], "questions": [], "pdfs": []}
         if len(q) < 2:
             return web.json_response(result)
         for book_name, topics in TEST_BOOKS.items():
             for t_idx, topic in enumerate(topics):
-                if q in topic.get("title", "").lower():
+                if all(tok in (topic.get("title", "").lower()+" "+book_name.lower()) for tok in tokens):
                     result["topics"].append({"book": book_name, "idx": t_idx, "title": topic["title"], "q_count": len(topic.get("questions", []))})
                 for q_idx, question in enumerate(topic.get("questions", [])):
-                    if q in question.get("q", "").lower() or any(q in opt.lower() for opt in question.get("options", [])):
+                    if all(tok in (question.get("q", "").lower()+" "+" ".join(str(opt).lower() for opt in question.get("options", []))+" "+topic.get("title", "").lower()+" "+book_name.lower()) for tok in tokens):
                         result["questions"].append({"book": book_name, "topic_idx": t_idx, "q_idx": q_idx, "topic_title": topic["title"], "q": question["q"][:140]})
-                        if len(result["questions"]) >= 30: break
-                if len(result["questions"]) >= 30: break
-            if len(result["questions"]) >= 30: break
+                        if len(result["questions"]) >= 25: break
+                if len(result["questions"]) >= 25: break
+            if len(result["questions"]) >= 25: break
         for name in guidePdfs:
-            if q in name.lower():
+            if all(tok in name.lower() for tok in tokens):
                 result["pdfs"].append({"name": name})
         return web.json_response(result)
     except Exception as e:
@@ -1992,7 +2074,11 @@ async def handle_user_stats(request: web.Request) -> web.Response:
                 "avg": round(sum(values) / len(values)) if values else 0,
             })
         u_wrong = wrong_answers.get(uid, {})
-        return web.json_response({"total_attempts": total_attempts, "total_correct": total_correct, "total_questions": total_questions, "avg_pct": round(sum(all_pcts) / len(all_pcts)) if all_pcts else 0, "completed_topics": completed_topics, "total_topics": total_topics, "strongest": book_list[0] if book_list else None, "weakest": book_list[-1] if book_list else None, "last7": last7, "books": book_list, "wrong_answers_count": len(u_wrong) if isinstance(u_wrong, dict) else 0})
+        return web.json_response({"total_attempts": total_attempts, "total_correct": total_correct, "total_questions": total_questions, "avg_pct": round(sum(all_pcts) / len(all_pcts)) if all_pcts else 0, "completed_topics": completed_topics, "total_topics": total_topics, "strongest": book_list[0] if book_list else None, "weakest": book_list[-1] if book_list else None, "last7": last7, "books": book_list, "wrong_answers_count": len(u_wrong) if isinstance(u_wrong, dict) else 0,
+            "total_correct_rate": round((total_correct / total_questions) * 100) if total_questions else 0,
+            "active_days_7": sum(1 for day in last7 if day["count"]),
+            "recent_best": max((day["avg"] for day in last7), default=0),
+            "weak_topics": sorted([{"book": k.rsplit("_",1)[0], "key": k, "pct": round(sum(a.get("pct",0) for a in v[-5:] if isinstance(a,dict) and isinstance(a.get("pct",0),(int,float)))/max(1,len([a for a in v[-5:] if isinstance(a,dict) and isinstance(a.get("pct",0),(int,float))])))} for k,v in u_att.items() if isinstance(v,list) and v], key=lambda x:x["pct"])[:5]})
     except Exception as e:
         return web.json_response({"error": str(e)}, status=400)
 
@@ -2072,8 +2158,57 @@ async def handle_review_wrong(request: web.Request) -> web.Response:
 async def handle_timeline(request: web.Request) -> web.Response:
     return web.json_response({"periods": TIMELINE_DATA})
 
+async def handle_learning_plan(request: web.Request) -> web.Response:
+    """At most 12 topic summaries; no external calls and O(user attempts) per open."""
+    try:
+        uid = str(request.query.get("user_id", "0"))
+        u_att = attempts.get(uid, {})
+        if not isinstance(u_att, dict): u_att = {}
+        ranked = []
+        seen = 0
+        for key, history in u_att.items():
+            if not isinstance(history, list) or not history: continue
+            book, _, raw_idx = key.rpartition("_")
+            try: idx = int(raw_idx)
+            except ValueError: continue
+            if book not in TEST_BOOKS or idx < 0 or idx >= len(TEST_BOOKS[book]): continue
+            vals = [float(a.get("pct", 0)) for a in history[-5:] if isinstance(a, dict) and isinstance(a.get("pct", 0), (int, float))]
+            if not vals: continue
+            avg = sum(vals) / len(vals)
+            latest = vals[-1]
+            topic = TEST_BOOKS[book][idx]
+            ranked.append({"book": book, "idx": idx, "title": str(topic.get("title", "Mavzu"))[:120], "avg": avg, "latest": latest, "count": len(history)})
+            seen += 1
+            if seen >= 500: break
+        ranked.sort(key=lambda x: (x["avg"], x["latest"]))
+        tasks = []
+        for item in ranked[:3]:
+            tasks.append({"kind": "weak", "book": item["book"], "idx": item["idx"], "title": item["title"], "reason": f"so‘nggi natija {round(item['latest'])}% · o‘rtacha {round(item['avg'])}%"})
+        if len(tasks) < 3:
+            for book, topics in TEST_BOOKS.items():
+                for idx, topic in enumerate(topics):
+                    if not any(x["book"] == book and x["idx"] == idx for x in ranked):
+                        tasks.append({"kind": "next", "book": book, "idx": idx, "title": str(topic.get("title", "Mavzu"))[:120], "reason": "hali yetarli natija yo‘q — bilimni tekshiring"})
+                        if len(tasks) >= 3: break
+                if len(tasks) >= 3: break
+        return web.json_response({"tasks": tasks[:3], "based_on": len(ranked)})
+    except Exception:
+        return web.json_response({"tasks": []}, status=400)
+
+
+async def handle_admin_overview(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.get("verified_telegram_uid") or request.query.get("user_id", "0"))
+        if uid != str(ADMIN_ID): return web.json_response({"ok": False}, status=403)
+        total_attempts = sum(len(lst) for per_user in attempts.values() if isinstance(per_user, dict) for lst in per_user.values() if isinstance(lst, list))
+        total_bookmarks = sum(len(v) for v in bookmarks.values() if isinstance(v, dict))
+        gold = sum(1 for k in user_status if get_user_status_data(k).get("status") == "GOLD")
+        return web.json_response({"ok": True, "users": len(users), "attempts": total_attempts, "bookmarks": total_bookmarks, "gold": gold})
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+
 async def start_web_server():
-    app = web.Application()
+    app = web.Application(middlewares=[telegram_auth_middleware])
     app.router.add_get("/", handle_page)
     app.router.add_get("/health", handle_health)
     app.router.add_get("/geojson/countries-110m.json", handle_geojson_map)
@@ -2096,6 +2231,8 @@ async def start_web_server():
     app.router.add_get("/wrong-answers", handle_wrong_answers)
     app.router.add_post("/review-wrong", handle_review_wrong)
     app.router.add_get("/timeline", handle_timeline)
+    app.router.add_get("/learning-plan", handle_learning_plan)
+    app.router.add_get("/admin-overview", handle_admin_overview)
 
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
