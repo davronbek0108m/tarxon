@@ -57,6 +57,7 @@ USERS_FILE = "users.json"
 ATTEMPTS_FILE = "attempts.json"
 BOOKMARKS_FILE = "bookmarks.json"
 WRONG_ANSWERS_FILE = "wrong_answers.json"
+DAILY_ANSWERS_FILE = "daily_answers.json"
 
 last_pages = {}
 last_books = {}
@@ -65,6 +66,7 @@ users = {}
 attempts = {}
 bookmarks = {}
 wrong_answers = {}
+daily_answers = {}  # user_id -> {day_number: {answer, correct, answered_at}}
 
 SUB_DAYS = 365
 FREE_BOOK = "6-Qadimgi dunyo tarixi 2022"
@@ -312,6 +314,7 @@ def save_attempts():
 def save_user_attempts(uid):
     save_json(ATTEMPTS_FILE, attempts)
     fb_save_async(f"attempts/{uid}", attempts.get(str(uid), {}))
+    _leaderboard_cache.clear()
 
 def save_bookmarks():
     save_json(BOOKMARKS_FILE, bookmarks)
@@ -321,42 +324,38 @@ def save_wrong():
     save_json(WRONG_ANSWERS_FILE, wrong_answers)
     fb_save_async("wrong_answers", wrong_answers)
 
+def save_daily_answers():
+    save_json(DAILY_ANSWERS_FILE, daily_answers)
+    fb_save_async("daily_answers", daily_answers)
+
+def _read_state_file(filename):
+    try:
+        if not os.path.exists(filename):
+            return None
+        with open(filename, "r", encoding="utf-8") as f:
+            return json.load(f) or {}
+    except Exception:
+        return None
+
 async def load_all_state():
-    global last_pages, last_books, user_status, users, attempts, bookmarks, wrong_answers
+    global last_pages, last_books, user_status, users, attempts, bookmarks, wrong_answers, daily_answers
     files = [
         (LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"),
         (USER_STATUS_FILE, "status"), (USERS_FILE, "users"),
         (ATTEMPTS_FILE, "attempts"), (BOOKMARKS_FILE, "bookmarks"),
-        (WRONG_ANSWERS_FILE, "wrong_answers"),
+        (WRONG_ANSWERS_FILE, "wrong_answers"), (DAILY_ANSWERS_FILE, "daily_answers"),
     ]
-    for fn, key in files:
-        try:
-            if os.path.exists(fn):
-                with open(fn, "r", encoding="utf-8") as f:
-                    d = json.load(f) or {}
-                if key == "pages": last_pages = d
-                elif key == "books": last_books = d
-                elif key == "status": user_status = d
-                elif key == "users": users = d
-                elif key == "attempts": attempts = d
-                elif key == "bookmarks": bookmarks = d
-                elif key == "wrong_answers": wrong_answers = d
-        except Exception:
-            pass
+    local_values = await asyncio.gather(*(asyncio.to_thread(_read_state_file, fn) for fn, _ in files))
+    targets = {"pages": "last_pages", "books": "last_books", "status": "user_status", "users": "users", "attempts": "attempts", "bookmarks": "bookmarks", "wrong_answers": "wrong_answers", "daily_answers": "daily_answers"}
+    for (_, key), value in zip(files, local_values):
+        if isinstance(value, dict):
+            globals()[targets[key]] = value
     if firebase_admin._apps:
-        results = await asyncio.gather(
-            *[asyncio.to_thread(fb_load, key, None) for key in ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers")]
-        )
-        keys = ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers")
-        for key, r in zip(keys, results):
-            if isinstance(r, dict) and r:
-                if key == "pages": last_pages = r
-                elif key == "books": last_books = r
-                elif key == "status": user_status = r
-                elif key == "users": users = r
-                elif key == "attempts": attempts = r
-                elif key == "bookmarks": bookmarks = r
-                elif key == "wrong_answers": wrong_answers = r
+        keys = ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers", "daily_answers")
+        results = await asyncio.gather(*[asyncio.to_thread(fb_load, key, None) for key in keys])
+        for key, value in zip(keys, results):
+            if isinstance(value, dict) and value:
+                globals()[targets[key]] = value
 
 def get_user_status_data(user_id):
     key = str(user_id)
@@ -380,6 +379,15 @@ def set_user_gold(user_id):
 def set_user_free(user_id):
     user_status[str(user_id)] = {"status": "FREE", "expires": 0}
     save_status()
+
+def save_one_user(uid):
+    key = str(uid)
+    save_json(USERS_FILE, users)
+    if firebase_admin._apps:
+        user_data = users.get(key)
+        if isinstance(user_data, dict):
+            fb_save_async(f"users/{key}", user_data)
+    _leaderboard_cache.clear()
 
 def register_user(user_id, name, username=None):
     key = str(user_id)
@@ -413,7 +421,7 @@ def register_user(user_id, name, username=None):
     u["best_streak"] = best
 
     users[key] = u
-    save_users()
+    save_one_user(key)
 
 def is_blocked(user_id):
     u = users.get(str(user_id), {})
@@ -425,7 +433,7 @@ def set_blocked(user_id, value):
     if not isinstance(u, dict): u = {}
     u["blocked"] = bool(value)
     users[key] = u
-    save_users()
+    save_one_user(key)
 
 def attempt_ts(a):
     if not isinstance(a, dict): return 0
@@ -496,10 +504,10 @@ HTML_PAGE_TEMPLATE = r'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>TARIXON</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}});</script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
 :root{--bg-dark:#0B0F19;--bg-card:#131A2A;--bg-card-light:#1B2338;--gold:#E5B84B;--text-white:#fff;--text-gray:#8A94A6;--history-gradient:linear-gradient(135deg,#1A2332 0%,#2A3448 100%);--green:#22C55E;--red:#EF4444;--purple:#6366F1;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none;}
@@ -763,7 +771,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <button class="btn-continue" onclick="continueLastPdf()">Davom ettirish ›</button>
 </div>
 <div class="home-shortcuts">
-<button type="button" class="home-shortcut" onclick="continueLastTest()"><span>▶️</span><span>Testni davom ettirish</span></button><button type="button" class="home-shortcut" onclick="openBookmarks()"><span>🔖</span><span>Saqlanganlar</span></button>
+<button type="button" class="home-shortcut" onclick="openBookmarks()"><span>🔖</span><span>Saqlanganlar</span></button>
 <button type="button" class="home-shortcut" onclick="openWrongAnswers()"><span>📝</span><span>Xato savollar</span></button>
 <button type="button" class="home-shortcut" onclick="openTimeline()"><span>🗺️</span><span>Interaktiv xarita</span></button>
 </div>
@@ -790,7 +798,7 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div id="page-attempts" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToIntro()">← Orqaga</button><div class="section-title"><h2>Natijalarim</h2></div><div id="attempts-list"></div></div>
 <div id="page-review" class="page"><button class="back-btn" style="margin-bottom:14px" onclick="goBackToResult()">← Orqaga</button><div class="section-title"><h2>Test tahlili</h2></div><div id="review-list"></div></div>
 <div id="page-leaderboard" class="page">
-<button class="back-btn" style="margin-bottom:14px" onclick="showPage('home', document.querySelectorAll('.nav-item')[0])">← Orqaga</button>
+<button class="back-btn" style="margin-bottom:14px" onclick="showPage('profile', document.querySelectorAll('.nav-item')[3])">← Orqaga</button>
 <div class="section-title"><h2>🏆 Reyting</h2><span id="lb-count"></span></div>
 <div id="leaderboard-list"></div>
 </div>
@@ -801,9 +809,9 @@ body.pdf-night #pdf-container,body.pdf-night #pdf-pages-wrap{background:#000}
 <div class="profile-menu-card" onclick="openLeaderboard()"><div class="profile-menu-icon">🏆</div><div class="profile-menu-text"><h4>Reyting</h4><p>Eng faol o‘quvchilar</p></div></div>
 <div class="profile-menu-card" onclick="showPage('buy',document.querySelectorAll('.nav-item')[3])"><div class="profile-menu-icon">💎</div><div class="profile-menu-text"><h4>Status harid qilish</h4><p>GOLD statusga ega bo‘ling</p></div></div>
 <div class="profile-menu-card" onclick="showRecommendations()"><div class="profile-menu-icon">💡</div><div class="profile-menu-text"><h4>Tavsiyalar</h4><p>Foydali maslahatlar</p></div></div>
-<div class="profile-menu-card" id="admin-panel-shortcut" style="display:none" onclick="openAdminPanel()"><div class="profile-menu-icon">🛠️</div><div class="profile-menu-text"><h4>Admin boshqaruv paneli</h4><p>Bot faolligi va tizim holati</p></div></div>
 <div class="profile-menu-card" onclick="openSupport()"><div class="profile-menu-icon">💬</div><div class="profile-menu-text"><h4>Qo‘llab quvvatlash</h4><p>Savollaringizga javob oling</p></div></div>
 <div class="profile-menu-card" onclick="shareApp()"><div class="profile-menu-icon">🔗</div><div class="profile-menu-text"><h4>Ilovani ulashish</h4><p>Botni do‘stlaringizga yuboring</p></div></div>
+<div class="profile-menu-card" id="admin-panel-shortcut" style="display:none" onclick="openAdminPanel()"><div class="profile-menu-icon">🛠️</div><div class="profile-menu-text"><h4>Admin boshqaruv paneli</h4><p>Bot faolligi va tizim holati</p></div></div>
 </div>
 
 <div id="page-buy" class="page">
@@ -1647,14 +1655,23 @@ function renderTodayHistory(d){
     var f=document.createElement('div');f.className='hdc-fact';f.textContent='💡 '+fact;box.appendChild(f);
     if(quote){var q=document.createElement('div');q.className='hdc-quote';q.textContent='“'+quote+'”';box.appendChild(q);}
   }
-  // Kunlik mini-savol: mavjud test bankidan sanaga bog'langan bitta savol, random so'rov yo'q.
+  // Kunlik mini-savol: javob serverda foydalanuvchi va kun bo‘yicha saqlanadi.
   try{
     if(!dailyHistoryQuestionPool){dailyHistoryQuestionPool=[];Object.keys(testBooks||{}).forEach(function(book){(testBooks[book]||[]).forEach(function(topic,ti){(topic.questions||[]).forEach(function(question){if(question&&Array.isArray(question.options)&&question.options.length)dailyHistoryQuestionPool.push({book:book,idx:ti,q:question});});});});}
     var pool=dailyHistoryQuestionPool;
-    if(pool.length){var dayNo=Math.floor(Date.now()/86400000),item=pool[dayNo%pool.length];var quiz=document.createElement('div');quiz.style.cssText='margin-top:12px;padding-top:12px;border-top:1px solid rgba(138,148,166,.18)';
+    if(pool.length){
+      var dayNo=Math.floor(Date.now()/86400000),item=pool[dayNo%pool.length];
+      var quiz=document.createElement('div');quiz.style.cssText='margin-top:12px;padding-top:12px;border-top:1px solid rgba(138,148,166,.18)';
       var head=document.createElement('div');head.className='hdc-title';head.textContent='🧠 KUNLIK MINI-SAVOL';head.style.marginBottom='8px';quiz.appendChild(head);
       var questionText=document.createElement('div');questionText.style.cssText='font-size:13px;font-weight:700;line-height:1.45;margin-bottom:8px';questionText.textContent=item.q.q||'Savol';quiz.appendChild(questionText);
-      item.q.options.forEach(function(option,index){var btn=document.createElement('button');btn.type='button';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.style.cssText='display:block;width:100%;text-align:left;padding:9px 11px;margin:5px 0;border-radius:10px;border:1px solid #2A3448;background:#1B2338;color:#fff;font-size:12px';btn.onclick=function(){if(btn.dataset.done)return;var correct=Number(item.q.correct)===index;btn.dataset.done='1';btn.style.borderColor=correct?'#22C55E':'#EF4444';btn.style.color=correct?'#22C55E':'#EF4444';var note=document.createElement('div');note.style.cssText='font-size:12px;margin-top:7px;color:'+(correct?'#22C55E':'#E5B84B');note.textContent=correct?'✅ To‘g‘ri javob!':'📖 To‘g‘ri javob: '+(item.q.options[Number(item.q.correct)]||'');quiz.appendChild(note);Array.from(quiz.querySelectorAll('button')).forEach(function(b){b.disabled=true;});};quiz.appendChild(btn);});box.appendChild(quiz);
+      var buttons=[];
+      function showDailyAnswer(saved){
+        buttons.forEach(function(b,index){b.disabled=true;b.style.opacity='.85';if(index===Number(saved.answer)){b.style.borderColor=saved.correct?'#22C55E':'#EF4444';b.style.color=saved.correct?'#22C55E':'#EF4444';b.textContent+='  '+(saved.correct?'✓':'✕');}else if(index===Number(item.q.correct)){b.style.borderColor='#22C55E';b.style.color='#22C55E';}});
+        var note=document.createElement('div');note.style.cssText='font-size:12px;margin-top:7px;color:'+(saved.correct?'#22C55E':'#E5B84B');note.textContent=saved.correct?'✅ Javobingiz saqlangan — to‘g‘ri!':'📖 Javobingiz saqlangan. To‘g‘ri javob: '+(item.q.options[Number(item.q.correct)]||'');quiz.appendChild(note);
+      }
+      item.q.options.forEach(function(option,index){var btn=document.createElement('button');btn.type='button';btn.textContent=String.fromCharCode(65+index)+'. '+option;btn.style.cssText='display:block;width:100%;text-align:left;padding:9px 11px;margin:5px 0;border-radius:10px;border:1px solid #2A3448;background:#1B2338;color:#fff;font-size:12px';btn.onclick=function(){if(btn.dataset.done)return;buttons.forEach(function(b){b.disabled=true;});var correct=Number(item.q.correct)===index;fetch('/daily-answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:ui,day:dayNo,answer:index,correct:correct})}).then(function(r){if(!r.ok)throw new Error('save');return r.json();}).then(function(d){if(d.ok){showDailyAnswer({answer:index,correct:correct});}else{buttons.forEach(function(b){b.disabled=false;});showCopyToast('❌ Javobni saqlab bo‘lmadi');}}).catch(function(){buttons.forEach(function(b){b.disabled=false;});showCopyToast('❌ Internetni tekshiring va qayta urinib ko‘ring');});};buttons.push(btn);quiz.appendChild(btn);});
+      box.appendChild(quiz);
+      fetch('/daily-answer?user_id='+encodeURIComponent(ui)+'&day='+dayNo).then(function(r){if(!r.ok)throw new Error('load');return r.json();}).then(function(d){if(d.answered)showDailyAnswer(d);}).catch(function(){});
     }
   }catch(e){}
 }
@@ -1667,7 +1684,7 @@ function formatDateUz(md){
 function escapeHtml(text){if(text===null||text===undefined)return '';var div=document.createElement('div');div.textContent=String(text);return div.innerHTML;}
 
 function openLeaderboard(){
-  showPage('leaderboard',document.querySelectorAll('.nav-item')[0]);
+  showPage('leaderboard',document.querySelectorAll('.nav-item')[3]);
   var box=document.getElementById('leaderboard-list');box.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-gray)">Yuklanmoqda...</div>';
   fetch('/get-leaderboard?user_id='+encodeURIComponent(ui)).then(r=>r.json()).then(d=>{renderLeaderboard(d.leaderboard||[],d.my_rank,d.my_score);}).catch(()=>{box.innerHTML='<div style="text-align:center;padding:30px;color:var(--text-gray)">Yuklab bo\'lmadi</div>';});
 }
@@ -1749,8 +1766,30 @@ HTML_PAGE = (
     .replace("__ADMIN_ID__", str(ADMIN_ID))
 )
 HTML_PAGE_BYTES = HTML_PAGE.encode("utf-8")
-HTML_PAGE_GZIP = gzip.compress(HTML_PAGE_BYTES, compresslevel=6)
+HTML_PAGE_GZIP = gzip.compress(HTML_PAGE_BYTES, compresslevel=4)
 HTML_PAGE_ETAG = '"' + hashlib.md5(HTML_PAGE_BYTES).hexdigest() + '"'
+
+# Immutable lookup indexes: avoid repeatedly lowercasing/joining the complete test bank.
+_SEARCH_INDEX = []
+_DAILY_QUESTION_POOL = []
+for _book_name, _topics in TEST_BOOKS.items():
+    _book_l = _book_name.lower()
+    for _topic_idx, _topic in enumerate(_topics):
+        _topic_title = str(_topic.get("title", ""))
+        _topic_search = (_topic_title.lower() + " " + _book_l)
+        _topic_questions = []
+        for _q_idx, _question in enumerate(_topic.get("questions", [])):
+            if not isinstance(_question, dict):
+                continue
+            _options = _question.get("options", [])
+            _q_text = str(_question.get("q", ""))
+            _question_search = (_q_text.lower() + " " + " ".join(str(x).lower() for x in _options) + " " + _topic_title.lower() + " " + _book_l)
+            _topic_questions.append((_q_idx, _question, _question_search))
+            if isinstance(_options, list) and _options:
+                _DAILY_QUESTION_POOL.append(_question)
+        _SEARCH_INDEX.append((_book_name, _topic_idx, _topic, _topic_search, _topic_questions))
+
+_leaderboard_cache = {}  # uid -> (expires_at, response_data)
 
 BLOCKED_HTML = "<html><body style='background:#0B0F19;color:#fff;font-family:sans-serif;text-align:center;padding-top:80px'><h2>⛔ Siz TARIXON botidan chiqarilgansiz.</h2></body></html>"
 
@@ -1777,8 +1816,8 @@ async def handle_page(request: web.Request) -> web.Response:
     if uid and is_blocked(uid):
         return web.Response(text=BLOCKED_HTML, content_type="text/html", charset="utf-8")
     if request.headers.get("If-None-Match") == HTML_PAGE_ETAG:
-        return web.Response(status=304, headers={"ETag": HTML_PAGE_ETAG, "Cache-Control": "public, max-age=300"})
-    headers = {"ETag": HTML_PAGE_ETAG, "Cache-Control": "public, max-age=300"}
+        return web.Response(status=304, headers={"ETag": HTML_PAGE_ETAG, "Cache-Control": "public, max-age=300, stale-while-revalidate=60"})
+    headers = {"ETag": HTML_PAGE_ETAG, "Cache-Control": "public, max-age=300, stale-while-revalidate=60"}
     if "gzip" in request.headers.get("Accept-Encoding", ""):
         headers["Content-Encoding"] = "gzip"
         return web.Response(body=HTML_PAGE_GZIP, content_type="text/html", charset="utf-8", headers=headers)
@@ -1950,6 +1989,10 @@ async def handle_today_history(request: web.Request) -> web.Response:
 async def handle_get_leaderboard(request: web.Request) -> web.Response:
     try:
         my_uid = str(request.query.get("user_id", "0"))
+        cached = _leaderboard_cache.get(my_uid)
+        now_mono = time.monotonic()
+        if cached and cached[0] > now_mono:
+            return web.json_response(cached[1])
         now_ts = int(time.time())
         cutoff = now_ts - 30 * 86400
         scores = []
@@ -1975,7 +2018,9 @@ async def handle_get_leaderboard(request: web.Request) -> web.Response:
             if s["uid"] == my_uid:
                 my_rank, my_score = i + 1, s
                 break
-        return web.json_response({"leaderboard": scores[:10], "my_rank": my_rank, "my_score": my_score})
+        payload = {"leaderboard": scores[:10], "my_rank": my_rank, "my_score": my_score}
+        _leaderboard_cache[my_uid] = (time.monotonic() + 8.0, payload)
+        return web.json_response(payload)
     except Exception as e:
         return web.json_response({"leaderboard": [], "error": str(e)}, status=400)
 
@@ -1987,16 +2032,16 @@ async def handle_search(request: web.Request) -> web.Response:
         result = {"topics": [], "questions": [], "pdfs": []}
         if len(q) < 2:
             return web.json_response(result)
-        for book_name, topics in TEST_BOOKS.items():
-            for t_idx, topic in enumerate(topics):
-                if all(tok in (topic.get("title", "").lower()+" "+book_name.lower()) for tok in tokens):
-                    result["topics"].append({"book": book_name, "idx": t_idx, "title": topic["title"], "q_count": len(topic.get("questions", []))})
-                for q_idx, question in enumerate(topic.get("questions", [])):
-                    if all(tok in (question.get("q", "").lower()+" "+" ".join(str(opt).lower() for opt in question.get("options", []))+" "+topic.get("title", "").lower()+" "+book_name.lower()) for tok in tokens):
-                        result["questions"].append({"book": book_name, "topic_idx": t_idx, "q_idx": q_idx, "topic_title": topic["title"], "q": question["q"][:140]})
-                        if len(result["questions"]) >= 25: break
-                if len(result["questions"]) >= 25: break
-            if len(result["questions"]) >= 25: break
+        for book_name, t_idx, topic, topic_search, topic_questions in _SEARCH_INDEX:
+            if all(tok in topic_search for tok in tokens):
+                result["topics"].append({"book": book_name, "idx": t_idx, "title": topic["title"], "q_count": len(topic.get("questions", []))})
+            for q_idx, question, question_search in topic_questions:
+                if all(tok in question_search for tok in tokens):
+                    result["questions"].append({"book": book_name, "topic_idx": t_idx, "q_idx": q_idx, "topic_title": topic["title"], "q": str(question.get("q", ""))[:140]})
+                    if len(result["questions"]) >= 25:
+                        break
+            if len(result["questions"]) >= 25:
+                break
         for name in guidePdfs:
             if all(tok in name.lower() for tok in tokens):
                 result["pdfs"].append({"name": name})
@@ -2196,6 +2241,42 @@ async def handle_learning_plan(request: web.Request) -> web.Response:
         return web.json_response({"tasks": []}, status=400)
 
 
+async def handle_daily_answer_get(request: web.Request) -> web.Response:
+    try:
+        uid = str(request.get("verified_telegram_uid") or request.query.get("user_id", "0"))
+        day = str(int(request.query.get("day", "0")))
+        record = daily_answers.get(uid, {}).get(day)
+        if isinstance(record, dict):
+            return web.json_response({"answered": True, "answer": int(record.get("answer", -1)), "correct": bool(record.get("correct", False))})
+        return web.json_response({"answered": False})
+    except Exception:
+        return web.json_response({"answered": False}, status=400)
+
+async def handle_daily_answer_post(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        uid = str(request.get("verified_telegram_uid") or data.get("user_id", "0"))
+        day = str(int(data.get("day", 0)))
+        answer = int(data.get("answer", -1))
+        if uid == "0" or answer < 0 or answer > 20:
+            return web.json_response({"ok": False}, status=400)
+        # To‘g‘rilik serverda hisoblanadi; mijoz yuborgan correct qiymatiga ishonilmaydi.
+        if not _DAILY_QUESTION_POOL:
+            return web.json_response({"ok": False}, status=503)
+        question = _DAILY_QUESTION_POOL[int(day) % len(_DAILY_QUESTION_POOL)]
+        if answer >= len(question.get("options", [])):
+            return web.json_response({"ok": False}, status=400)
+        is_correct = answer == int(question.get("correct", -1))
+        per_user = daily_answers.setdefault(uid, {})
+        # Kuniga bir marta javob beriladi; takroriy so‘rov avvalgi javobni o‘zgartirmaydi.
+        if day not in per_user:
+            per_user[day] = {"answer": answer, "correct": is_correct, "answered_at": int(time.time())}
+            save_daily_answers()
+        saved = per_user[day]
+        return web.json_response({"ok": True, "answered": True, "answer": int(saved.get("answer", -1)), "correct": bool(saved.get("correct", False))})
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+
 async def handle_admin_overview(request: web.Request) -> web.Response:
     try:
         uid = str(request.get("verified_telegram_uid") or request.query.get("user_id", "0"))
@@ -2233,6 +2314,8 @@ async def start_web_server():
     app.router.add_get("/timeline", handle_timeline)
     app.router.add_get("/learning-plan", handle_learning_plan)
     app.router.add_get("/admin-overview", handle_admin_overview)
+    app.router.add_get("/daily-answer", handle_daily_answer_get)
+    app.router.add_post("/daily-answer", handle_daily_answer_post)
 
     port = int(os.environ.get("PORT", "10000"))
     runner = web.AppRunner(app)
