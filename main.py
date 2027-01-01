@@ -337,7 +337,8 @@ def _read_state_file(filename):
     except Exception:
         return None
 
-async def load_all_state():
+async def load_all_state(load_firebase=True):
+    """Load local state first; Firebase loading can be deferred until HTTP is ready."""
     global last_pages, last_books, user_status, users, attempts, bookmarks, wrong_answers, daily_answers
     files = [
         (LAST_PAGES_FILE, "pages"), (LAST_BOOKS_FILE, "books"),
@@ -345,17 +346,26 @@ async def load_all_state():
         (ATTEMPTS_FILE, "attempts"), (BOOKMARKS_FILE, "bookmarks"),
         (WRONG_ANSWERS_FILE, "wrong_answers"), (DAILY_ANSWERS_FILE, "daily_answers"),
     ]
-    local_values = await asyncio.gather(*(asyncio.to_thread(_read_state_file, fn) for fn, _ in files))
     targets = {"pages": "last_pages", "books": "last_books", "status": "user_status", "users": "users", "attempts": "attempts", "bookmarks": "bookmarks", "wrong_answers": "wrong_answers", "daily_answers": "daily_answers"}
+    local_values = await asyncio.gather(*(asyncio.to_thread(_read_state_file, fn) for fn, _ in files))
     for (_, key), value in zip(files, local_values):
         if isinstance(value, dict):
             globals()[targets[key]] = value
-    if firebase_admin._apps:
-        keys = ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers", "daily_answers")
-        results = await asyncio.gather(*[asyncio.to_thread(fb_load, key, None) for key in keys])
-        for key, value in zip(keys, results):
-            if isinstance(value, dict) and value:
-                globals()[targets[key]] = value
+    if load_firebase:
+        await load_firebase_state(targets)
+
+
+async def load_firebase_state(targets=None):
+    """Load Firebase data off the event loop so HTTP health checks remain responsive."""
+    if not firebase_admin._apps:
+        return
+    if targets is None:
+        targets = {"pages": "last_pages", "books": "last_books", "status": "user_status", "users": "users", "attempts": "attempts", "bookmarks": "bookmarks", "wrong_answers": "wrong_answers", "daily_answers": "daily_answers"}
+    keys = ("pages", "books", "status", "users", "attempts", "bookmarks", "wrong_answers", "daily_answers")
+    results = await asyncio.gather(*(asyncio.to_thread(fb_load, key, None) for key in keys))
+    for key, value in zip(keys, results):
+        if isinstance(value, dict) and value:
+            globals()[targets[key]] = value
 
 def get_user_status_data(user_id):
     key = str(user_id)
@@ -2650,13 +2660,27 @@ async def admin_forward_detect(message: types.Message):
             await message.answer(f"💳 Aniqlandi:\nID: <code>{tid}</code>\n\nStatusni o'zgartirish uchun tugmani bosing:", reply_markup=admin_confirm_kb(tid))
 
 async def main():
-    await load_all_state()
+    # Bind the HTTP port immediately. Render's health check must not wait for
+    # Firebase/network reads or other state initialization to finish.
     runner = await start_web_server()
-    bg_task = asyncio.create_task(background_status_task())
+    firebase_task = None
+    bg_task = None
     try:
+        # Local JSON reads are quick and run in worker threads.
+        await load_all_state(load_firebase=False)
+        # Firebase is optional for startup; load it in the background so the
+        # web app and /health endpoint can respond while Firebase is waking up.
+        if firebase_admin._apps:
+            firebase_task = asyncio.create_task(load_firebase_state())
+        bg_task = asyncio.create_task(background_status_task())
         await dp.start_polling(bot)
     finally:
-        bg_task.cancel()
+        for task in (bg_task, firebase_task):
+            if task is not None:
+                task.cancel()
+        pending = [task for task in (bg_task, firebase_task) if task is not None]
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
         _flush_worker()
         if _http_session and not _http_session.closed:
             await _http_session.close()
